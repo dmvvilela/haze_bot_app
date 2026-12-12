@@ -5,7 +5,6 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
-import 'package:flutter_gemma/flutter_gemma.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -45,7 +44,8 @@ class TtsVoiceOption {
 }
 
 class RobotFaceCubit extends Cubit<RobotFaceState> {
-  static const _aiConsentKey = 'haze_ai_consent';
+  // A previous .task download cannot be reused by LiteRT-LM.
+  static const _aiConsentKey = 'haze_ai_consent_litert_1b';
   static const _personalityKey = 'haze_personality';
   static const _voiceIdKey = 'haze_tts_voice_id';
   static const _configKey = 'haze_robot_config';
@@ -92,7 +92,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     unawaited(this.plus.initialize());
     _ttsReady = _initializeTts();
     _initializeTimer();
-    if (FlutterGemma.hasActiveModel()) {
+    if (HazeBrain.hasInstalledBrain) {
       emit(state.copyWith(aiConsent: AiConsent.granted));
     }
     _preferencesReady = _restorePreferences();
@@ -159,7 +159,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
         // declined, so normalize that back to unknown and let the user retry.
         'declined' => AiConsent.unknown,
         _ =>
-          FlutterGemma.hasActiveModel() ? AiConsent.granted : AiConsent.unknown,
+          HazeBrain.hasInstalledBrain ? AiConsent.granted : AiConsent.unknown,
       };
       final restoredPersonality = _personalityFromName(
         prefs.getString(_personalityKey),
@@ -212,7 +212,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       }
     } catch (e) {
       debugPrint('RobotFaceCubit: failed to restore preferences: $e');
-      if (!isClosed && FlutterGemma.hasActiveModel()) {
+      if (!isClosed && HazeBrain.hasInstalledBrain) {
         emit(state.copyWith(aiConsent: AiConsent.granted));
       }
     }

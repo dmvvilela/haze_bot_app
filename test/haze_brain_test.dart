@@ -1,13 +1,40 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_edge_ai/flutter_edge_ai.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:haze_bot_app/aurea/aurea_companion.dart';
 import 'package:haze_bot_app/aurea/aurea_model.dart';
 import 'package:haze_bot_app/services/haze_brain.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'Haze startup registers the LiteRT engine that runs both bundles',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      await HazeBrain.initialize();
+      expect(FlutterEdgeAi.catalog.byId('gemma-3-1b-it'), isNotNull);
+      expect(FlutterEdgeAi.catalog.byId('gemma-4-e2b-it'), isNotNull);
+    },
+  );
   AureaCompanion companion() => AureaCompanion(
     AureaCatalog.decode(File('assets/aurea/prototype.json').readAsStringSync()),
   );
+  test('compact ratings preserve Aurea dimension order and bounds', () {
+    final brain = HazeBrain();
+    final appraisal = brain.parseAppraisal('{"scores":[0,1,4,0,2,3,0]}');
+    expect(appraisal['connection'], 1);
+    expect(appraisal['threat'], 0.25);
+    expect(appraisal['agency'], 0.75);
+    expect(
+      () => brain.parseAppraisal('{"scores":[0,1,2]}'),
+      throwsFormatException,
+    );
+    expect(
+      () => brain.parseAppraisal('{"scores":[0,1,9,0,0,0,0]}'),
+      throwsFormatException,
+    );
+  });
   test('neutral offline replies do not repeat a generic subtitle', () async {
     for (final language in ['en-US', 'pt-BR']) {
       expect(
@@ -67,6 +94,38 @@ void main() {
       expect(body.expression.sorrow, greaterThan(.4));
     },
   );
+  test(
+    'dimension answers avoid unsupported numbers in either language',
+    () async {
+      Future<String> reply(
+        String input,
+        String generated, [
+        String locale = 'en',
+      ]) => HazeBrain(
+        generate: (_) async => generated,
+      ).respond(userText: input, companion: companion(), languageCode: locale);
+      expect(
+        await reply(
+          'How big is the moon?',
+          'About six hundred thousand miles across!',
+        ),
+        contains('not sure'),
+      );
+      expect(
+        await reply('Qual é a altura da torre?', 'São 200 metros.', 'pt-BR'),
+        contains('Não sei'),
+      );
+      expect(
+        await reply('How big is the moon?', 'Smaller than Earth.'),
+        'Smaller than Earth.',
+      );
+      expect(
+        await reply('My dragon is 8 feet tall!', '8 feet! Wow!'),
+        '8 feet! Wow!',
+      );
+    },
+  );
+
   test('malformed generation falls back without displaying JSON', () async {
     final brain = HazeBrain(generate: (_) async => '{"say":');
     final body = companion();

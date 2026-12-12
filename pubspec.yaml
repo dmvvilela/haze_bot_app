@@ -55,11 +55,12 @@ dependencies:
   slang_flutter: ^4.19.0
   
   # On-device AI (local inference, no server)
-  flutter_gemma: ^1.10.0
+  flutter_edge_ai: ^2.8.0
+  flutter_edge_ai_litertlm: ^1.22.2
 
   # Utilities
   wakelock_plus: ^1.2.8
-  flutter_dotenv: ^6.0.1
+  crypto: ^3.0.6
   shared_preferences: ^2.3.2
   flutter_soloud: ^4.0.12
   record: ^7.1.1
@@ -68,6 +69,7 @@ dependencies:
   # v11 requires an unpublished CocoaPods dependency; keep the last verified iOS-compatible release.
   purchases_flutter: 10.18.1
 dev_dependencies:
+  path_provider: ^2.1.5
   flutter_driver:
     sdk: flutter
   flutter_test:
@@ -103,16 +105,13 @@ flutter:
   # SwiftPM can't inject flutter_soloud's link settings into the app target,
   # so its FFI symbols (looked up via DynamicLibrary.process()) vanish and
   # audio dies with "Failed to lookup symbol 'isInited'". CocoaPods force-loads
-  # the static lib into Runner, which works — and flutter_gemma/flutter_tts
-  # need CocoaPods anyway. Revisit when flutter_soloud fixes SPM linking
-  # (CocoaPods registry goes read-only Dec 2026).
+  # the static library into Runner so the voice engine can resolve its symbols.
   config:
     enable-swift-package-manager: false
 
   # To add assets to your application, add an assets section, like this:
    # To add assets to your application, add an assets section, like this:
   assets:
-    - .env
     - assets/aurea/
     - assets/images/
     - assets/sounds/

@@ -5,8 +5,8 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   audioplayers_windows
   connectivity_plus
-  flutter_gemma
   flutter_tts
+  flutter_edge_ai
   record_windows
   url_launcher_windows
 )

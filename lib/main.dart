@@ -5,8 +5,6 @@ import 'theme/haze_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_gemma/flutter_gemma.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'cubits/feelings_game_cubit.dart';
 import 'cubits/mix_game_cubit.dart';
@@ -29,20 +27,7 @@ import 'i18n/strings.g.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Load runtime config from .env (HUGGINGFACE_TOKEN, optional HAZE_MODEL_URL).
-  try {
-    await dotenv.load(fileName: ".env");
-  } catch (e) {
-    debugPrint('No .env file found, on-device model may not download: $e');
-  }
-
-  // Initialize on-device AI. The (optional) HuggingFace token used for the
-  // gated Gemma model download is read from .env.
-  await FlutterGemma.initialize(
-    huggingFaceToken: dotenv.isInitialized
-        ? dotenv.maybeGet('HUGGINGFACE_TOKEN')
-        : null,
-  );
+  await HazeBrain.initialize();
 
   LocaleSettings.setLocaleSync(
     AppLocale.en,

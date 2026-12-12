@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../cubits/robot_face_cubit.dart';
 import '../services/haze_brain.dart';
@@ -40,10 +41,15 @@ class AiConsentDialog extends StatelessWidget {
                   'Haze can run a small AI model right on your phone so it can '
                   'understand new situations and find its own words.\n',
                 ),
+                TextButton(
+                  onPressed: () =>
+                      launchUrl(Uri.parse('https://ai.google.dev/gemma/terms')),
+                  child: const Text('Gemma model terms'),
+                ),
                 _bullet(
                   context,
                   Icons.download,
-                  'One-time download of about 550 MB — Wi-Fi recommended.',
+                  'One-time download of about 585 MB — Wi-Fi recommended.',
                 ),
                 _bullet(
                   context,
