@@ -187,7 +187,11 @@ void main() {
       await tap(tester, find.text(t.board.open));
       await tap(tester, find.text(t.board.needs));
       await tap(tester, find.text('Banheiro'));
-      expect(find.text('Preciso ir ao banheiro.'), findsOneWidget);
+      expect(
+        find.text('Preciso ir ao banheiro.').hitTestable(),
+        findsOneWidget,
+      );
+      expect(find.text('Pare').hitTestable(), findsOneWidget);
       await tap(tester, find.text('Pare'));
       expect(find.text('Pare, por favor.'), findsOneWidget);
       expect(tester.takeException(), isNull);

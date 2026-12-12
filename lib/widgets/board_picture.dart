@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../models/board_word.dart';
 import 'haze_cosmetics.dart';
@@ -33,8 +33,9 @@ extension BoardPalette on BoardWord {
 
 /// Fixed silhouettes work with large type, reduced motion and offline installs.
 class BoardPicture extends CustomPainter {
-  const BoardPicture(this.word);
+  const BoardPicture(this.word, {this.light = false});
   final BoardWord word;
+  final bool light;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -42,17 +43,20 @@ class BoardPicture extends CustomPainter {
     canvas.save();
     canvas.translate((size.width - side) / 2, (size.height - side) / 2);
     canvas.scale(side / 80);
-    _Drawing(canvas).paint(word);
+    _Drawing(canvas, light).paint(word);
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(BoardPicture oldDelegate) => oldDelegate.word != word;
+  bool shouldRepaint(BoardPicture oldDelegate) =>
+      oldDelegate.word != word || oldDelegate.light != light;
 }
 
 class _Drawing {
-  _Drawing(this.canvas);
+  _Drawing(this.canvas, this.light);
   final Canvas canvas;
+  final bool light;
+  static const rim = Color(0xff6380a0);
   static const ink = Color(0xff22263b);
   static const white = Color(0xfffffcf2);
   static const pink = Color(0xffff6688);
@@ -60,8 +64,10 @@ class _Drawing {
   static const green = Color(0xff3ac18b);
   static const blue = Color(0xff419fed);
 
-  void fill(Path path, Color color) =>
-      canvas.drawPath(path, Paint()..color = color);
+  void fill(Path path, Color color) {
+    if (light && color == white) stroke(path..close(), rim, 4);
+    canvas.drawPath(path, Paint()..color = color);
+  }
 
   void stroke(Path path, Color color, double width) => canvas.drawPath(
     path,
@@ -73,14 +79,23 @@ class _Drawing {
       ..color = color,
   );
 
-  void dot(double x, double y, double r, Color color) =>
-      canvas.drawCircle(Offset(x, y), r, Paint()..color = color);
+  void dot(double x, double y, double r, Color color) {
+    if (light && color == white && r > 5) {
+      canvas.drawCircle(Offset(x, y), r + 2, Paint()..color = rim);
+    }
+    canvas.drawCircle(Offset(x, y), r, Paint()..color = color);
+  }
 
-  void box(double x, double y, double w, double h, double r, Color color) =>
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTWH(x, y, w, h), Radius.circular(r)),
-        Paint()..color = color,
-      );
+  void box(double x, double y, double w, double h, double r, Color color) {
+    final rect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(x, y, w, h),
+      Radius.circular(r),
+    );
+    if (light && color == white && h > 8) {
+      canvas.drawRRect(rect.inflate(2), Paint()..color = rim);
+    }
+    canvas.drawRRect(rect, Paint()..color = color);
+  }
 
   void line(
     double x,

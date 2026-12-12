@@ -49,11 +49,19 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
     final state = context.watch<RobotFaceCubit>().state;
     final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
     final strings = t.board;
+    final theme = HazeTheme.of(state.config.isDarkTheme);
     return Theme(
-      data: HazeTheme.of(state.config.isDarkTheme),
+      data: theme,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(strings.title, textAlign: TextAlign.center),
+          title: Text(
+            strings.title,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: theme.colorScheme.onSurface,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
           centerTitle: true,
           toolbarHeight: scale > 1.4 ? 100 : 56,
           actions: [
@@ -74,8 +82,12 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
               final height = size.maxHeight;
               final inset = width < 370 ? 12.0 : 18.0;
               final gap = height < 590 ? 8.0 : 12.0;
+              final compact =
+                  !wide && (height < 615 || scale > 1.25 || width < 355);
               final faceHeight = wide
                   ? (height * .43).clamp(104.0, 240.0)
+                  : compact
+                  ? (height * .22).clamp(80.0, 144.0)
                   : (height * .25).clamp(105.0, 226.0);
               final core = _Tiles(
                 group: BoardGroup.core,
@@ -85,8 +97,13 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
                 select: _select,
               );
               final conversation = [
-                _Companion(state: state, choice: _choice, height: faceHeight),
-                _Message(state: state, choice: _choice),
+                _Companion(
+                  state: state,
+                  choice: _choice,
+                  height: faceHeight,
+                  compact: compact,
+                ),
+                if (!compact) _Message(state: state, choice: _choice),
               ];
               final pictures = [
                 _Categories(
@@ -100,7 +117,8 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
                   language: state.config.language,
                   pictureSize: wide
                       ? ((height - 184) / 2).clamp(48.0, 102.0)
-                      : ((height - faceHeight - 366) / 2).clamp(48.0, 108.0),
+                      : ((height - faceHeight - (compact ? 282 : 372)) / 2)
+                            .clamp(44.0, 108.0),
                   select: _select,
                 ),
               ];
@@ -134,15 +152,23 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
                           )
                         : Column(
                             children: [
-                              Expanded(
-                                child: section([
-                                  ...conversation,
-                                  SizedBox(height: gap + 4),
-                                  ...pictures,
-                                ]),
+                              // The current phrase and the four essentials stay
+                              // within reach when enlarged pictures scroll.
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxHeight: height * .44,
+                                ),
+                                child: section(conversation),
                               ),
+                              SizedBox(height: gap + 4),
+                              Expanded(child: section(pictures)),
                               SizedBox(height: gap),
-                              core,
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxHeight: height * .39,
+                                ),
+                                child: section([core]),
+                              ),
                             ],
                           ),
                   ),
@@ -161,10 +187,12 @@ class _Companion extends StatelessWidget {
     required this.state,
     required this.choice,
     required this.height,
+    required this.compact,
   });
   final RobotFaceState state;
   final BoardWord? choice;
   final double height;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +203,7 @@ class _Companion extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          flex: 9,
+          flex: compact ? 5 : 9,
           child: SizedBox(
             height: height,
             child: RepaintBoundary(
@@ -194,35 +222,37 @@ class _Companion extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           flex: 11,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.surface,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(22),
-                  topRight: Radius.circular(22),
-                  bottomRight: Radius.circular(22),
-                  bottomLeft: Radius.circular(4),
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 15,
-                  vertical: 13,
-                ),
-                child: Text(
-                  reply,
-                  style: TextStyle(
-                    color: colors.onSurface,
-                    fontSize: 16,
-                    height: 1.28,
-                    fontWeight: FontWeight.w500,
+          child: compact
+              ? _Message(state: state, choice: choice)
+              : Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.surface,
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(22),
+                        topRight: Radius.circular(22),
+                        bottomRight: Radius.circular(22),
+                        bottomLeft: Radius.circular(4),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 15,
+                        vertical: 13,
+                      ),
+                      child: Text(
+                        reply,
+                        style: TextStyle(
+                          color: colors.onSurface,
+                          fontSize: 16,
+                          height: 1.28,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ),
         ),
       ],
     );
@@ -286,7 +316,14 @@ class _Message extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: onPressed,
                   icon: Icon(icon),
-                  label: Text(action),
+                  label: Text(
+                    action,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: onPressed == null
+                          ? colors.onSurfaceVariant
+                          : colors.onPrimary,
+                    ),
+                  ),
                 ),
             ],
           );
@@ -304,43 +341,46 @@ class _Categories extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Row(
-      children: [
-        for (final (item, label) in [
-          (BoardGroup.feelings, t.board.feelings),
-          (BoardGroup.needs, t.board.needs),
-          (BoardGroup.activities, t.board.activities),
-        ])
-          Expanded(
-            child: Semantics(
-              selected: item == group,
-              child: TextButton(
-                onPressed: () => select(item),
-                style: TextButton.styleFrom(
-                  foregroundColor: item == group
-                      ? colors.onPrimary
-                      : colors.onSurfaceVariant,
-                  backgroundColor: item == group
-                      ? colors.primary
-                      : Colors.transparent,
-                  minimumSize: const Size(48, 48),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 2,
-                    vertical: 6,
-                  ),
-                  textStyle: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                child: Text(label, textAlign: TextAlign.center),
+    final large = MediaQuery.textScalerOf(context).scale(15) > 19;
+    final buttons = [
+      for (final (item, label) in [
+        (BoardGroup.feelings, t.board.feelings),
+        (BoardGroup.needs, t.board.needs),
+        (BoardGroup.activities, t.board.activities),
+      ])
+        Semantics(
+          selected: item == group,
+          child: TextButton(
+            onPressed: () => select(item),
+            style: TextButton.styleFrom(
+              foregroundColor: item == group
+                  ? colors.onPrimary
+                  : colors.onSurfaceVariant,
+              backgroundColor: item == group
+                  ? colors.primary
+                  : Colors.transparent,
+              minimumSize: const Size(48, 48),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              padding: EdgeInsets.symmetric(
+                horizontal: large ? 14 : 2,
+                vertical: 6,
+              ),
+              textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
               ),
             ),
+            child: Text(label, textAlign: TextAlign.center),
           ),
-      ],
+        ),
+    ];
+    if (large) {
+      return Wrap(alignment: WrapAlignment.center, children: buttons);
+    }
+    return Row(
+      children: [for (final button in buttons) Expanded(child: button)],
     );
   }
 }
@@ -425,7 +465,7 @@ class _Tile extends StatelessWidget {
         : Color.lerp(word.tint, HazeTheme.ink, .48)!;
     final radius = BorderRadius.circular(core ? 18 : 22);
     final picture = CustomPaint(
-      painter: BoardPicture(word),
+      painter: BoardPicture(word, light: !dark),
       size: Size.square(size),
     );
     final label = Text(
