@@ -8,6 +8,12 @@ Haze is an expressive companion app. You can use it without creating a Haze acco
 
 Your settings, selected appearance, and simulated feelings are stored on your device. Haze's on-device AI processes conversations locally. Downloading an optional AI model contacts the model hosting provider; that provider receives ordinary network information such as your IP address. Haze does not send your conversation text to RevenueCat.
 
+## Communication cards
+
+You can create a card with a name, a phrase, and an illustration or a photo you choose. Haze saves the card and a small copy of the picture in private app storage, excluded from Android and iOS device backups. Haze does not upload cards or include them in AI conversations. It keeps no history of which cards you use. Tapping **Say it** sends the selected words to the device’s speech service.
+
+To remove a card, open **Board → My cards**, tap the pencil, select the card and confirm **Delete card**. This removes Haze’s copy and leaves the original photo in your library.
+
 ## Microphone and speech
 
 Voice mimicry uses the microphone only with your permission. Captured audio is used for local playback and voice effects. Haze does not send microphone recordings to RevenueCat. Speech synthesis uses local voice assets or the device's speech services.
@@ -45,6 +51,12 @@ Haze é um aplicativo de companhia expressiva. Você pode usá-lo sem criar uma 
 ## Configurações e conversas
 
 Suas configurações, visual escolhido e sentimentos simulados ficam no dispositivo. A IA local processa as conversas no próprio aparelho. O download opcional de um modelo de IA se conecta ao provedor que hospeda o modelo, que recebe informações normais de rede, como seu endereço IP. O Haze não envia suas conversas à RevenueCat.
+
+## Cartões de comunicação
+
+Você pode criar um cartão com um nome, uma frase e uma figura ou foto de sua escolha. O Haze salva o cartão e uma cópia pequena da imagem no espaço privado do aplicativo, fora dos backups do Android e do iOS. O Haze não envia os cartões para servidores nem os inclui nas conversas com a IA. O aplicativo não mantém um histórico dos cartões usados. Ao tocar em **Falar**, você envia as palavras selecionadas ao serviço de voz do aparelho.
+
+Para remover um cartão, abra **Prancha → Meus cartões**, toque no lápis, escolha o cartão e confirme em **Excluir cartão**. A cópia do Haze é apagada e a foto original continua na galeria.
 
 ## Microfone e voz
 
