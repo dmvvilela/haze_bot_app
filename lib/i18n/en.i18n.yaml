@@ -184,6 +184,40 @@ board:
   feelings: Feelings
   needs: Needs
   activities: Activities
+  mine: My cards
+
+cards:
+  start: Make your first card
+  hint: Use a photo or a picture for a favorite person, food or place.
+  add: Add card
+  manage: Edit cards
+  done: Done
+  edit: Edit card
+  editNamed: Edit $name
+  photo: Choose photo
+  replace: Change photo
+  picture: Choose picture
+  label: Card name
+  labelHint: Grandma
+  requiredLabel: Give this card a name.
+  phrase: Words to say
+  phraseHint: I want to see Grandma.
+  phraseHelp: Leave blank to say the card name.
+  response: Haze’s reaction
+  caring: Caring
+  happy: Happy
+  quiet: Calm
+  position: Position on the board
+  save: Save card
+  delete: Delete card
+  confirm: Delete “$name”?
+  detail: This removes the card from Haze. Your original photo stays in your library.
+  cancel: Cancel
+  retry: Try again
+  local: Cards are saved on this device.
+  readError: Couldn’t open your cards.
+  writeError: Couldn’t save this change. Please try again.
+  photoError: Couldn’t open that photo. Try a different one or choose a picture.
 
 home:
   companion: A little company.

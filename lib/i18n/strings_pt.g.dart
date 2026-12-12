@@ -47,6 +47,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$ui$pt ui = _Translations$ui$pt._(_root);
 	@override late final _Translations$aurea$pt aurea = _Translations$aurea$pt._(_root);
 	@override late final _Translations$board$pt board = _Translations$board$pt._(_root);
+	@override late final _Translations$cards$pt cards = _Translations$cards$pt._(_root);
 	@override late final _Translations$home$pt home = _Translations$home$pt._(_root);
 	@override late final _Translations$plus$pt plus = _Translations$plus$pt._(_root);
 }
@@ -239,6 +240,47 @@ class _Translations$board$pt extends Translations$board$en {
 	@override String get feelings => 'Sinto';
 	@override String get needs => 'Preciso';
 	@override String get activities => 'Quero fazer';
+	@override String get mine => 'Meus cartões';
+}
+
+// Path: cards
+class _Translations$cards$pt extends Translations$cards$en {
+	_Translations$cards$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get start => 'Crie seu primeiro cartão';
+	@override String get hint => 'Use uma foto ou figura de uma pessoa, comida ou lugar favorito.';
+	@override String get add => 'Criar cartão';
+	@override String get manage => 'Editar cartões';
+	@override String get done => 'Concluir';
+	@override String get edit => 'Editar cartão';
+	@override String editNamed({required Object name}) => 'Editar ${name}';
+	@override String get photo => 'Escolher foto';
+	@override String get replace => 'Trocar foto';
+	@override String get picture => 'Escolher figura';
+	@override String get label => 'Nome do cartão';
+	@override String get labelHint => 'Vovó';
+	@override String get requiredLabel => 'Dê um nome ao cartão.';
+	@override String get phrase => 'O que falar';
+	@override String get phraseHint => 'Quero ver a vovó.';
+	@override String get phraseHelp => 'Deixe em branco para falar o nome do cartão.';
+	@override String get response => 'Reação do Haze';
+	@override String get caring => 'Carinho';
+	@override String get happy => 'Alegria';
+	@override String get quiet => 'Calma';
+	@override String get position => 'Posição na prancha';
+	@override String get save => 'Salvar cartão';
+	@override String get delete => 'Excluir cartão';
+	@override String confirm({required Object name}) => 'Excluir “${name}”?';
+	@override String get detail => 'O cartão será removido do Haze. A foto original continua na sua galeria.';
+	@override String get cancel => 'Cancelar';
+	@override String get retry => 'Tentar de novo';
+	@override String get local => 'Os cartões ficam neste aparelho.';
+	@override String get readError => 'Não foi possível abrir seus cartões.';
+	@override String get writeError => 'Não foi possível salvar a alteração. Tente de novo.';
+	@override String get photoError => 'Não foi possível abrir a foto. Tente outra ou escolha uma figura.';
 }
 
 // Path: home
@@ -708,6 +750,38 @@ extension on TranslationsPt {
 			'board.feelings' => 'Sinto',
 			'board.needs' => 'Preciso',
 			'board.activities' => 'Quero fazer',
+			'board.mine' => 'Meus cartões',
+			'cards.start' => 'Crie seu primeiro cartão',
+			'cards.hint' => 'Use uma foto ou figura de uma pessoa, comida ou lugar favorito.',
+			'cards.add' => 'Criar cartão',
+			'cards.manage' => 'Editar cartões',
+			'cards.done' => 'Concluir',
+			'cards.edit' => 'Editar cartão',
+			'cards.editNamed' => ({required Object name}) => 'Editar ${name}',
+			'cards.photo' => 'Escolher foto',
+			'cards.replace' => 'Trocar foto',
+			'cards.picture' => 'Escolher figura',
+			'cards.label' => 'Nome do cartão',
+			'cards.labelHint' => 'Vovó',
+			'cards.requiredLabel' => 'Dê um nome ao cartão.',
+			'cards.phrase' => 'O que falar',
+			'cards.phraseHint' => 'Quero ver a vovó.',
+			'cards.phraseHelp' => 'Deixe em branco para falar o nome do cartão.',
+			'cards.response' => 'Reação do Haze',
+			'cards.caring' => 'Carinho',
+			'cards.happy' => 'Alegria',
+			'cards.quiet' => 'Calma',
+			'cards.position' => 'Posição na prancha',
+			'cards.save' => 'Salvar cartão',
+			'cards.delete' => 'Excluir cartão',
+			'cards.confirm' => ({required Object name}) => 'Excluir “${name}”?',
+			'cards.detail' => 'O cartão será removido do Haze. A foto original continua na sua galeria.',
+			'cards.cancel' => 'Cancelar',
+			'cards.retry' => 'Tentar de novo',
+			'cards.local' => 'Os cartões ficam neste aparelho.',
+			'cards.readError' => 'Não foi possível abrir seus cartões.',
+			'cards.writeError' => 'Não foi possível salvar a alteração. Tente de novo.',
+			'cards.photoError' => 'Não foi possível abrir a foto. Tente outra ou escolha uma figura.',
 			'home.companion' => 'Um pouco de companhia.',
 			'home.greeting' => 'Aqui com você.',
 			'home.hint' => 'Toque para brincar · segure para fazer carinho',

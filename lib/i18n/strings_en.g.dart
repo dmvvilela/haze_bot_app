@@ -49,6 +49,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$ui$en ui = Translations$ui$en.internal(_root);
 	late final Translations$aurea$en aurea = Translations$aurea$en.internal(_root);
 	late final Translations$board$en board = Translations$board$en.internal(_root);
+	late final Translations$cards$en cards = Translations$cards$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$plus$en plus = Translations$plus$en.internal(_root);
 }
@@ -439,6 +440,111 @@ class Translations$board$en {
 
 	/// en: 'Activities'
 	String get activities => 'Activities';
+
+	/// en: 'My cards'
+	String get mine => 'My cards';
+}
+
+// Path: cards
+class Translations$cards$en {
+	Translations$cards$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Make your first card'
+	String get start => 'Make your first card';
+
+	/// en: 'Use a photo or a picture for a favorite person, food or place.'
+	String get hint => 'Use a photo or a picture for a favorite person, food or place.';
+
+	/// en: 'Add card'
+	String get add => 'Add card';
+
+	/// en: 'Edit cards'
+	String get manage => 'Edit cards';
+
+	/// en: 'Done'
+	String get done => 'Done';
+
+	/// en: 'Edit card'
+	String get edit => 'Edit card';
+
+	/// en: 'Edit $name'
+	String editNamed({required Object name}) => 'Edit ${name}';
+
+	/// en: 'Choose photo'
+	String get photo => 'Choose photo';
+
+	/// en: 'Change photo'
+	String get replace => 'Change photo';
+
+	/// en: 'Choose picture'
+	String get picture => 'Choose picture';
+
+	/// en: 'Card name'
+	String get label => 'Card name';
+
+	/// en: 'Grandma'
+	String get labelHint => 'Grandma';
+
+	/// en: 'Give this card a name.'
+	String get requiredLabel => 'Give this card a name.';
+
+	/// en: 'Words to say'
+	String get phrase => 'Words to say';
+
+	/// en: 'I want to see Grandma.'
+	String get phraseHint => 'I want to see Grandma.';
+
+	/// en: 'Leave blank to say the card name.'
+	String get phraseHelp => 'Leave blank to say the card name.';
+
+	/// en: 'Haze’s reaction'
+	String get response => 'Haze’s reaction';
+
+	/// en: 'Caring'
+	String get caring => 'Caring';
+
+	/// en: 'Happy'
+	String get happy => 'Happy';
+
+	/// en: 'Calm'
+	String get quiet => 'Calm';
+
+	/// en: 'Position on the board'
+	String get position => 'Position on the board';
+
+	/// en: 'Save card'
+	String get save => 'Save card';
+
+	/// en: 'Delete card'
+	String get delete => 'Delete card';
+
+	/// en: 'Delete “$name”?'
+	String confirm({required Object name}) => 'Delete “${name}”?';
+
+	/// en: 'This removes the card from Haze. Your original photo stays in your library.'
+	String get detail => 'This removes the card from Haze. Your original photo stays in your library.';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Try again'
+	String get retry => 'Try again';
+
+	/// en: 'Cards are saved on this device.'
+	String get local => 'Cards are saved on this device.';
+
+	/// en: 'Couldn’t open your cards.'
+	String get readError => 'Couldn’t open your cards.';
+
+	/// en: 'Couldn’t save this change. Please try again.'
+	String get writeError => 'Couldn’t save this change. Please try again.';
+
+	/// en: 'Couldn’t open that photo. Try a different one or choose a picture.'
+	String get photoError => 'Couldn’t open that photo. Try a different one or choose a picture.';
 }
 
 // Path: home
@@ -1160,6 +1266,38 @@ extension on Translations {
 			'board.feelings' => 'Feelings',
 			'board.needs' => 'Needs',
 			'board.activities' => 'Activities',
+			'board.mine' => 'My cards',
+			'cards.start' => 'Make your first card',
+			'cards.hint' => 'Use a photo or a picture for a favorite person, food or place.',
+			'cards.add' => 'Add card',
+			'cards.manage' => 'Edit cards',
+			'cards.done' => 'Done',
+			'cards.edit' => 'Edit card',
+			'cards.editNamed' => ({required Object name}) => 'Edit ${name}',
+			'cards.photo' => 'Choose photo',
+			'cards.replace' => 'Change photo',
+			'cards.picture' => 'Choose picture',
+			'cards.label' => 'Card name',
+			'cards.labelHint' => 'Grandma',
+			'cards.requiredLabel' => 'Give this card a name.',
+			'cards.phrase' => 'Words to say',
+			'cards.phraseHint' => 'I want to see Grandma.',
+			'cards.phraseHelp' => 'Leave blank to say the card name.',
+			'cards.response' => 'Haze’s reaction',
+			'cards.caring' => 'Caring',
+			'cards.happy' => 'Happy',
+			'cards.quiet' => 'Calm',
+			'cards.position' => 'Position on the board',
+			'cards.save' => 'Save card',
+			'cards.delete' => 'Delete card',
+			'cards.confirm' => ({required Object name}) => 'Delete “${name}”?',
+			'cards.detail' => 'This removes the card from Haze. Your original photo stays in your library.',
+			'cards.cancel' => 'Cancel',
+			'cards.retry' => 'Try again',
+			'cards.local' => 'Cards are saved on this device.',
+			'cards.readError' => 'Couldn’t open your cards.',
+			'cards.writeError' => 'Couldn’t save this change. Please try again.',
+			'cards.photoError' => 'Couldn’t open that photo. Try a different one or choose a picture.',
 			'home.companion' => 'A little company.',
 			'home.greeting' => 'Here with you.',
 			'home.hint' => 'Tap to play · hold to cuddle',

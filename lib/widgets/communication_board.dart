@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,9 +7,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../aurea/haze_turn.dart';
 import '../cubits/robot_face_cubit.dart';
 import '../i18n/strings.g.dart';
+import '../models/board_card.dart';
 import '../models/board_word.dart';
+import '../services/board_card_store.dart';
+import '../services/board_photo.dart';
 import '../services/haze_brain.dart';
 import '../theme/haze_theme.dart';
+import 'board_card_editor.dart';
 import 'board_picture.dart';
 import 'haze_face.dart';
 
@@ -29,7 +34,13 @@ Future<void> openCommunicationBoard(BuildContext context) async {
 }
 
 class CommunicationBoard extends StatefulWidget {
-  const CommunicationBoard({super.key});
+  const CommunicationBoard({
+    super.key,
+    this.openCards = BoardCardStore.open,
+    this.pickPhoto = pickBoardPhoto,
+  });
+  final Future<BoardCardStore> Function() openCards;
+  final Future<Uint8List?> Function() pickPhoto;
 
   @override
   State<CommunicationBoard> createState() => _CommunicationBoardState();
@@ -37,11 +48,64 @@ class CommunicationBoard extends StatefulWidget {
 
 class _CommunicationBoardState extends State<CommunicationBoard> {
   BoardGroup _group = BoardGroup.feelings;
-  BoardWord? _choice;
+  BoardChoice? _choice;
+  BoardCardStore? _store;
+  bool _loading = false;
+  bool _editing = false;
 
-  void _select(BoardWord? word) {
+  void _select(BoardChoice? word) {
     context.read<RobotFaceCubit>().stopBoardSpeech();
-    setState(() => _choice = word);
+    setState(() {
+      _choice = word;
+      _editing = false;
+    });
+  }
+
+  Future<void> _switchTo(BoardGroup group) async {
+    setState(() {
+      _group = group;
+      _editing = false;
+    });
+    if (group != BoardGroup.mine || _store != null || _loading) return;
+    setState(() => _loading = true);
+    try {
+      _store = await widget.openCards();
+    } catch (_) {
+      // Preserve the built-in board and offer a retry instead of replacing a
+      // collection that could not be read with an empty one.
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _edit({int? index}) async {
+    final robot = context.read<RobotFaceCubit>();
+    robot.stopBoardSpeech();
+    final config = robot.state.config;
+    final store = _store!;
+    final saved = await Navigator.push<BoardCard>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => Theme(
+          data: HazeTheme.of(config.isDarkTheme),
+          child: BoardCardEditor(
+            store: store,
+            language: config.language,
+            index: index,
+            pickPhoto: widget.pickPhoto,
+          ),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() {
+      _editing = false;
+      if (saved != null) {
+        _choice = saved;
+      } else if (_choice is BoardCard && !store.cards.contains(_choice)) {
+        _choice = null;
+      }
+    });
   }
 
   @override
@@ -55,7 +119,7 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            strings.title,
+            _editing ? t.cards.manage : strings.title,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleLarge?.copyWith(
               color: theme.colorScheme.onSurface,
@@ -65,11 +129,24 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
           centerTitle: true,
           toolbarHeight: scale > 1.4 ? 100 : 56,
           actions: [
-            IconButton(
-              tooltip: strings.clear,
-              onPressed: _choice == null ? null : () => _select(null),
-              icon: const Icon(Icons.backspace_outlined),
-            ),
+            if (_group == BoardGroup.mine &&
+                (_store?.cards.isNotEmpty ?? false))
+              IconButton(
+                tooltip: _editing ? t.cards.done : t.cards.manage,
+                onPressed: () {
+                  context.read<RobotFaceCubit>().stopBoardSpeech();
+                  setState(() => _editing = !_editing);
+                },
+                icon: Icon(
+                  _editing ? Icons.check_rounded : Icons.edit_outlined,
+                ),
+              ),
+            if (!_editing)
+              IconButton(
+                tooltip: strings.clear,
+                onPressed: _choice == null ? null : () => _select(null),
+                icon: const Icon(Icons.backspace_outlined),
+              ),
             const SizedBox(width: 6),
           ],
         ),
@@ -106,28 +183,45 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
                 if (!compact) _Message(state: state, choice: _choice),
               ];
               final pictures = [
-                _Categories(
-                  group: _group,
-                  select: (category) => setState(() => _group = category),
-                ),
+                _Categories(group: _group, select: _switchTo),
                 SizedBox(height: gap),
-                _Tiles(
-                  group: _group,
-                  choice: _choice,
-                  language: state.config.language,
-                  pictureSize: wide
-                      ? ((height - 184) / 2).clamp(48.0, 102.0)
-                      : ((height - faceHeight - (compact ? 282 : 372)) / 2)
-                            .clamp(44.0, 108.0),
-                  select: _select,
-                ),
+                if (_group == BoardGroup.mine && _store == null)
+                  _loading
+                      ? const LinearProgressIndicator()
+                      : Column(
+                          children: [
+                            Text(t.cards.readError),
+                            TextButton(
+                              onPressed: () => _switchTo(BoardGroup.mine),
+                              child: Text(t.cards.retry),
+                            ),
+                          ],
+                        )
+                else if (_group == BoardGroup.mine && _store!.cards.isEmpty)
+                  _FirstCard(onAdd: _edit)
+                else
+                  _Tiles(
+                    group: _group,
+                    cards: _store?.cards ?? const [],
+                    onAdd: _edit,
+                    edit: _editing ? (index) => _edit(index: index) : null,
+                    choice: _choice,
+                    language: state.config.language,
+                    pictureSize: wide
+                        ? ((height - 184) / 2).clamp(48.0, 102.0)
+                        : ((height - faceHeight - (compact ? 282 : 372)) / 2)
+                              .clamp(44.0, 108.0),
+                    select: _select,
+                  ),
               ];
-              Widget section(List<Widget> children) => SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: children,
-                ),
-              );
+              Widget section(List<Widget> children, {Key? key}) =>
+                  SingleChildScrollView(
+                    key: key,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: children,
+                    ),
+                  );
 
               return Align(
                 alignment: Alignment.topCenter,
@@ -147,7 +241,10 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
                                 ]),
                               ),
                               const SizedBox(width: 20),
-                              Expanded(flex: 5, child: section(pictures)),
+                              Expanded(
+                                flex: 5,
+                                child: section(pictures, key: ValueKey(_group)),
+                              ),
                             ],
                           )
                         : Column(
@@ -161,7 +258,9 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
                                 child: section(conversation),
                               ),
                               SizedBox(height: gap + 4),
-                              Expanded(child: section(pictures)),
+                              Expanded(
+                                child: section(pictures, key: ValueKey(_group)),
+                              ),
                               SizedBox(height: gap),
                               ConstrainedBox(
                                 constraints: BoxConstraints(
@@ -190,7 +289,7 @@ class _Companion extends StatelessWidget {
     required this.compact,
   });
   final RobotFaceState state;
-  final BoardWord? choice;
+  final BoardChoice? choice;
   final double height;
   final bool compact;
 
@@ -262,7 +361,7 @@ class _Companion extends StatelessWidget {
 class _Message extends StatelessWidget {
   const _Message({required this.state, required this.choice});
   final RobotFaceState state;
-  final BoardWord? choice;
+  final BoardChoice? choice;
 
   @override
   Widget build(BuildContext context) {
@@ -347,6 +446,7 @@ class _Categories extends StatelessWidget {
         (BoardGroup.feelings, t.board.feelings),
         (BoardGroup.needs, t.board.needs),
         (BoardGroup.activities, t.board.activities),
+        (BoardGroup.mine, t.board.mine),
       ])
         Semantics(
           selected: item == group,
@@ -392,19 +492,26 @@ class _Tiles extends StatelessWidget {
     required this.language,
     required this.pictureSize,
     required this.select,
+    this.cards = const [],
+    this.onAdd,
+    this.edit,
   });
+  final List<BoardCard> cards;
+  final VoidCallback? onAdd;
+  final ValueChanged<int>? edit;
   final BoardGroup group;
-  final BoardWord? choice;
+  final BoardChoice? choice;
   final String language;
   final double pictureSize;
-  final ValueChanged<BoardWord> select;
+  final ValueChanged<BoardChoice> select;
 
   @override
   Widget build(BuildContext context) {
     final core = group == BoardGroup.core;
-    final words = BoardWord.values
-        .where((word) => word.group == group)
-        .toList();
+    final personal = group == BoardGroup.mine;
+    final List<BoardChoice> words = personal
+        ? cards
+        : BoardWord.values.where((word) => word.group == group).toList();
     return LayoutBuilder(
       builder: (context, bounds) {
         final small = bounds.maxWidth < 250;
@@ -420,16 +527,40 @@ class _Tiles extends StatelessWidget {
           spacing: gap,
           runSpacing: gap,
           children: [
-            for (final word in words)
+            for (final (index, word) in words.indexed)
               SizedBox(
                 width: width,
                 child: _Tile(
                   word: word,
                   text: word.text(language),
-                  selected: word == choice,
-                  size: pictureSize,
+                  selected: edit == null && word == choice,
+                  editing: edit != null,
+                  size: personal
+                      ? math.min(pictureSize, width - 20)
+                      : pictureSize,
                   horizontal: core && columns == 2,
-                  onTap: () => select(word),
+                  onTap: edit != null ? () => edit!(index) : () => select(word),
+                ),
+              ),
+            if (personal && edit == null)
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: width,
+                  maxWidth: width,
+                  minHeight: math.min(pictureSize, width - 20) + 50,
+                ),
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.all(4),
+                  ),
+                  onPressed: onAdd,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.add_rounded, size: 32),
+                      Text(t.cards.add, textAlign: TextAlign.center),
+                    ],
+                  ),
                 ),
               ),
           ],
@@ -444,13 +575,15 @@ class _Tile extends StatelessWidget {
     required this.word,
     required this.text,
     required this.selected,
+    required this.editing,
     required this.size,
     required this.horizontal,
     required this.onTap,
   });
-  final BoardWord word;
+  final BoardChoice word;
   final BoardText text;
   final bool selected;
+  final bool editing;
   final double size;
   final bool horizontal;
   final VoidCallback onTap;
@@ -459,14 +592,15 @@ class _Tile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final dark = colors.brightness == Brightness.dark;
-    final core = word.group == BoardGroup.core;
-    final accent = dark
-        ? word.tint
-        : Color.lerp(word.tint, HazeTheme.ink, .48)!;
+    final card = word is BoardCard ? word as BoardCard : null;
+    final core = card == null && word.picture.group == BoardGroup.core;
+    final tint = word.picture.tint;
+    final accent = dark ? tint : Color.lerp(tint, HazeTheme.ink, .48)!;
     final radius = BorderRadius.circular(core ? 18 : 22);
-    final picture = CustomPaint(
-      painter: BoardPicture(word, light: !dark),
-      size: Size.square(size),
+    final picture = CardArt(
+      picture: word.picture,
+      photo: card?.photo == null ? null : FileImage(card!.photo!),
+      size: size,
     );
     final label = Text(
       text.label,
@@ -480,12 +614,12 @@ class _Tile extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: text.phrase,
+      label: editing ? t.cards.editNamed(name: text.label) : text.phrase,
       onTap: onTap,
       excludeSemantics: true,
       child: Material(
         color: Color.alphaBlend(
-          word.tint.withValues(
+          tint.withValues(
             alpha: selected
                 ? .24
                 : core
@@ -527,19 +661,87 @@ class _Tile extends StatelessWidget {
                         children: [picture, const SizedBox(height: 4), label],
                       ),
               ),
-              if (selected)
+              if (selected || editing)
                 Positioned(
                   top: 6,
                   right: 6,
-                  child: Icon(
-                    Icons.check_circle_rounded,
-                    color: accent,
-                    size: core ? 15 : 19,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: card == null ? Colors.transparent : colors.surface,
+                    ),
+                    child: Icon(
+                      editing ? Icons.edit_rounded : Icons.check_circle_rounded,
+                      color: accent,
+                      size: core ? 15 : 19,
+                    ),
                   ),
                 ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _FirstCard extends StatelessWidget {
+  const _FirstCard({required this.onAdd});
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final copy = t.cards;
+    return HazePanel(
+      child: Column(
+        children: [
+          ExcludeSemantics(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (final (word, angle) in [
+                  (BoardWord.food, -.14),
+                  (BoardWord.together, 0.0),
+                  (BoardWord.outside, .14),
+                ])
+                  Transform.rotate(
+                    angle: angle,
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        color: word.tint.withValues(alpha: .13),
+                        border: Border.all(
+                          color: word.tint.withValues(alpha: .35),
+                        ),
+                      ),
+                      child: CardArt(picture: word, size: 38),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            copy.start,
+            style: Theme.of(context).textTheme.titleMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            copy.hint,
+            style: TextStyle(color: colors.onSurfaceVariant),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            onPressed: onAdd,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(copy.add),
+          ),
+        ],
       ),
     );
   }

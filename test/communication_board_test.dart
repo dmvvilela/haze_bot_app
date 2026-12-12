@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:haze_bot_app/cubits/robot_face_cubit.dart';
 import 'package:haze_bot_app/i18n/strings.g.dart';
 import 'package:haze_bot_app/main.dart';
+import 'package:haze_bot_app/models/board_card.dart';
 import 'package:haze_bot_app/models/board_word.dart';
+import 'package:haze_bot_app/services/board_card_store.dart';
 import 'package:haze_bot_app/services/haze_brain.dart';
 import 'package:haze_bot_app/widgets/board_picture.dart';
 import 'package:haze_bot_app/widgets/communication_board.dart';
@@ -36,6 +38,7 @@ void main() {
     Size size = const Size(390, 844),
     bool portuguese = false,
     double scale = 1,
+    CommunicationBoard? board,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -49,6 +52,7 @@ void main() {
       robot.toggleTheme();
       robot.setGentleMotion(true);
     }
+    if (board != null) robot.enterBoard();
     await tester.pumpWidget(
       TranslationProvider(
         child: MaterialApp(
@@ -60,7 +64,7 @@ void main() {
           ),
           home: BlocProvider.value(
             value: robot,
-            child: const RobotFaceScreen(),
+            child: board ?? const RobotFaceScreen(),
           ),
         ),
       ),
@@ -75,6 +79,9 @@ void main() {
     await tester.tap(finder);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
+    // Async editor saves start the return transition after the first frame.
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
   }
 
   testWidgets('the board pictures stay recognizable without text', (
@@ -156,6 +163,98 @@ void main() {
     );
   }
 
+  testWidgets('add, speak, edit, cancel and confirm card removal', (
+    tester,
+  ) async {
+    final store = _Cards();
+    final robot = await home(
+      tester,
+      board: CommunicationBoard(
+        openCards: () async => store,
+        pickPhoto: () async => null,
+      ),
+    );
+    final stop = tester.getCenter(find.text('Stop'));
+    await tap(tester, find.text(t.board.mine));
+    await tap(tester, find.text(t.cards.add));
+    await tap(tester, find.text(t.cards.save));
+    expect(find.text(t.cards.requiredLabel), findsOneWidget);
+    await tap(tester, find.text(t.cards.photo));
+    expect(find.text(t.cards.photoError), findsNothing);
+    await tap(tester, find.text(t.cards.picture));
+    await tap(tester, find.byTooltip('Outside'));
+    await tester.enterText(find.byType(TextFormField).first, ' Park ');
+    await tester.enterText(
+      find.byType(TextFormField).last,
+      'Let’s go to the park!',
+    );
+    await tap(tester, find.text(t.cards.happy));
+    await tap(tester, find.text(t.cards.save));
+    expect(store.cards.single.picture, BoardWord.outside);
+    expect(store.cards.single.response, CardResponse.happy);
+    expect(find.text('Let’s go to the park!'), findsOneWidget);
+    expect(tester.getCenter(find.text('Stop')), stop);
+    await tap(tester, find.text('Stop'));
+    await tap(tester, find.text('Park'));
+    expect(spoken, isEmpty);
+    expect(
+      tester.widget<HazeFace>(find.byType(HazeFace)).state.reaction,
+      CardResponse.happy.reaction,
+    );
+    await tap(tester, find.text(t.board.say));
+    expect(spoken, ['Let’s go to the park!']);
+    expect(robot.state.aiConsent, AiConsent.unknown);
+    expect(robot.state.aiMessage, isEmpty);
+    await tap(tester, find.byTooltip(t.cards.manage));
+    await tap(tester, find.text('Park'));
+    await tester.enterText(find.byType(TextFormField).first, 'Playground');
+    await tester.enterText(find.byType(TextFormField).last, '');
+    await tap(tester, find.text(t.cards.save));
+    expect(store.cards.single.phrase, 'Playground');
+    await tap(tester, find.byTooltip(t.cards.manage));
+    await tap(tester, find.text('Playground').last);
+    await tap(tester, find.text(t.cards.delete));
+    await tap(tester, find.text(t.cards.cancel));
+    expect(store.cards, hasLength(1));
+    await tap(tester, find.text(t.cards.delete));
+    await tap(tester, find.widgetWithText(FilledButton, t.cards.delete));
+    expect(store.cards, isEmpty);
+    expect(find.text(t.board.placeholder), findsOneWidget);
+    expect(find.text(t.cards.start), findsOneWidget);
+    expect(spoken, hasLength(1));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('failed reads and photo imports leave other choices available', (
+    tester,
+  ) async {
+    var attempts = 0;
+    await home(
+      tester,
+      portuguese: true,
+      board: CommunicationBoard(
+        openCards: () async {
+          if (++attempts == 1) throw const FormatException();
+          return _Cards();
+        },
+        pickPhoto: () async => throw const FormatException(),
+      ),
+    );
+    await tap(tester, find.text(t.board.mine));
+    expect(find.text(t.cards.readError), findsOneWidget);
+    await tap(tester, find.text('Ajuda'));
+    expect(find.text('Preciso de ajuda.'), findsOneWidget);
+    await tap(tester, find.text(t.cards.retry));
+    await tap(tester, find.text(t.cards.add));
+    await tester.enterText(find.byType(TextFormField).first, 'Vovó');
+    await tap(tester, find.text(t.cards.photo));
+    expect(find.text(t.cards.photoError), findsOneWidget);
+    await tap(tester, find.text(t.cards.save));
+    await tap(tester, find.text(t.board.say));
+    expect(spoken, ['Vovó']);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('Talk keeps a draft and board selections clear when closed', (
     tester,
   ) async {
@@ -180,6 +279,37 @@ void main() {
     (const Size(390, 844), 2.0),
     (const Size(768, 1024), 1.0),
   ]) {
+    testWidgets('Portuguese cards and editor at $size with text scale $scale', (
+      tester,
+    ) async {
+      final store = _Cards();
+      await home(
+        tester,
+        size: size,
+        scale: scale,
+        portuguese: true,
+        board: CommunicationBoard(openCards: () async => store),
+      );
+      await tap(tester, find.text(t.board.mine));
+      await tap(tester, find.text(t.cards.add));
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'Fones de ouvido',
+      );
+      await tester.enterText(
+        find.byType(TextFormField).last,
+        'Quero os meus fones de ouvido.',
+      );
+      await tap(tester, find.text(t.cards.quiet));
+      await tap(tester, find.text(t.cards.save));
+      expect(store.cards.single.response, CardResponse.quiet);
+      expect(find.text('Pare').hitTestable(), findsOneWidget);
+      await tap(tester, find.text('Pare'));
+      expect(find.text('Pare, por favor.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('Portuguese board at $size with text scale $scale', (
       tester,
     ) async {
@@ -197,6 +327,27 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });
+  }
+}
+
+class _Cards implements BoardCardStore {
+  @override
+  final List<BoardCard> cards = [];
+
+  @override
+  Future<void> delete(int index) async {
+    cards.removeAt(index);
+  }
+
+  @override
+  Future<void> save(
+    BoardCard card, {
+    int? editing,
+    required int position,
+    Uint8List? newPhoto,
+  }) async {
+    if (editing != null) cards.removeAt(editing);
+    cards.insert(position, card);
   }
 }
 

@@ -184,6 +184,40 @@ board:
   feelings: Sinto
   needs: Preciso
   activities: Quero fazer
+  mine: Meus cartões
+
+cards:
+  start: Crie seu primeiro cartão
+  hint: Use uma foto ou figura de uma pessoa, comida ou lugar favorito.
+  add: Criar cartão
+  manage: Editar cartões
+  done: Concluir
+  edit: Editar cartão
+  editNamed: Editar $name
+  photo: Escolher foto
+  replace: Trocar foto
+  picture: Escolher figura
+  label: Nome do cartão
+  labelHint: Vovó
+  requiredLabel: Dê um nome ao cartão.
+  phrase: O que falar
+  phraseHint: Quero ver a vovó.
+  phraseHelp: Deixe em branco para falar o nome do cartão.
+  response: Reação do Haze
+  caring: Carinho
+  happy: Alegria
+  quiet: Calma
+  position: Posição na prancha
+  save: Salvar cartão
+  delete: Excluir cartão
+  confirm: Excluir “$name”?
+  detail: O cartão será removido do Haze. A foto original continua na sua galeria.
+  cancel: Cancelar
+  retry: Tentar de novo
+  local: Os cartões ficam neste aparelho.
+  readError: Não foi possível abrir seus cartões.
+  writeError: Não foi possível salvar a alteração. Tente de novo.
+  photoError: Não foi possível abrir a foto. Tente outra ou escolha uma figura.
 
 home:
   companion: Um pouco de companhia.
