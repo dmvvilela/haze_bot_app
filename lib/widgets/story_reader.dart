@@ -217,9 +217,14 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final pictureFeelings = story.feelings.keys.where((f) => f.picture != null);
-    final compact = MediaQuery.sizeOf(context).height < 720;
+    final height = MediaQuery.sizeOf(context).height;
+    final small = height < 640 && scene != null;
     final large = MediaQuery.textScalerOf(context).scale(16) > 22;
-    final gap = compact ? 10.0 : 16.0;
+    final (gap, sceneWidth, pictureSize) = switch (height) {
+      _ when small => (7.0, 210.0, 38.0),
+      < 720 => (10.0, 300.0, 44.0),
+      _ => (16.0, 460.0, 56.0),
+    };
     final ending = _action != null;
     return SingleChildScrollView(
       key: ValueKey((opening, ending)),
@@ -230,7 +235,7 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
           if (scene != null) ...[
             Center(
               child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: compact ? 300 : 460),
+                constraints: BoxConstraints(maxWidth: sceneWidth),
                 child: scene,
               ),
             ),
@@ -242,7 +247,7 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
               _line,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleMedium?.copyWith(
-                fontSize: 18,
+                fontSize: small ? 16 : 18,
                 height: 1.32,
               ),
             ),
@@ -253,7 +258,7 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
               _question,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge?.copyWith(
-                fontSize: 20,
+                fontSize: small ? 18 : 20,
                 color: colors.primary,
                 fontWeight: FontWeight.bold,
               ),
@@ -267,10 +272,7 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                   label: _label(f),
                   tint: f.picture!.tint,
                   onTap: () => _change(feeling: f),
-                  picture: CardArt(
-                    picture: f.picture!,
-                    size: compact ? 44 : 56,
-                  ),
+                  picture: CardArt(picture: f.picture!, size: pictureSize),
                 ),
             ]),
             const SizedBox(height: 10),
@@ -279,13 +281,16 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                 _Choice(
                   label: _label(f),
                   onTap: () => _change(feeling: f),
-                  horizontal: !large && MediaQuery.sizeOf(context).width > 350,
+                  horizontal: !large,
                   picture: f == StoryFeeling.both
                       ? Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             for (final item in pictureFeelings)
-                              CardArt(picture: item.picture!, size: 24),
+                              CardArt(
+                                picture: item.picture!,
+                                size: small ? 21 : 24,
+                              ),
                           ],
                         )
                       : const Icon(Icons.question_mark_rounded),

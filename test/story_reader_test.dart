@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -205,6 +207,57 @@ void main() {
     await tap(tester, 'Stop');
     expect(find.byType(StoryReader), findsNothing);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  group('Small phone layout', () {
+    // The default square test glyphs turn "Not sure" into two lines.
+    // Measure button visibility with Flutter's bundled Android font.
+    setUpAll(() async {
+      final sdk = Platform.environment['FLUTTER_ROOT']!;
+      final roboto = FontLoader('Roboto');
+      for (final weight in ['Regular', 'Medium', 'Bold']) {
+        final font = File(
+          '$sdk/bin/cache/artifacts/material_fonts/Roboto-$weight.ttf',
+        );
+        roboto.addFont(
+          font.readAsBytes().then((bytes) => ByteData.sublistView(bytes)),
+        );
+      }
+      await roboto.load();
+    });
+
+    for (final pt in [false, true]) {
+      testWidgets(
+        'four whole feeling buttons above the controls on a small phone (pt: $pt)',
+        (tester) async {
+          tester.view.padding = FakeViewPadding(top: 24, bottom: 24);
+          await start(tester, pt: pt, size: const Size(320, 568));
+          final language = robot.state.config.language;
+          for (final story in FeelingStory.values) {
+            await tap(tester, story.title.text(language));
+            final viewport = tester.getRect(find.byType(SingleChildScrollView));
+            for (final label in [
+              for (final f in story.feelings.keys)
+                if (f.picture != null) f.picture!.text(language).label,
+              t.day.unsure,
+              t.stories.both,
+            ]) {
+              final button = find.widgetWithText(OutlinedButton, label);
+              final rect = tester.getRect(button);
+              expect(rect.top, greaterThanOrEqualTo(viewport.top));
+              expect(
+                rect.bottom,
+                lessThanOrEqualTo(viewport.bottom),
+                reason: '${story.name} • $label',
+              );
+              expect(button.hitTestable(), findsOneWidget);
+            }
+            await tap(tester, pt ? 'Pare' : 'Stop');
+          }
+          await tester.pumpWidget(const SizedBox());
+        },
+      );
+    }
   });
 
   for (final (size, scale) in [
