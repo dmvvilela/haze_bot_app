@@ -299,13 +299,13 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
 
   /// Only an explicit press of Say it reads the selected first-person phrase.
   /// Using a card never adds a message to chat history, prompts or preferences.
-  Future<void> sayBoardWord(BoardChoice word) async {
+  Future<void> sayBoardWord(BoardChoice word) =>
+      readBoardText(word.text(state.config.language).phrase);
+
+  /// A routine label uses the same direct, interruptible voice as a card.
+  Future<void> readBoardText(String text) async {
     if (!_boardActive || isClosed) return;
-    await _speak(
-      word.text(state.config.language).phrase,
-      ignoreSpeechEnabled: true,
-      userMessage: true,
-    );
+    await _speak(text, ignoreSpeechEnabled: true, userMessage: true);
   }
 
   void stopBoardSpeech() {

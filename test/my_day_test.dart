@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -241,6 +239,64 @@ void main() {
     },
   );
 
+  testWidgets('a step is read only on request, with no conversation or note', (
+    tester,
+  ) async {
+    await start(tester);
+    await tap(tester, find.text('Sleepy'));
+    expect(find.text(t.day.restOffer), findsOneWidget);
+    await tap(tester, find.text(t.day.shoes));
+    expect(spoken, isEmpty);
+    await tap(tester, find.byTooltip(t.day.readStep));
+    expect(spoken, [t.day.shoes]);
+    await tap(tester, find.text('Break'));
+    await tap(tester, find.text(t.day.resume));
+    expect(spoken, hasLength(1));
+    expect(robot.state.aiMessage, isEmpty);
+    expect(day.plan.notes, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    'deleting the active photo card on the board removes the step on return',
+    (tester) async {
+      day.plan = day.plan.plan(['garden', 'bag']).start('garden');
+      await start(tester);
+      expect(find.text('Garden'), findsOneWidget);
+      await tap(tester, find.byTooltip(t.board.open));
+      await tap(tester, find.text(t.board.mine));
+      await tap(tester, find.byTooltip(t.cards.manage));
+      await tap(tester, find.text('Garden'));
+      await tap(tester, find.text(t.cards.delete));
+      await tap(tester, find.widgetWithText(FilledButton, t.cards.delete));
+      await tester.pageBack();
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      expect(find.text('Garden'), findsNothing);
+      expect(day.plan.steps, ['bag']);
+      expect(day.plan.done, isEmpty);
+      expect(find.text(t.day.bag), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'a mid-step check-in acknowledges the child and keeps their place',
+    (tester) async {
+      day.plan = day.plan.start('shoes');
+      await start(tester);
+      await tap(tester, find.text(t.day.check));
+      await tap(tester, find.text('Angry'));
+      expect(find.text(BoardWord.angry.text('en').reply), findsOneWidget);
+      expect(day.plan.current, 'shoes');
+      expect(day.plan.notes, isEmpty);
+      await tap(tester, find.text('Break'));
+      await tap(tester, find.text(t.day.resume));
+      expect(find.text(t.day.sideBySide), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets('storage errors allow retry without inventing progress', (
     tester,
   ) async {
@@ -266,6 +322,8 @@ void main() {
       'Portuguese check-in, task, pause and board at $size × $scale',
       (tester) async {
         await start(tester, pt: true, size: size, scale: scale);
+        expect(find.text(t.day.skip).hitTestable(), findsOneWidget);
+        expect(find.text(t.day.unsure).hitTestable(), findsOneWidget);
         await tap(tester, find.text('Feliz'));
         await tap(tester, find.text(t.day.shoes));
         expect(find.text('Pare').hitTestable(), findsOneWidget);

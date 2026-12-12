@@ -220,6 +220,8 @@ cards:
   photoError: Couldn’t open that photo. Try a different one or choose a picture.
 
 day:
+  restOffer: "A break or one small step?"
+  readStep: "Read this step aloud"
   title: "My day"
   prompt: "How are you feeling?"
   check: "Check in"

@@ -291,6 +291,8 @@ class _Translations$day$pt extends Translations$day$en {
 	final TranslationsPt _root; // ignore: unused_field
 
 	// Translations
+	@override String get restOffer => 'Uma pausa ou um passinho?';
+	@override String get readStep => 'Ler este passo em voz alta';
 	@override String get title => 'Meu dia';
 	@override String get prompt => 'Como você está se sentindo?';
 	@override String get check => 'Como me sinto';
@@ -857,6 +859,8 @@ extension on TranslationsPt {
 			'cards.readError' => 'Não foi possível abrir seus cartões.',
 			'cards.writeError' => 'Não foi possível salvar a alteração. Tente de novo.',
 			'cards.photoError' => 'Não foi possível abrir a foto. Tente outra ou escolha uma figura.',
+			'day.restOffer' => 'Uma pausa ou um passinho?',
+			'day.readStep' => 'Ler este passo em voz alta',
 			'day.title' => 'Meu dia',
 			'day.prompt' => 'Como você está se sentindo?',
 			'day.check' => 'Como me sinto',

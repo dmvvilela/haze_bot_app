@@ -220,6 +220,8 @@ cards:
   photoError: Não foi possível abrir a foto. Tente outra ou escolha uma figura.
 
 day:
+  restOffer: "Uma pausa ou um passinho?"
+  readStep: "Ler este passo em voz alta"
   title: "Meu dia"
   prompt: "Como você está se sentindo?"
   check: "Como me sinto"

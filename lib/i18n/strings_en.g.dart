@@ -556,6 +556,12 @@ class Translations$day$en {
 
 	// Translations
 
+	/// en: 'A break or one small step?'
+	String get restOffer => 'A break or one small step?';
+
+	/// en: 'Read this step aloud'
+	String get readStep => 'Read this step aloud';
+
 	/// en: 'My day'
 	String get title => 'My day';
 
@@ -1503,6 +1509,8 @@ extension on Translations {
 			'cards.readError' => 'Couldn’t open your cards.',
 			'cards.writeError' => 'Couldn’t save this change. Please try again.',
 			'cards.photoError' => 'Couldn’t open that photo. Try a different one or choose a picture.',
+			'day.restOffer' => 'A break or one small step?',
+			'day.readStep' => 'Read this step aloud',
 			'day.title' => 'My day',
 			'day.prompt' => 'How are you feeling?',
 			'day.check' => 'Check in',

@@ -45,8 +45,13 @@ class MyDay extends StatefulWidget {
   State<MyDay> createState() => _MyDayState();
 }
 
+enum _Moment { routine, feeling, unsure, celebrate }
+
 class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
   DayStore? _store;
+  // Keep an internally consistent view while the nested board edits cards.
+  // Replace it only after the store has resolved deleted references.
+  late Map<String, _Step> _pictures;
   DayPlan get _plan => _store!.plan;
   bool _loading = true;
   bool _saving = false;
@@ -55,9 +60,8 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
   // These choices live only on this screen. Nothing about the check-in
   // enters the daily progress record, the conversation or the assistant.
   BoardWord? _feeling;
-  bool _unsure = false;
+  _Moment _moment = _Moment.routine;
   bool _checking = false;
-  bool _celebrate = false;
   bool _shared = false;
   Support? _helped;
 
@@ -82,7 +86,10 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     setState(() => _loading = true);
     try {
       _store = await widget.openStore();
-      if (mounted) _schedule();
+      if (mounted) {
+        _pictures = _steps(_store!);
+        _schedule();
+      }
     } catch (_) {
       _store = null;
     } finally {
@@ -111,7 +118,8 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
 
   void _clearMoment() {
     _feeling = null;
-    _unsure = _shared = _checking = _celebrate = false;
+    _moment = _Moment.routine;
+    _shared = _checking = false;
     _helped = null;
   }
 
@@ -122,12 +130,14 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     VoidCallback? after,
   ]) async {
     if (_saving || !mounted) return;
+    context.read<RobotFaceCubit>().stopBoardSpeech();
     final store = _store!;
     final previous = store.plan.date;
     setState(() => _saving = true);
     try {
       await store.refresh(DateTime.now());
       if (!mounted) return;
+      _pictures = _steps(store);
       if (previous != store.plan.date) {
         _clearMoment();
         return;
@@ -172,21 +182,24 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
   }
 
   Future<void> _pause() => _change((p) => p.pause(), () {
-    _checking = _celebrate = false;
+    _checking = false;
+    _moment = _Moment.routine;
   });
 
   void _respond({BoardWord? feeling, bool unsure = false}) {
     _change((p) => p.started ? p : p.choose(), () {
-      _checking = _celebrate = false;
+      _checking = false;
+      _moment = _Moment.routine;
       if (feeling != null || unsure) {
         _feeling = feeling;
-        _unsure = unsure;
+        _moment = unsure ? _Moment.unsure : _Moment.feeling;
         _shared = false;
       }
     });
   }
 
   Future<void> _share(BuildContext context) async {
+    final date = _plan.date;
     final copy = t.day;
     final note = DayNote(feeling: _feeling, helped: _helped);
     final confirmed = await showDialog<bool>(
@@ -215,7 +228,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
         ],
       ),
     );
-    if (confirmed == true && mounted) {
+    if (confirmed == true && mounted && _plan.date == date) {
       await _change((p) => p.note(p.date, note), () => _shared = true);
     }
   }
@@ -233,7 +246,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     if (!mounted) return;
     await _change((p) => result == null ? p : p.plan(result), () {
       if (result != null) {
-        _celebrate = false;
+        _moment = _Moment.routine;
         _helped = null;
       }
     });
@@ -259,13 +272,18 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     final copy = t.day;
     if (stage == DayStage.checkIn) return (HazeReaction.welcome, copy.prompt);
     if (stage == DayStage.resting) return (HazeReaction.peaceful, copy.quiet);
-    if (_celebrate && _plan.done.isNotEmpty) {
+    if (_moment == _Moment.celebrate && _plan.done.isNotEmpty) {
       final last = DayTask.values.asNameMap()[_plan.done.last];
       return (HazeReaction.proud, last?.praise ?? copy.win);
     }
-    if (_unsure) return (HazeReaction.caring, copy.unsureReply);
+    if (_moment == _Moment.unsure) {
+      return (HazeReaction.caring, copy.unsureReply);
+    }
     final feeling = _feeling;
-    if (feeling != null && stage != DayStage.doing) {
+    if (_moment == _Moment.feeling && feeling != null) {
+      if (feeling == BoardWord.sleepy) {
+        return (HazeReaction.peaceful, copy.restOffer);
+      }
       return (feeling.reaction, feeling.text(_language).reply);
     }
     return switch (stage) {
@@ -297,6 +315,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
               if (_store != null)
                 PopupMenuButton<_FamilyAction>(
                   enabled: !_saving,
+                  onOpened: context.read<RobotFaceCubit>().stopBoardSpeech,
                   tooltip: t.day.family,
                   icon: const Icon(Icons.family_restroom_rounded),
                   itemBuilder: (_) => [
@@ -346,7 +365,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     final checking = stage == DayStage.checkIn;
     final resting = stage == DayStage.resting;
     final finished = stage == DayStage.finished;
-    final tasks = _steps(_store!);
+    final tasks = _pictures;
     final children = <Widget>[
       if (checking)
         _CheckIn(language: _language, respond: _respond)
@@ -362,10 +381,10 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
             current: tasks[_plan.current]!,
             next: tasks[_plan.next],
             done: () => _change((p) => p.finishStep(), () {
-              _celebrate = true;
-              _unsure = false;
+              _moment = _Moment.celebrate;
             }),
-            change: () => _change((p) => p.choose()),
+            change: () =>
+                _change((p) => p.choose(), () => _moment = _Moment.routine),
           )
         else if (finished)
           _Reflection(
@@ -386,7 +405,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
           _Choices(
             pending: [for (final id in _plan.pending) tasks[id]!],
             start: (id) => _change((p) => p.start(id), () {
-              _celebrate = _unsure = false;
+              _moment = _Moment.routine;
             }),
           ),
         if (_plan.done.isNotEmpty && _plan.current == null)
@@ -394,7 +413,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
             done: [for (final id in _plan.done) tasks[id]!],
             undo: () => _change((p) => p.undo(), () {
               _helped = null;
-              _celebrate = false;
+              _moment = _Moment.routine;
             }),
           ),
         if (_feeling != null || _helped != null)
@@ -412,7 +431,10 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
             label: Text(copy.home),
           ),
         TextButton.icon(
-          onPressed: () => setState(() => _checking = true),
+          onPressed: () {
+            robot.stopBoardSpeech();
+            setState(() => _checking = true);
+          },
           icon: _feeling == null
               ? const Icon(Icons.mood)
               : CardArt(picture: _feeling!, size: 28),

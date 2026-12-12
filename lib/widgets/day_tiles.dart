@@ -45,20 +45,35 @@ class _DayFace extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final face = RepaintBoundary(
+      child: HazeFace(
+        framed: false,
+        look: robot.plus.look,
+        state: state,
+        unmeteredSpeech: robot.voice.unmeteredSpeech,
+      ),
+    );
+    final size = MediaQuery.sizeOf(context);
+    if (size.height < 660 && size.width <= size.height) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Row(
+          children: [
+            SizedBox(width: size.width * .32, height: 76, child: face),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Semantics(
+                liveRegion: true,
+                child: Text(reply, style: theme.textTheme.titleMedium),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     return Column(
       children: [
-        SizedBox(
-          height: height,
-          width: height * 1.65,
-          child: RepaintBoundary(
-            child: HazeFace(
-              framed: false,
-              look: robot.plus.look,
-              state: state,
-              unmeteredSpeech: robot.voice.unmeteredSpeech,
-            ),
-          ),
-        ),
+        SizedBox(height: height, width: height * 1.65, child: face),
         Padding(
           padding: const EdgeInsets.fromLTRB(8, 4, 8, 20),
           child: Semantics(
@@ -145,9 +160,27 @@ class _CheckIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final small = MediaQuery.sizeOf(context).shortestSide < 360;
+    final largeText = MediaQuery.textScalerOf(context).scale(15) > 20;
+    final alternatives = Wrap(
+      alignment: WrapAlignment.spaceEvenly,
+      spacing: 8,
+      children: [
+        OutlinedButton.icon(
+          onPressed: () => respond(unsure: true),
+          icon: const Icon(Icons.question_mark_rounded),
+          label: Text(t.day.unsure),
+        ),
+        TextButton.icon(
+          onPressed: () => respond(),
+          icon: const Icon(Icons.skip_next_rounded),
+          label: Text(t.day.skip),
+        ),
+      ],
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (largeText) ...[alternatives, const SizedBox(height: 10)],
         _Grid([
           for (final word in BoardWord.values.where(
             (w) => w.group == BoardGroup.feelings,
@@ -163,23 +196,7 @@ class _CheckIn extends StatelessWidget {
               () => respond(feeling: word),
             ),
         ], 3),
-        const SizedBox(height: 16),
-        Wrap(
-          alignment: WrapAlignment.spaceEvenly,
-          spacing: 8,
-          children: [
-            OutlinedButton.icon(
-              onPressed: () => respond(unsure: true),
-              icon: const Icon(Icons.question_mark_rounded),
-              label: Text(t.day.unsure),
-            ),
-            TextButton.icon(
-              onPressed: () => respond(),
-              icon: const Icon(Icons.skip_next_rounded),
-              label: Text(t.day.skip),
-            ),
-          ],
-        ),
+        if (!largeText) ...[SizedBox(height: small ? 6 : 16), alternatives],
       ],
     );
   }
@@ -228,6 +245,10 @@ class _Doing extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final small = MediaQuery.sizeOf(context).shortestSide < 360;
+    final robot = context.read<RobotFaceCubit>();
+    final speaking = context.select<RobotFaceCubit, bool>(
+      (c) => c.state.isSpeaking,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -235,15 +256,38 @@ class _Doing extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                t.day.now,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.primary,
-                ),
+              Stack(
+                alignment: Alignment.topCenter,
+                children: [
+                  Column(
+                    children: [
+                      Text(
+                        t.day.now,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      current.draw(small ? 86 : 116),
+                    ],
+                  ),
+                  Positioned(
+                    right: 0,
+                    top: 0,
+                    child: IconButton(
+                      onPressed: speaking
+                          ? robot.stopBoardSpeech
+                          : () => robot.readBoardText(current.label),
+                      tooltip: speaking ? t.board.stopVoice : t.day.readStep,
+                      icon: Icon(
+                        speaking
+                            ? Icons.stop_circle_outlined
+                            : Icons.volume_up_outlined,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 6),
-              Center(child: current.draw(small ? 86 : 116)),
               const SizedBox(height: 8),
               Text(
                 current.label,
