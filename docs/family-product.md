@@ -1,0 +1,104 @@
+# Haze for families
+
+**Haze can be sad with a child. The child never owes Haze a smile.**
+
+The child's well-being comes first. We want parents to spend less time
+repeating instructions and more time noticing what their child can do.
+Discipline means practicing how to choose, start, ask for support, and try
+again. A child who says “I need help” has done something worth recognizing.
+
+This is product direction. The [communication board](../lib/widgets/communication_board.dart)
+and [personal cards](../lib/models/board_card.dart) exist today. The routine,
+check-in, family review, and subscription below are proposals to test.
+
+## Five pillars
+
+| Pillar | What the child can say | What a parent gains |
+| --- | --- | --- |
+| Communicate | “I can tell you what I need.” | A way to listen even when speaking is hard. |
+| Feel | “I can name a feeling or say I'm unsure.” | A starting point for a conversation. |
+| Grow | “I can choose a step and try it.” | A shared plan for mornings and chores. |
+| Play | “I can practice while we play.” | A chance to explore feelings together during a calm moment. |
+| Companionship | “Haze is glad to see me, even on a hard day.” | A familiar way to reconnect with their child. |
+
+## How Haze responds
+
+| What happens | What the child experiences |
+| --- | --- |
+| “I feel sad.” | Haze can look sad too. “I’m here with you.” Offer quiet company or the option to share more. |
+| “I don’t know how I feel.” | Accept the answer. The child can skip the check-in and use everything else. |
+| “No” or “Stop” | End the prompt. No disappointed face, repeated request, or lost reward. The child can return when ready. |
+| “I need a break.” | Pause the routine and keep their place. Give them control over resuming. |
+| “Can you help?” | Offer words to show or say to someone nearby. Keep the child's own voice distinct from Haze's reply. |
+| The child marks a step done | Name the effort. “You found both shoes!” Offer a quiet celebration or a simple check mark. |
+| The family returns after a week away | Greet them warmly. Nothing has wilted, vanished, or suffered in their absence. |
+
+Apply this to the face, voice, animation, reminders, and rewards together.
+A frown after a skipped task can send the same message as a guilt trip.
+Never tie Haze's affection to finishing chores, choosing a cheerful feeling,
+returning tomorrow, or paying. Keep the communication board within reach.
+
+## One morning to test
+
+Start with families of children around 6–8 who like picture cues. Use the
+child's preferred words and pictures. Reading and speaking are optional.
+
+1. **Plan together.** A parent adds photos of shoes and a backpack. The child
+   picks which to do first. When a step has a fixed time, say so plainly and
+   offer a real choice about how to do it.
+2. **Check in.** “How are you feeling?” The child chooses tired. Haze offers
+   “One step at a time” or “Ask for help.” The child can also skip.
+3. **Try one step.** Show the shoes now and the backpack next. The child
+   taps Help and chooses “Can you help me tie my shoes?” Speech stays
+   voluntary. The parent helps with the laces.
+4. **Notice the win.** The child marks the step done. Haze offers a small
+   celebration. A parent might say, “You got your shoes on and told me
+   exactly where you needed help.”
+5. **Learn together.** Later, ask “What helped?” Let the child choose
+   “Doing it together,” “More time,” or their own words. Offer to use that
+   choice tomorrow. Keep a way to change it.
+
+The morning can go well even if the child still feels tired. Give every
+feeling the same welcome.
+
+## What a family can learn
+
+Make check-ins useful immediately, even with history off. Keep any saved
+reflections optional and local. Show the child what would be saved, who
+could see it, and how to remove it. Keep everyday board taps out of history.
+Never infer feelings from silence, response time, a photo, or an unfinished task.
+
+For a parent, a useful weekly question is “Would putting the shoes by the
+door tonight make tomorrow easier?” Avoid obedience scores, mood grades,
+and reports that treat a request for help as a failure.
+
+Test one routine for a week. Ask the parent whether they needed fewer
+reminders and ask the child whether they had a say and want to use Haze
+again. Fewer reminders alone cannot establish success. A child doing a
+familiar routine without opening the app can be a win.
+
+## Why a parent would subscribe
+
+Subscriptions should fund ongoing help as family life changes. Test a
+parent-only offer for adapting routines across school days, weekends, and
+new situations, with fresh picture sets and optional shared reviews.
+Keep communication, asking for help, and a complete first routine usable
+for free. Preserve access to family-created words, pictures, and routines
+if a subscription ends.
+
+Honor [Haze Plus lifetime purchases](haze-plus-setup.md) and restores
+independently. Pricing, billing periods, and the paid feature mix are open.
+Keep offers out of the child's experience, especially during a difficult moment.
+
+## Parent-facing copy to test
+
+Use these drafts once the routine experience is available. Test them with
+families before making claims about results.
+
+| | English | Português do Brasil |
+| --- | --- | --- |
+| Store title | Haze – Routines & Feelings | Haze – Rotinas e Emoções |
+| First screenshot | Tired of asking five times? | Cansou de pedir cinco vezes? |
+| Second screenshot | Show what comes next with your own photos. | Mostre o próximo passo com fotos de casa. |
+| Third screenshot | Give your child a way to say “I need help.” | Dê ao seu filho um jeito de dizer “Preciso de ajuda”. |
+| Fourth screenshot | Celebrate the steps they take on their own. | Comemore cada passo que seu filho dá por conta própria. |

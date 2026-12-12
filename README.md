@@ -4,6 +4,8 @@ A cute robot face app inspired by LOOI with expressive emotions, customizable co
 
 <img src="assets/images/logo.png" width="150" alt="HazeBot Logo"/>
 
+[Family product principles and proposed routines](docs/family-product.md)
+
 ## 📸 Screenshots
 
 <div align="center">
