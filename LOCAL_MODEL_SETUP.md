@@ -1,59 +1,39 @@
-# Haze's on-device brain (local, no server)
+# Haze’s on-device models
 
-Haze now thinks **entirely on the phone** using [`flutter_gemma`](https://pub.dev/packages/flutter_gemma).
-There is no backend and no API key at runtime — a small Gemma model is downloaded
-once on first use and then runs fully offline. If the model can't be downloaded or
-the device can't run it, Haze falls back to built-in canned lines (so it never breaks).
+Haze handles familiar English and Brazilian Portuguese messages locally. The Talk shortcuts use the same route as typing. For other messages, Aurea reads local cues and Gemma 3 1B IT generates a reply in one pass after opt-in. LiteRT-LM loads the 584,417,280-byte int4 bundle. The phone synthesizes the voice. The speaker button in Talk controls spoken replies independently of sound effects. Quiet gives a silent response.
 
-## How it works
+The four Talk shortcuts stay available while the model downloads or answers. Choosing one replaces the pending reply immediately. Any download continues in the background. Haze ignores an interrupted answer and keeps the new exchange as context.
 
-- **Model:** Gemma 3 1B (`gemma3-1b-it-int4.task`, ~0.5 GB), text-only.
-- **Contract:** the model replies with one line of JSON — `{"emotion": "...", "say": "..."}` —
-  where `emotion` is one of Haze's 8 existing faces. The cubit drives the face and
-  speaks the line through the existing TTS. See `lib/services/haze_brain.dart`.
-- **Lifecycle:** first AI action downloads + loads the model (progress shown in the
-  Talk dialog), then it's cached for next launches.
+## Model distribution
 
-## Getting the model onto the device (first run)
+The default download uses an immutable revision of a public Hugging Face redistribution. On native platforms Haze checks the size and upstream SHA-256 before opening a new download. Subsequent launches reuse the verified file. The expected SHA-256 is `1325ae366d31950f137c9c357b9fa89448b176d76998180c08ceaca78bba98be`. A legacy MediaPipe `.task` file requires a new LiteRT-LM download. [Upstream model and terms](https://huggingface.co/litert-community/Gemma3-1B-IT) · [Pinned download source](https://huggingface.co/MiCkSoftware/Gemma3-1B-IT-LiteRT/tree/e508041913dc52b6f5be33fc693bf0abf04659ac)
 
-Config is read from a runtime **`.env`** file (loaded by `flutter_dotenv`). Gemma is
-license-gated on Hugging Face, so the first-run download needs a **free** token:
+To use your own static host, fetch the same upstream file using `tool/fetch_model.sh`, then build with `--dart-define=HAZE_MODEL_URL=https://your-host/gemma3-1b-it-int4.litertlm`. The fetch script can use a local Hugging Face read token. The mobile app needs only the public URL. Host credentials and the local `.env` file stay on the build machine.
 
-1. Accept the Gemma license once at <https://huggingface.co/litert-community/Gemma3-1B-IT>.
-2. Create a read token at <https://huggingface.co/settings/tokens>.
-3. Put it in `.env` (gitignored):
+The LiteRT inference engine supports 64-bit ARM Android devices running Android 11 or newer. Older phones can still use Haze’s built-in interactions. On iOS the app uses its existing iOS 16 deployment target and CocoaPods configuration for voice playback.
 
-   ```
-   HUGGINGFACE_TOKEN=hf_xxxxxxxxxxxxxxxxx
-   ```
+## Offline voice experiment
 
-4. Run normally:
+`tool/litert_device_probe.dart` is a separate Flutter entry point for a physical phone. It deliberately runs both model appraisal and generation, even for familiar messages, to compare the models using the same recordings across phones. Its timings measure this two-pass baseline. The regular app downloads only Gemma 3.
 
-   ```bash
-   flutter run
-   ```
+Use a separate development app identifier when a store copy of Haze is installed. Stage the following files in the test app’s documents directory (`app_flutter` on Android and `Documents` on iOS).
 
-### Alternative: self-host the model (no token)
+| File | Contents |
+| --- | --- |
+| `gemma3-1b-it-int4.litertlm` | The verified Gemma 3 bundle above. |
+| `gemma-4-E2B-it.litertlm` | The generic 2,588,147,712-byte mobile bundle, SHA-256 `181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c`. [E2B model](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/tree/2e12bfd869b2962984f97a1f2a26807316d534cc) |
+| `en.wav` | “I am tired. Can you stay with me for a bit?” |
+| `pt.wav` | “Tô cansado. Fica comigo um pouco?” |
 
-Host the `.task` file anywhere static (your own bucket / a GitHub release) and point
-Haze at it via `.env` — no Hugging Face token needed:
+Use mono 16 kHz PCM WAVs. Launch with `flutter run --profile -d DEVICE -t tool/litert_device_probe.dart`. To exercise a fresh network install of the small model, put its URL in `model-url.txt` in the same directory. The offline test reads the staged bundles directly. The probe appends transcripts, replies, timings and playback results to `haze-probe.jsonl` in that directory. Speech-file readiness measures the time until a complete synthesized reply is available to the robot voice player. Playback completion includes the duration of the spoken reply.
 
-```
-HAZE_MODEL_URL=https://example.com/gemma3-1b-it-int4.task
-```
+### Motorola Edge 40 Neo, Android 15, December 3, 2026
 
-Both keys are read in `lib/services/haze_brain.dart` (`HAZE_MODEL_URL`, `HUGGINGFACE_TOKEN`).
+The test app ran on CPU with Android’s internet permission removed. Gemma 3 received typed text. E2B received a prerecorded, synthetic WAV, transcribed it locally, then used the same Aurea and speech pipeline. The times below run from input ready to the first nonzero playback level reported by Haze’s robot voice player, with the model already loaded. Each cell represents one turn.
 
-## Platform notes
+| Model and input | English playback start | Portuguese playback start |
+| --- | ---: | ---: |
+| Gemma 3 1B, text | 15.0 s | 16.5 s |
+| Gemma 4 E2B, recorded speech | 21.2 s | 16.3 s |
 
-- **Android:** `INTERNET` permission + optional OpenCL libs are already declared in
-  `AndroidManifest.xml`.
-- **iOS:** Podfile is pinned to iOS 16 with static linking. Run `pod install` in `ios/`
-  after `flutter pub get`.
-
-## Tuning
-
-- Swap the model by changing the default URL (e.g. `gemma3-1b-it-int8.task` for a bit
-  more quality, or a Gemma 3 270M build for ultra-low-end devices).
-- Personality lives in `_systemInstruction` in `haze_brain.dart`; sampling
-  (`temperature`, `topK`, `topP`) is set in `createChat(...)`.
+E2B transcribed the English request in 6.2 seconds and the Portuguese request in 3.4 seconds. Both transcripts preserved the spoken words. The Portuguese punctuation differed. E2B recognized the request for company in both languages. Gemma 3 offered company in its reply but rated the same messages as a threat and missed the connection cue in Aurea. A separate test in Haze’s Talk screen verified that Gemma 3 could greet a pet by name after an ordinary typed request. Live microphone capture and iPhone inference still need device verification.

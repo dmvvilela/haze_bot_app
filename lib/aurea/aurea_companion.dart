@@ -30,31 +30,35 @@ class AureaAppraisal {
 
   double operator [](String key) => values[key] ?? 0;
 
-  /// Conservative local cues when the optional language model is unavailable.
-  /// Unrecognized messages stay neutral; this is not language understanding.
+  /// Local cues for the face, available before a model has loaded.
   factory AureaAppraisal.offline(String text) {
-    final t = text.toLowerCase();
+    final t = text.toLowerCase().replaceAll('’', "'");
     bool has(
       String pattern,
     ) => RegExp(pattern, unicode: true).allMatches(t).any((match) {
       final prefix = t.substring(0, match.start);
       return !RegExp(
-        r'\b(not|never|não|nunca|sem)\s+(?:(?:feeling|feel|estou|com)\s+)?$',
+        r"\b(not|never|don't|dont|didn't|didnt|isn't|não|nao|nunca|sem)\s+"
+        r'(?:(?:feeling|feel|estou|tô|está|com|really|very|muito|mais|a|um|quero|want)\s+)*$',
       ).hasMatch(prefix);
     });
     return AureaAppraisal.fromJson({
       'loss':
           has(
-            r'\b(failed|lost|loss|sad|miss|perdi|perdeu|triste|falhei|saudade)\b',
+            r'\b(failed|lost|loss|sad|lonely|upset|perdi|perdeu|triste|falhei|saudade)\b|\bmiss (you|my)\b|😢',
           )
           ? .65
           : 0,
       'threat':
-          has(r'\b(scared|afraid|worried|fear|medo|assustado|preocupad[oa])\b')
+          has(
+            r'\b(scared|afraid|worried|fear|nervous|anxious|medo|assustad[oa]|preocupad[oa]|nervos[oa]|ansios[oa])\b',
+          )
           ? .65
           : 0,
       'connection':
-          has(r'\b(hug|thanks|thank|love|abraço|obrigad[oa]|carinho|amo)\b')
+          has(
+            r'\b(hug|thanks|thank|love|stay with me|keep me company|abraço|obrigad[oa]|carinho|amo|(?:fica|fique|ficar) comigo|companhia)\b',
+          )
           ? .65
           : 0,
       'benefit': has(r'\b(won|passed|gift|ganhei|passei|presente|consegui)\b')

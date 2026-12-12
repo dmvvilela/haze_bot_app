@@ -466,8 +466,38 @@ class Translations$home$en {
 	/// en: 'Playing it back…'
 	String get replaying => 'Playing it back…';
 
-	/// en: 'A little thinking…'
-	String get thinking => 'A little thinking…';
+	/// en: 'Haze is thinking…'
+	String get thinking => 'Haze is thinking…';
+
+	/// en: 'Haze is waking up…'
+	String get waking => 'Haze is waking up…';
+
+	/// en: 'Getting ready… $n%'
+	String downloading({required Object n}) => 'Getting ready… ${n}%';
+
+	/// en: 'Gentle motion'
+	String get gentleMotion => 'Gentle motion';
+
+	/// en: 'Still eyes and thought bubbles, with mouth movement for speech.'
+	String get gentleMotionHint => 'Still eyes and thought bubbles, with mouth movement for speech.';
+
+	/// en: 'Mute chat voice'
+	String get muteChat => 'Mute chat voice';
+
+	/// en: 'Turn on chat voice'
+	String get unmuteChat => 'Turn on chat voice';
+
+	/// en: 'Hi'
+	String get hello => 'Hi';
+
+	/// en: 'Hug'
+	String get hug => 'Hug';
+
+	/// en: 'I did it!'
+	String get proud => 'I did it!';
+
+	/// en: 'Quiet'
+	String get quiet => 'Quiet';
 
 	/// en: 'Haze is speaking'
 	String get speaking => 'Haze is speaking';
@@ -1099,7 +1129,17 @@ extension on Translations {
 			'home.show' => 'Show controls',
 			'home.listening' => 'Listening to you…',
 			'home.replaying' => 'Playing it back…',
-			'home.thinking' => 'A little thinking…',
+			'home.thinking' => 'Haze is thinking…',
+			'home.waking' => 'Haze is waking up…',
+			'home.downloading' => ({required Object n}) => 'Getting ready… ${n}%',
+			'home.gentleMotion' => 'Gentle motion',
+			'home.gentleMotionHint' => 'Still eyes and thought bubbles, with mouth movement for speech.',
+			'home.muteChat' => 'Mute chat voice',
+			'home.unmuteChat' => 'Turn on chat voice',
+			'home.hello' => 'Hi',
+			'home.hug' => 'Hug',
+			'home.proud' => 'I did it!',
+			'home.quiet' => 'Quiet',
 			'home.speaking' => 'Haze is speaking',
 			'home.done' => 'Done',
 			'home.close' => 'Close',

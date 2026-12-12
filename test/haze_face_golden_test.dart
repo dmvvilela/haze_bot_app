@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haze_bot_app/cubits/robot_face_cubit.dart';
+import 'package:haze_bot_app/aurea/haze_turn.dart';
 import 'package:haze_bot_app/models/robot_config.dart';
 import 'package:haze_bot_app/widgets/haze_face.dart';
 
@@ -32,6 +33,50 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('Haze shows distinct reactions in chat with gentle motion', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 1050);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final states = [
+      const RobotFaceState(isLoadingAI: true),
+      for (final reaction in HazeReaction.values)
+        RobotFaceState(reaction: reaction),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: RepaintBoundary(
+          key: _faceKey,
+          child: ColoredBox(
+            color: const Color(0xff0a1018),
+            child: Wrap(
+              children: [
+                for (final state in states)
+                  SizedBox(
+                    width: 360,
+                    height: 350,
+                    child: HazeFace(
+                      framed: false,
+                      state: state.copyWith(
+                        config: const RobotConfig(gentleMotion: true),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 30));
+    await expectLater(
+      find.byKey(_faceKey),
+      matchesGoldenFile('goldens/haze_reactions.png'),
+    );
+  });
+
   for (final expression in RobotExpression.values) {
     testWidgets('haze face — ${expression.name}', (tester) async {
       tester.view.physicalSize = const Size(900, 1100);

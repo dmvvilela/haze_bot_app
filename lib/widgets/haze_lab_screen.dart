@@ -10,8 +10,7 @@ import '../cubits/mix_game_cubit.dart';
 import '../cubits/robot_face_cubit.dart';
 import '../i18n/strings.g.dart';
 import '../services/sound_service.dart';
-import '../services/haze_brain.dart';
-import 'ai_consent_dialog.dart';
+import 'talk_dialog.dart';
 import 'robot_face_widget.dart';
 import '../theme/haze_theme.dart';
 
@@ -465,27 +464,7 @@ class _LabEventComposerState extends State<_LabEventComposer> {
   }
 
   void _send() {
-    final text = _controller.text.trim();
-    if (text.isEmpty) return;
-    final cubit = context.read<RobotFaceCubit>();
-
-    void respond() {
-      cubit.talkToHaze(text);
-      _controller.clear();
-    }
-
-    if (cubit.state.aiConsent == AiConsent.unknown) {
-      showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => BlocProvider.value(
-          value: cubit,
-          child: AiConsentDialog(onResolved: respond),
-        ),
-      );
-    } else {
-      respond();
-    }
+    sendToHaze(context, _controller);
   }
 
   @override

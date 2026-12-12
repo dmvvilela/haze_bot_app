@@ -193,7 +193,17 @@ home:
   show: Show controls
   listening: Listening to you…
   replaying: Playing it back…
-  thinking: A little thinking…
+  thinking: Haze is thinking…
+  waking: Haze is waking up…
+  downloading: "Getting ready… $n%"
+  gentleMotion: Gentle motion
+  gentleMotionHint: Still eyes and thought bubbles, with mouth movement for speech.
+  muteChat: Mute chat voice
+  unmuteChat: Turn on chat voice
+  hello: Hi
+  hug: Hug
+  proud: I did it!
+  quiet: Quiet
   speaking: Haze is speaking
   done: Done
   close: Close

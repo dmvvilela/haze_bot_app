@@ -12,6 +12,7 @@ import 'dart:async';
 
 import '../models/robot_config.dart';
 import '../aurea/aurea_companion.dart';
+import '../aurea/haze_turn.dart';
 import '../aurea/aurea_model.dart';
 import '../i18n/strings.g.dart';
 import '../services/haze_brain.dart';
@@ -55,6 +56,9 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   final FlutterTts _flutterTts;
   final HazeBrain _brain;
   AureaCompanion? companion;
+  late final Future<AureaCompanion> _conversation = rootBundle
+      .loadString('assets/aurea/prototype.json')
+      .then((data) => AureaCompanion(AureaCatalog.decode(data)));
   final TimerService _timerService = TimerService();
   final SoundService sounds = SoundService();
   final RobotVoiceService voice;
@@ -71,6 +75,10 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   Timer? _idleTimer;
   Timer? _dizzyTimer;
   Timer? _secretMessageTimer;
+  Timer? _reactionTimer;
+  int _turnId = 0;
+  int get turnId => _turnId;
+  Future<String>? _activeReply;
   final List<DateTime> _recentTaps = [];
   DateTime? _lastShake;
   bool _idleSleeping = false;
@@ -411,6 +419,25 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     emit(state.copyWith(config: newConfig));
   }
 
+  void setGentleMotion(bool enabled) {
+    emit(state.copyWith(config: state.config.copyWith(gentleMotion: enabled)));
+  }
+
+  void toggleChatVoice() {
+    final enabled = !state.config.chatVoiceEnabled;
+    emit(
+      state.copyWith(config: state.config.copyWith(chatVoiceEnabled: enabled)),
+    );
+    if (!enabled) _stopSpeech();
+  }
+
+  void _stopSpeech() {
+    _speechRequest++;
+    if (state.isSpeaking) emit(state.copyWith(isSpeaking: false));
+    unawaited(_safeTtsCall(_flutterTts.stop, 'stop speech'));
+    unawaited(voice.stopPlayback());
+  }
+
   void toggleRobotVoice() {
     final newConfig = state.config.copyWith(
       robotVoiceEnabled: !state.config.robotVoiceEnabled,
@@ -584,6 +611,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       if (isClosed ||
           state.config.neverSleep ||
           _labActive ||
+          state.isLoadingAI ||
           state.isSpeaking ||
           state.isTimerRunning ||
           state.mimicStatus != MimicStatus.idle) {
@@ -1286,7 +1314,10 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return Future.value();
     _recordActivity();
-    return _respond(trimmed, speakEvenIfSpeechDisabled: true);
+    return _respond(
+      trimmed,
+      turn: HazeTurn.interpret(trimmed, state.config.language),
+    );
   }
 
   /// Invite a short conversational moment.
@@ -1297,54 +1328,115 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     );
   }
 
-  /// Shared path for every Haze utterance: make sure the brain is ready, ask it
-  /// to interpret the event, let Aurea respond, then find words and speak.
+  /// Chat uses local cues immediately, with at most one generation. The
+  /// optional "Say something" action has no user text to interpret locally.
   Future<void> _respond(
     String userText, {
-    bool speakEvenIfSpeechDisabled = false,
+    HazeTurn? turn,
     String? builtInReply,
   }) async {
-    if (isClosed || state.isLoadingAI) return;
+    // A shortcut can interrupt a long wait, including the first download.
+    if (isClosed || (state.isLoadingAI && turn?.localReply == null)) return;
+    final id = ++_turnId;
+    bool current() => !isClosed && id == _turnId;
+    final local = turn?.localReply ?? builtInReply;
+    final useModel =
+        local == null &&
+        state.aiConsent == AiConsent.granted &&
+        state.brainStatus != BrainStatus.unavailable;
     _secretMessageTimer?.cancel();
-    emit(state.copyWith(isLoadingAI: true, chemistryReaction: ''));
-    // Only ever download / load the model once the user has opted in. Without
-    // consent the brain stays unloaded and respond() returns a canned line.
+    _reactionTimer?.cancel();
+    if (turn != null) {
+      _performanceId++;
+      _dizzyTimer?.cancel();
+      // A request for silence shouldn't be followed by the idle sleep sound.
+      if (turn.silent) _idleTimer?.cancel();
+      if (state.isSpeaking || turn.silent) _stopSpeech();
+    }
+    mood.releaseExpression();
+    emit(
+      state.copyWith(
+        isLoadingAI: useModel,
+        aiMessage: '',
+        chemistryReaction: '',
+        reaction: turn?.reaction,
+        isPressed: false,
+        lookTarget: null,
+      ),
+    );
     try {
-      if (state.aiConsent == AiConsent.granted &&
-          state.brainStatus != BrainStatus.unavailable) {
-        await prepareBrain();
+      final body = companion ?? await _conversation;
+      if (!current()) return;
+      companion = body;
+      if (turn != null) body.observe(turn.appraisal);
+      var reply = local;
+      if (reply == null) {
+        if (useModel) {
+          await prepareBrain();
+          // LiteRT can still be finishing an interrupted generation. Only
+          // another model request waits for it. Local turns always skip it.
+          if (_activeReply != null) await _activeReply;
+          if (!current()) return;
+        }
+        Future<String> generate() async {
+          if (turn == null) {
+            final event = await _brain.appraise(userText, useModel: useModel);
+            if (!current()) return '';
+            body.observe(event);
+          }
+          return _brain.respond(
+            userText: userText,
+            languageCode: state.config.language,
+            companion: body,
+            useModel: useModel,
+          );
+        }
+
+        final pending = generate();
+        if (useModel) _activeReply = pending;
+        try {
+          reply = await pending;
+        } finally {
+          if (useModel) _activeReply = null;
+        }
+        if (!current()) return;
       }
-      if (isClosed) return;
-      companion ??= AureaCompanion(
-        AureaCatalog.decode(
-          await rootBundle.loadString('assets/aurea/prototype.json'),
-        ),
-      );
-      final appraisal = await _brain.appraise(
-        userText,
-        useModel: state.aiConsent == AiConsent.granted,
-      );
-      if (isClosed) return;
-      companion!.observe(appraisal);
-      mood.releaseExpression();
-      final reply = await _brain.respond(
-        userText: userText,
-        languageCode: state.config.language,
-        companion: companion!,
-        builtInReply: builtInReply,
-        useModel: state.aiConsent == AiConsent.granted,
-      );
-      if (isClosed) return;
-      emit(state.copyWith(aiMessage: reply, isLoadingAI: false));
-      if (state.config.speechEnabled || speakEvenIfSpeechDisabled) {
-        await _speak(
-          reply,
-          affect: companion!.expression,
-          ignoreSpeechEnabled: speakEvenIfSpeechDisabled,
+      if (reply.isEmpty && turn != null) {
+        reply = _localLine(
+          'I didn’t catch that. Can you say it another way?',
+          'Não entendi. Pode falar de outro jeito?',
         );
       }
-    } catch (e) {
-      if (!isClosed) emit(state.copyWith(isLoadingAI: false));
+      if (builtInReply == null) _brain.rememberExchange(userText, reply);
+      emit(state.copyWith(aiMessage: reply, isLoadingAI: false));
+      final speak = turn == null
+          ? state.config.speechEnabled
+          : state.config.chatVoiceEnabled && !turn.silent;
+      if (speak && !mood.pinned) {
+        await _speak(
+          reply,
+          affect: body.expression,
+          ignoreSpeechEnabled: turn != null,
+        );
+      }
+    } catch (error) {
+      if (current()) {
+        emit(
+          state.copyWith(
+            isLoadingAI: false,
+            reaction: null,
+            aiMessage:
+                local ??
+                _localLine('Could you try again?', 'Pode tentar de novo?'),
+          ),
+        );
+      }
+    } finally {
+      if (current() && state.reaction != null) {
+        _reactionTimer = Timer(const Duration(seconds: 7), () {
+          if (current()) emit(state.copyWith(reaction: null));
+        });
+      }
     }
   }
 
@@ -1372,6 +1464,8 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
 
   @override
   Future<void> close() async {
+    _turnId++;
+    _reactionTimer?.cancel();
     plus.dispose();
     _speechRequest++;
     _idleTimer?.cancel();

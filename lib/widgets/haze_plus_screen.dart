@@ -4,6 +4,7 @@ import '../i18n/strings.g.dart';
 import '../models/haze_look.dart';
 import '../models/robot_config.dart';
 import '../services/haze_plus_controller.dart';
+import '../services/haze_brain.dart';
 import '../services/robot_voice_service.dart';
 import 'haze_face.dart';
 
@@ -171,6 +172,8 @@ class _HazePlusScreenState extends State<HazePlusScreen> {
                                     state: widget.faceState.copyWith(
                                       isSpeaking: false,
                                       isLoadingAI: false,
+                                      reaction: null,
+                                      brainStatus: BrainStatus.idle,
                                       mimicStatus: MimicStatus.idle,
                                       isBlinking: false,
                                       config: widget.faceState.config.copyWith(

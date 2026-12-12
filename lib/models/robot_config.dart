@@ -11,6 +11,8 @@ abstract class RobotConfig with _$RobotConfig {
     @Default(Colors.cyan) @ColorConverter() Color eyeColor,
     @Default(Colors.pink) @ColorConverter() Color mouthColor,
     @Default(false) bool speechEnabled,
+    @Default(true) bool chatVoiceEnabled,
+    @Default(false) bool gentleMotion,
     @Default(HazeVoice.compactWit) HazeVoice hazeVoice,
     @Default(true) bool robotVoiceEnabled,
     @Default(true) bool soundEnabled,

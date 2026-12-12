@@ -25,6 +25,7 @@ class AiConsentDialog extends StatelessWidget {
         final failed = status == BrainStatus.unavailable;
 
         return AlertDialog(
+          scrollable: true,
           title: Row(
             children: [
               Icon(Icons.auto_awesome, color: Theme.of(context).primaryColor),
@@ -162,7 +163,9 @@ class AiConsentDialog extends StatelessWidget {
       ),
       ElevatedButton.icon(
         onPressed: () async {
-          await cubit.grantAiConsent();
+          final loading = cubit.grantAiConsent();
+          // A pending conversation shows progress directly on Haze's face.
+          if (onResolved == null) await loading;
           if (!context.mounted) return;
           Navigator.of(context).pop();
           onResolved?.call();

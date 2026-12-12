@@ -7,6 +7,7 @@ enum FaceActivity { resting, listening, thinking, speaking }
 class FacePerformance {
   FaceActivity activity = FaceActivity.resting;
   double _age = 0;
+  double get age => _age;
   double _finishAge = 10;
   double _emphasisCooldown = 0;
   double mouth = 0;

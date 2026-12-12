@@ -8,6 +8,8 @@ import 'package:flutter/scheduler.dart';
 import '../chemistry/chemistry.dart';
 import '../aurea/aurea_model.dart';
 import '../aurea/aurea_companion.dart';
+import '../aurea/haze_turn.dart';
+import '../services/haze_brain.dart';
 import '../cubits/robot_face_cubit.dart';
 import '../models/robot_config.dart';
 import '../services/haze_mood.dart';
@@ -15,6 +17,8 @@ import '../services/robot_voice_service.dart';
 import 'face_performance.dart';
 import '../models/haze_look.dart';
 import 'haze_cosmetics.dart';
+
+part 'haze_reactions.dart';
 
 /// Haze V3 — the signature face.
 ///
@@ -84,12 +88,35 @@ class _HazeFaceState extends State<HazeFace>
   double _pop = 0;
   double _popVelocity = 0;
   final _performance = FacePerformance();
-  bool _reducedMotion = false;
+  bool _systemReducedMotion = false;
+  bool get _reducedMotion =>
+      _systemReducedMotion || widget.state.config.gentleMotion;
+  bool get _conversationActive =>
+      widget.affect == null &&
+      widget.mood?.pinned != true &&
+      widget.mood?.labControlled != true;
+  bool get _listening => widget.state.mimicStatus == MimicStatus.listening;
+  bool get _thinking =>
+      _conversationActive &&
+      !_listening &&
+      (widget.state.isLoadingAI ||
+          (widget.state.reaction == null &&
+              widget.state.aiMessage.isEmpty &&
+              !widget.state.isSpeaking &&
+              (widget.state.brainStatus == BrainStatus.preparing ||
+                  widget.state.brainStatus == BrainStatus.downloading)));
+  HazeReaction? get _reaction =>
+      _conversationActive &&
+          !_thinking &&
+          widget.mood?.moodDriven != false &&
+          widget.state.mimicStatus == MimicStatus.idle
+      ? widget.state.reaction
+      : null;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _reducedMotion = MediaQuery.disableAnimationsOf(context);
+    _systemReducedMotion = MediaQuery.disableAnimationsOf(context);
   }
 
   @override
@@ -124,22 +151,34 @@ class _HazeFaceState extends State<HazeFace>
     _elapsed = elapsed;
     _t = elapsed.inMicroseconds / 1e6;
     if (dt <= 0) return;
+    // Use elapsed time for the exponential pose transition even if initial
+    // model loading dropped a few frames. Cap spring integration separately.
+    final poseStep = math.min(dt, .2);
     dt = math.min(dt, 0.05);
 
-    final target =
-        _affectTarget() ??
-        _moodTarget() ??
-        _FacePose.of(widget.state.config.expression);
-    _pose = _FacePose.lerp(_pose, target, 1 - math.exp(-dt * 5));
+    final reaction = _reaction;
+    final target = _thinking
+        ? _thinkingPose
+        : _listening
+        ? _listeningPose
+        : reaction != null
+        ? _reactionPoses[reaction]!
+        : _affectTarget() ??
+              _moodTarget() ??
+              _FacePose.of(widget.state.config.expression);
+    final blend = reaction == null && !_thinking ? dt * 5 : poseStep * 8;
+    _pose = _reducedMotion
+        ? target
+        : _FacePose.lerp(_pose, target, 1 - math.exp(-blend));
 
     if (_blinkT < 1) _blinkT = math.min(1, _blinkT + dt / 0.30);
 
-    final listening = widget.state.mimicStatus == MimicStatus.listening;
+    final listening = _listening;
     _performance.advance(
       dt: dt,
       activity: listening
           ? FaceActivity.listening
-          : widget.state.isLoadingAI
+          : _thinking
           ? FaceActivity.thinking
           : widget.state.isSpeaking
           ? FaceActivity.speaking
@@ -156,9 +195,12 @@ class _HazeFaceState extends State<HazeFace>
       _gazeTarget = Offset(look.dx.clamp(-1.2, 1.2), look.dy.clamp(-1.0, 1.0));
     } else if (listening) {
       _gazeTarget = const Offset(0, -.04);
-    } else if (widget.state.isLoadingAI) {
-      // Thinking: glance up and to the side, like recalling something.
-      _gazeTarget = const Offset(0.25, -0.3);
+    } else if (_thinking) {
+      // Look up at the thought, then check back in on a long wait.
+      final glance = (1 + math.cos(_performance.age * 1.25)) * .5;
+      _gazeTarget = Offset(.55 * glance, -.55 * glance);
+    } else if (reaction != null) {
+      _gazeTarget = Offset.zero;
     } else if (widget.state.isSpeaking) {
       _gazeTarget = Offset(.035 * _performance.emphasis, -0.04);
     } else if (_t >= _nextSaccadeAt) {
@@ -307,7 +349,11 @@ class _HazeFaceState extends State<HazeFace>
   Widget build(BuildContext context) {
     final close = _blinkClose;
     return Semantics(
-      label: 'Haze face',
+      label: _thinking
+          ? (widget.state.config.language.startsWith('pt')
+                ? 'Haze está pensando'
+                : 'Haze is thinking')
+          : _reaction?.label(widget.state.config.language) ?? 'Haze face',
       child: CustomPaint(
         painter: _HazeFacePainter(
           pose: _pose,
@@ -321,7 +367,11 @@ class _HazeFaceState extends State<HazeFace>
           mouthColor: widget.state.config.mouthColor,
           isDark: widget.state.config.isDarkTheme,
           speaking: widget.state.isSpeaking,
-          thinking: widget.state.isLoadingAI,
+          thinking: _thinking,
+          inChat: widget.state.showChatComposer && _conversationActive,
+          listening: _listening,
+          reaction: _reaction,
+          activityTime: _reducedMotion ? 0 : _performance.age,
           look: widget.look,
           voiceLevel: _performance.mouth,
           gestureTilt: _performance.tilt,
@@ -637,6 +687,10 @@ class _HazeFacePainter extends CustomPainter {
   final bool isDark;
   final bool speaking;
   final bool thinking;
+  final bool inChat;
+  final bool listening;
+  final HazeReaction? reaction;
+  final double activityTime;
   final double voiceLevel;
   final double gestureTilt;
   final double gestureNod;
@@ -658,6 +712,10 @@ class _HazeFacePainter extends CustomPainter {
     required this.isDark,
     required this.speaking,
     required this.thinking,
+    required this.inChat,
+    required this.listening,
+    required this.reaction,
+    required this.activityTime,
     this.voiceLevel = 0,
     this.gestureTilt = 0,
     this.gestureNod = 0,
@@ -674,15 +732,25 @@ class _HazeFacePainter extends CustomPainter {
         : decorated
         ? 370.0
         : 320.0;
+    final expressive = inChat || thinking || listening || reaction != null;
     final viewHeight = framed
         ? 480.0
+        : expressive
+        ? 360.0
         : decorated
         ? 330.0
         : 230.0;
     final s = math.min(size.width / viewWidth, size.height / viewHeight);
     canvas.translate(size.width / 2, size.height / 2);
     canvas.scale(s);
-    canvas.translate(-200, framed ? -240 : -250);
+    canvas.translate(
+      -200,
+      framed
+          ? -240
+          : expressive
+          ? -221
+          : -250,
+    );
 
     if (framed) _drawPanel(canvas);
 
@@ -715,9 +783,10 @@ class _HazeFacePainter extends CustomPainter {
     HazeCosmetics.accessory(canvas, look.accessory, eyeColor);
     _drawMouth(canvas);
     _drawAccents(canvas);
+    _drawReaction(canvas);
     canvas.restore();
 
-    if (thinking) _drawThinkingDots(canvas);
+    if (thinking) _drawThought(canvas);
   }
 
   void _drawPanel(Canvas canvas) {
@@ -794,8 +863,12 @@ class _HazeFacePainter extends CustomPainter {
     required _EyePose eye,
     required Offset center,
   }) {
+    // Close the eye into its curved lid instead of cross-fading two complete
+    // eyes. Suppress the extra shine while the lid is almost closed.
+    final closure = inChat || reaction != null ? eye.arc : 0.0;
     final bodyAlpha =
-        (1 - eye.heart).clamp(0.0, 1.0) * (1 - eye.arc).clamp(0.0, 1.0);
+        (1 - eye.heart).clamp(0.0, 1.0) *
+        (1 - eye.arc - closure * .45).clamp(0.0, 1.0);
     final w =
         (look.style == HazeFaceStyle.orbit ? 100 : 90) *
         eye.width *
@@ -806,6 +879,7 @@ class _HazeFacePainter extends CustomPainter {
       10.0,
       (look.style == HazeFaceStyle.orbit ? 100 : 116) *
           eye.open *
+          (1 - closure) *
           (1 + lift) *
           blinkMul,
     );
@@ -888,7 +962,7 @@ class _HazeFacePainter extends CustomPainter {
           ).createShader(Rect.fromCenter(center: center, width: w, height: h)),
       );
 
-      if (blinkMul > 0.35 && eye.open > 0.3) {
+      if (blinkMul > 0.35 && eye.open > 0.3 && reaction != HazeReaction.proud) {
         // Clip so the gloss never floats outside a lid-cut eye shape.
         canvas.save();
         canvas.clipPath(path);
@@ -928,11 +1002,12 @@ class _HazeFacePainter extends CustomPainter {
         ..strokeWidth = 11
         ..strokeCap = StrokeCap.round
         ..color = eyeColor.withValues(alpha: 0.95 * eye.arc);
+      final restful = reaction == HazeReaction.peaceful;
       final arc = Path()
         ..moveTo(center.dx - 45, center.dy + 12)
         ..quadraticBezierTo(
           center.dx,
-          center.dy - 38,
+          center.dy + (restful ? 42 : -38),
           center.dx + 45,
           center.dy + 12,
         );
@@ -1269,19 +1344,6 @@ class _HazeFacePainter extends CustomPainter {
     }
   }
 
-  void _drawThinkingDots(Canvas canvas) {
-    for (var i = 0; i < 3; i++) {
-      final ph = math.sin(t * 3.4 - i * 0.55);
-      final lift = math.max(0.0, ph) * 8;
-      canvas.drawCircle(
-        Offset(276 + i * 22.0, 118 - lift),
-        6.5,
-        Paint()
-          ..color = eyeColor.withValues(alpha: 0.25 + 0.55 * math.max(0.0, ph)),
-      );
-    }
-  }
-
   Path _sparklePath(Offset c, double s) => Path()
     ..moveTo(c.dx, c.dy - s)
     ..quadraticBezierTo(c.dx + s * 0.18, c.dy - s * 0.18, c.dx + s, c.dy)
@@ -1310,6 +1372,8 @@ class _HazeFacePainter extends CustomPainter {
     );
 
   @override
+  // Time is fixed with reduced motion. Pose changes and articulation still
+  // need a repaint in that mode.
   bool shouldRepaint(covariant _HazeFacePainter oldDelegate) =>
-      oldDelegate.t != t;
+      oldDelegate.t != t || t == 0;
 }

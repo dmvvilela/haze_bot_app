@@ -193,7 +193,17 @@ home:
   show: Mostrar controles
   listening: Ouvindo você…
   replaying: Repetindo…
-  thinking: Pensando um pouquinho…
+  thinking: Haze está pensando…
+  waking: Haze está acordando…
+  downloading: "Preparando… $n%"
+  gentleMotion: Movimentos suaves
+  gentleMotionHint: Olhos e balões parados. A boca se move ao falar.
+  muteChat: Silenciar a voz na conversa
+  unmuteChat: Ativar a voz na conversa
+  hello: Oi
+  hug: Abraço
+  proud: Consegui!
+  quiet: Silêncio
   speaking: Haze está falando
   done: Pronto
   close: Fechar

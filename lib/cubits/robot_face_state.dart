@@ -12,6 +12,7 @@ abstract class RobotFaceState with _$RobotFaceState {
     @Default('') String aiMessage,
     @Default('') String chemistryReaction,
     @Default(false) bool isLoadingAI,
+    HazeReaction? reaction,
     @Default(false) bool isSpeaking,
     @Default(false) bool showChatComposer,
     @Default(MimicStatus.idle) MimicStatus mimicStatus,

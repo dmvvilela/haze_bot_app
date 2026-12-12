@@ -17,6 +17,8 @@ _RobotConfig _$RobotConfigFromJson(Map<String, dynamic> json) => _RobotConfig(
       ? Colors.pink
       : const ColorConverter().fromJson((json['mouthColor'] as num).toInt()),
   speechEnabled: json['speechEnabled'] as bool? ?? false,
+  chatVoiceEnabled: json['chatVoiceEnabled'] as bool? ?? true,
+  gentleMotion: json['gentleMotion'] as bool? ?? false,
   hazeVoice:
       $enumDecodeNullable(_$HazeVoiceEnumMap, json['hazeVoice']) ??
       HazeVoice.compactWit,
@@ -35,6 +37,8 @@ Map<String, dynamic> _$RobotConfigToJson(_RobotConfig instance) =>
       'eyeColor': const ColorConverter().toJson(instance.eyeColor),
       'mouthColor': const ColorConverter().toJson(instance.mouthColor),
       'speechEnabled': instance.speechEnabled,
+      'chatVoiceEnabled': instance.chatVoiceEnabled,
+      'gentleMotion': instance.gentleMotion,
       'hazeVoice': _$HazeVoiceEnumMap[instance.hazeVoice]!,
       'robotVoiceEnabled': instance.robotVoiceEnabled,
       'soundEnabled': instance.soundEnabled,

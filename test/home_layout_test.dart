@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,6 +8,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:haze_bot_app/cubits/robot_face_cubit.dart';
 import 'package:haze_bot_app/i18n/strings.g.dart';
 import 'package:haze_bot_app/main.dart';
+import 'package:haze_bot_app/aurea/aurea_companion.dart';
+import 'package:haze_bot_app/aurea/aurea_model.dart';
+import 'package:haze_bot_app/services/haze_brain.dart';
 import 'package:haze_bot_app/theme/haze_theme.dart';
 
 void main() {
@@ -18,6 +23,72 @@ void main() {
               const StandardMessageCodec().encodeMessage(<Object?>[null]),
         );
   });
+  testWidgets('Talk shortcuts work without a download and quiet stays silent', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    LocaleSettings.setLocaleSync(AppLocale.en);
+    final robot = RobotFaceCubit();
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: MaterialApp(
+          home: BlocProvider.value(
+            value: robot,
+            child: const RobotFaceScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.tap(find.text(t.home.talk));
+    await tester.pump();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text(t.home.hug), findsOneWidget);
+    robot.companion = AureaCompanion(
+      AureaCatalog.decode(
+        File('assets/aurea/prototype.json').readAsStringSync(),
+      ),
+    );
+    final voices = <bool>[];
+    final states = robot.stream.listen((state) => voices.add(state.isSpeaking));
+    addTearDown(states.cancel);
+    await tester.tap(find.text(t.home.quiet));
+    await tester.pump();
+    expect(voices, isNot(contains(true)));
+    expect(find.text('We can be quiet together.'), findsOneWidget);
+    expect(robot.state.brainStatus, BrainStatus.idle);
+    await tester.pump(const Duration(seconds: 46));
+    expect(find.text('We can be quiet together.'), findsNothing);
+    expect(robot.mood.moodDriven, isTrue);
+    await tester.tap(find.text(t.home.quiet));
+    await tester.pump();
+    expect(find.text('We can be quiet together.'), findsOneWidget);
+    await tester.tap(find.byTooltip(t.home.muteChat));
+    await tester.pump();
+    await tester.tap(find.text(t.home.hug));
+    await tester.pump();
+    expect(find.text('One soft robot hug for you.'), findsOneWidget);
+    expect(voices, isNot(contains(true)));
+    await tester.enterText(find.byType(TextField), 'How big is the moon?');
+    await tester.tap(find.byTooltip(t.home.send));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(robot.state.aiConsent, AiConsent.unknown);
+    await tester.tap(find.text('Not now'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(robot.state.brainStatus, BrainStatus.idle);
+    await tester.tap(find.byTooltip(t.home.close));
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox());
+    await tester.runAsync(robot.close);
+  });
+
   for (final (size, scale, locale) in [
     (const Size(390, 844), 1.0, AppLocale.en),
     (const Size(320, 568), 1.0, AppLocale.pt),

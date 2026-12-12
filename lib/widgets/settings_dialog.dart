@@ -102,6 +102,13 @@ class SettingsDialog extends StatelessWidget {
                   const SizedBox(height: 12),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
+                    title: Text(t.home.gentleMotion),
+                    subtitle: Text(t.home.gentleMotionHint),
+                    value: state.config.gentleMotion,
+                    onChanged: context.read<RobotFaceCubit>().setGentleMotion,
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
                     title: const Text('Sound effects'),
                     subtitle: const Text(
                       'Chirps when you poke or play with Haze',

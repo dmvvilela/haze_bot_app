@@ -57,6 +57,8 @@ class _RobotFaceWidgetState extends State<RobotFaceWidget> {
           );
           if (magnitude > 20 &&
               mounted &&
+              !MediaQuery.disableAnimationsOf(context) &&
+              !context.read<RobotFaceCubit>().state.config.gentleMotion &&
               !context.read<RobotFaceCubit>().mood.labControlled) {
             context.read<RobotFaceCubit>().onShake();
           }
@@ -87,6 +89,9 @@ class _RobotFaceWidgetState extends State<RobotFaceWidget> {
             final width = math.min(maxW * .94, 540.0);
             final height = math.min(maxH * (widget.framed ? .8 : .94), 640.0);
             final cubit = context.read<RobotFaceCubit>();
+            final gentle =
+                state.config.gentleMotion ||
+                MediaQuery.disableAnimationsOf(context);
 
             // Convert a touch position into a normalized look direction so
             // the eyes can track the user's finger.
@@ -104,8 +109,10 @@ class _RobotFaceWidgetState extends State<RobotFaceWidget> {
                 _pointers.add(event.pointer);
                 if (_pointers.length >= 2 && !_twoFingerTriggered) {
                   _twoFingerTriggered = true;
-                  HapticFeedback.heavyImpact();
-                  cubit.onShake();
+                  if (!gentle) {
+                    HapticFeedback.heavyImpact();
+                    cubit.onShake();
+                  }
                 }
               },
               onPointerUp: (event) {
@@ -122,7 +129,7 @@ class _RobotFaceWidgetState extends State<RobotFaceWidget> {
                 behavior: HitTestBehavior.opaque,
                 onTap: widget.onTap ?? cubit.onTap,
                 onLongPress: () {
-                  HapticFeedback.mediumImpact();
+                  if (!gentle) HapticFeedback.mediumImpact();
                   (widget.onLongPress ?? cubit.cuddle).call();
                 },
                 onPanStart: (details) => lookAt(details.localPosition),
@@ -132,7 +139,7 @@ class _RobotFaceWidgetState extends State<RobotFaceWidget> {
                 child: AnimatedScale(
                   duration: const Duration(milliseconds: 150),
                   curve: Curves.easeOut,
-                  scale: state.isPressed ? 1.05 : 1.0,
+                  scale: !gentle && state.isPressed ? 1.05 : 1.0,
                   child: SizedBox(
                     width: width,
                     height: height,

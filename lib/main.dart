@@ -94,6 +94,7 @@ class RobotFaceScreen extends StatelessWidget {
             final colors = Theme.of(context).colorScheme;
             final cubit = context.read<RobotFaceCubit>();
             final visible = state.showControls;
+            final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
             return Scaffold(
               appBar: visible
                   ? AppBar(
@@ -167,8 +168,10 @@ class RobotFaceScreen extends StatelessWidget {
                           ),
                         ),
                         const Center(child: RobotFaceWidget(framed: false)),
-                        if (state.mimicStatus != MimicStatus.idle ||
-                            state.isSpeaking)
+                        if (!state.config.gentleMotion &&
+                            !MediaQuery.disableAnimationsOf(context) &&
+                            (state.mimicStatus != MimicStatus.idle ||
+                                state.isSpeaking))
                           Positioned(
                             top: 12,
                             left: 60,
@@ -221,6 +224,7 @@ class RobotFaceScreen extends StatelessWidget {
                           ],
                           if (state.aiMessage.isNotEmpty)
                             _HazeSpeechBubble(
+                              key: ValueKey(cubit.turnId),
                               message: state.aiMessage,
                               speaking: state.isSpeaking,
                               accent: colors.primary,
@@ -234,7 +238,7 @@ class RobotFaceScreen extends StatelessWidget {
                               child: _TimerOverlay(state: state),
                             ),
                           if (visible && state.showChatComposer)
-                            const TalkComposer()
+                            TalkComposer(keyboardOpen: keyboardOpen)
                           else if (visible)
                             _homeActions(context, state),
                         ],
@@ -287,7 +291,10 @@ class RobotFaceScreen extends StatelessWidget {
   String _status(RobotFaceState state) {
     if (state.mimicStatus == MimicStatus.listening) return t.home.listening;
     if (state.mimicStatus == MimicStatus.replaying) return t.home.replaying;
-    if (state.isLoadingAI) return t.home.thinking;
+    if (state.isLoadingAI) return thinkingStatus(state);
+    if (state.reaction != null) {
+      return state.reaction!.label(state.config.language);
+    }
     if (state.isSpeaking) return t.home.speaking;
     return t.home.greeting;
   }
@@ -355,8 +362,7 @@ class RobotFaceScreen extends StatelessWidget {
                   icon: Icons.chat_bubble_outline,
                   label: t.home.talk,
                   primary: true,
-                  onTap: () =>
-                      _withAiConsent(context, cubit.toggleChatComposer),
+                  onTap: cubit.toggleChatComposer,
                 ),
               ),
               const SizedBox(width: 8),
@@ -507,6 +513,7 @@ class _HazeSpeechBubble extends StatefulWidget {
   final Color accent;
 
   const _HazeSpeechBubble({
+    super.key,
     required this.message,
     required this.speaking,
     required this.accent,

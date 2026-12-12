@@ -247,7 +247,17 @@ class _Translations$home$pt extends Translations$home$en {
 	@override String get show => 'Mostrar controles';
 	@override String get listening => 'Ouvindo você…';
 	@override String get replaying => 'Repetindo…';
-	@override String get thinking => 'Pensando um pouquinho…';
+	@override String get thinking => 'Haze está pensando…';
+	@override String get waking => 'Haze está acordando…';
+	@override String downloading({required Object n}) => 'Preparando… ${n}%';
+	@override String get gentleMotion => 'Movimentos suaves';
+	@override String get gentleMotionHint => 'Olhos e balões parados. A boca se move ao falar.';
+	@override String get muteChat => 'Silenciar a voz na conversa';
+	@override String get unmuteChat => 'Ativar a voz na conversa';
+	@override String get hello => 'Oi';
+	@override String get hug => 'Abraço';
+	@override String get proud => 'Consegui!';
+	@override String get quiet => 'Silêncio';
 	@override String get speaking => 'Haze está falando';
 	@override String get done => 'Pronto';
 	@override String get close => 'Fechar';
@@ -687,7 +697,17 @@ extension on TranslationsPt {
 			'home.show' => 'Mostrar controles',
 			'home.listening' => 'Ouvindo você…',
 			'home.replaying' => 'Repetindo…',
-			'home.thinking' => 'Pensando um pouquinho…',
+			'home.thinking' => 'Haze está pensando…',
+			'home.waking' => 'Haze está acordando…',
+			'home.downloading' => ({required Object n}) => 'Preparando… ${n}%',
+			'home.gentleMotion' => 'Movimentos suaves',
+			'home.gentleMotionHint' => 'Olhos e balões parados. A boca se move ao falar.',
+			'home.muteChat' => 'Silenciar a voz na conversa',
+			'home.unmuteChat' => 'Ativar a voz na conversa',
+			'home.hello' => 'Oi',
+			'home.hug' => 'Abraço',
+			'home.proud' => 'Consegui!',
+			'home.quiet' => 'Silêncio',
 			'home.speaking' => 'Haze está falando',
 			'home.done' => 'Pronto',
 			'home.close' => 'Fechar',
