@@ -7,9 +7,28 @@ repeating instructions and more time noticing what their child can do.
 Discipline means practicing how to choose, start, ask for support, and try
 again. A child who says “I need help” has done something worth recognizing.
 
-This is product direction. The [communication board](../lib/widgets/communication_board.dart)
-and [personal cards](../lib/models/board_card.dart) exist today. The routine,
-check-in, family review, and subscription below are proposals to test.
+## Try My Day
+
+Open **My day** from Home. Pick a feeling, choose **Not sure**, or skip.
+The first routine has shoes and a backpack. A child can start with either,
+hear the step by tapping its speaker, change steps, or pause and come back.
+Help opens the [communication board](../lib/widgets/communication_board.dart)
+with a request ready to show. **Say it** is always voluntary.
+
+Open the family icon and choose **Plan together**. Tap pictures in the
+order you want. The numbers show that order. Tap a selected picture to
+remove it, then tap again to put it last. You can pick from six built-in
+illustrations and [personal cards](../lib/models/board_card.dart), or add
+a new card here. The card is saved to the board independently of the routine.
+Save the plan to use it every day. Today's place survives a restart. A new
+local date clears progress and keeps the plan.
+
+**Our week** shows only notes explicitly saved by someone using this device.
+It is a shared view with no PIN or individual profiles. One note per day
+can include a feeling, something that helped, or both. Saving again replaces
+that day's note after a preview. The trash button removes it. The app
+keeps today and the previous six local dates, dropping older notes on its
+next My Day refresh. There is no cloud sync or parent notification.
 
 ## Five pillars
 
@@ -55,8 +74,9 @@ child's preferred words and pictures. Reading and speaking are optional.
    celebration. A parent might say, “You got your shoes on and told me
    exactly where you needed help.”
 5. **Learn together.** Later, ask “What helped?” Let the child choose
-   “Doing it together,” “More time,” or their own words. Offer to use that
-   choice tomorrow. Keep a way to change it.
+   “Doing it together,” “More time,” or “Quiet.” They can also leave
+   without choosing. If they want to share, look at the note together
+   when planning tomorrow.
 
 The morning can go well even if the child still feels tired. Give every
 feeling the same welcome.
@@ -86,8 +106,9 @@ Keep communication, asking for help, and a complete first routine usable
 for free. Preserve access to family-created words, pictures, and routines
 if a subscription ends.
 
-Honor [Haze Plus lifetime purchases](haze-plus-setup.md) and restores
-independently. Pricing, billing periods, and the paid feature mix are open.
+The proposed family subscription is separate from the existing
+[Haze Plus cosmetics purchase](haze-plus-setup.md). There is no subscription
+migration in My Day. Pricing, billing periods, and the paid feature mix are open.
 Keep offers out of the child's experience, especially during a difficult moment.
 
 ## Parent-facing copy to test

@@ -14,6 +14,12 @@ You can create a card with a name, a phrase, and an illustration or a photo you 
 
 To remove a card, open **Board → My cards**, tap the pencil, select the card and confirm **Delete card**. This removes Haze’s copy and leaves the original photo in your library.
 
+## My Day
+
+The app keeps your routine and today's progress in the same private local storage as your cards. A routine uses the card you chose without making a second copy of its photo. The speaker button reads a step through your device’s speech service.
+
+You can skip a check-in. To keep a feeling or what helped, choose **Save for our week**, review the note and confirm. Anyone using Haze on this device can see it in **My day → Family → Our week**. There is one note per day. You can replace today's note or delete any note using its trash button. Haze keeps today and the previous six calendar days. It removes older notes when My Day next opens or refreshes. Haze does not upload these notes or send them to AI chat.
+
 ## Microphone and speech
 
 Voice mimicry uses the microphone only with your permission. Captured audio is used for local playback and voice effects. Haze does not send microphone recordings to RevenueCat. Speech synthesis uses local voice assets or the device's speech services.
@@ -57,6 +63,12 @@ Suas configurações, visual escolhido e sentimentos simulados ficam no disposit
 Você pode criar um cartão com um nome, uma frase e uma figura ou foto de sua escolha. O Haze salva o cartão e uma cópia pequena da imagem no espaço privado do aplicativo, fora dos backups do Android e do iOS. O Haze não envia os cartões para servidores nem os inclui nas conversas com a IA. O aplicativo não mantém um histórico dos cartões usados. Ao tocar em **Falar**, você envia as palavras selecionadas ao serviço de voz do aparelho.
 
 Para remover um cartão, abra **Prancha → Meus cartões**, toque no lápis, escolha o cartão e confirme em **Excluir cartão**. A cópia do Haze é apagada e a foto original continua na galeria.
+
+## Meu dia
+
+O aplicativo guarda sua rotina e o progresso de hoje no mesmo espaço privado dos cartões, no aparelho. A rotina usa o cartão escolhido sem criar outra cópia da foto. O botão de alto-falante lê um passo usando o serviço de voz do aparelho.
+
+Você pode pular a pergunta sobre como se sente. Para guardar um sentimento ou o que ajudou, toque em **Guardar na semana**, confira a anotação e confirme. Qualquer pessoa que usar o Haze neste aparelho poderá ver a anotação em **Meu dia → Família → Nossa semana**. Há uma anotação por dia. Você pode substituir a de hoje ou apagar qualquer uma pelo botão da lixeira. O Haze mantém o dia atual e os seis dias anteriores. As anotações mais antigas são apagadas na próxima vez que Meu dia for aberto ou atualizado. O Haze não envia essas anotações para servidores nem para a conversa com a IA.
 
 ## Microfone e voz
 
