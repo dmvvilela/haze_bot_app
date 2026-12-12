@@ -27,6 +27,7 @@ enum CardResponse {
 /// chosen name and exact words must survive a language switch.
 class BoardCard implements BoardChoice {
   const BoardCard({
+    this.id = '',
     required this.label,
     required this.phrase,
     required this.picture,
@@ -34,6 +35,9 @@ class BoardCard implements BoardChoice {
     this.photo,
   });
 
+  /// Assigned by the store. A routine references the ID, never the photo
+  /// path, title or grid position. Unsaved choices have an empty ID.
+  final String id;
   final String label;
   final String phrase;
   @override

@@ -21,7 +21,7 @@ class BoardCardStore {
   File get _index => File('${_directory.path}/cards.json');
   File _photo(String id) => File('${_directory.path}/$id.png');
 
-  static Future<Directory> _location() async {
+  static Future<Directory> privateDirectory() async {
     if (Platform.isAndroid || Platform.isIOS) {
       // Both mobile apps exclude the entire directory from device backups.
       const channel = MethodChannel('haze/cards');
@@ -35,13 +35,16 @@ class BoardCardStore {
   }
 
   static Future<BoardCardStore> open({Directory? directory}) async {
-    final store = BoardCardStore._(directory ?? await _location());
+    final store = BoardCardStore._(directory ?? await privateDirectory());
     await store._directory.create(recursive: true);
     if (await store._index.exists()) {
       final data = jsonDecode(await store._index.readAsString()) as List;
       store._cards = List.unmodifiable(
         data.map((item) => store._decode(item as Map<String, dynamic>)),
       );
+      if (data.any((row) => row['id'] == null)) {
+        await store._commit(store._cards);
+      }
     }
     // Only collect unreferenced thumbnails after reading a valid index.
     await store._cleanUp();
@@ -51,6 +54,7 @@ class BoardCardStore {
   BoardCard _decode(Map<String, dynamic> data) {
     final photoId = data['photo'] as String?;
     return BoardCard(
+      id: data['id'] as String? ?? const Uuid().v4(),
       label: data['label'] as String,
       phrase: data['phrase'] as String,
       picture: BoardWord.values.byName(data['picture'] as String),
@@ -68,22 +72,28 @@ class BoardCardStore {
     Uint8List? newPhoto,
   }) async {
     final updated = [...cards];
-    if (editing != null) updated.removeAt(editing);
+    final id = editing == null
+        ? const Uuid().v4()
+        : updated.removeAt(editing).id;
     if (card.label.trim().isEmpty || card.phrase.trim().isEmpty) {
       throw const FormatException('Empty card');
     }
+    var file = card.photo;
     if (newPhoto != null) {
-      final file = _photo(const Uuid().v4());
+      file = _photo(const Uuid().v4());
       await file.writeAsBytes(newPhoto, flush: true);
-      card = BoardCard(
+    }
+    updated.insert(
+      position,
+      BoardCard(
+        id: id,
         label: card.label,
         phrase: card.phrase,
         picture: card.picture,
         response: card.response,
         photo: file,
-      );
-    }
-    updated.insert(position, card);
+      ),
+    );
     await _commit(updated);
   }
 
@@ -96,6 +106,7 @@ class BoardCardStore {
         jsonEncode([
           for (final card in updated)
             {
+              'id': card.id,
               'label': card.label,
               'phrase': card.phrase,
               'picture': card.picture.name,
