@@ -30,6 +30,33 @@ that day's note after a preview. The trash button removes it. The app
 keeps today and the previous six local dates, dropping older notes on its
 next My Day refresh. There is no cloud sync or parent notification.
 
+## Play a story together
+
+Open **Play → Stories with Haze** and pick a picture. In Portuguese, look
+for **Brincar → Histórias com o Haze**. The familiar face-guessing game
+is still available below the three stories.
+
+| Story | How might Haze feel? | What could he try? |
+| --- | --- | --- |
+| The block tower | Sad about the fall, angry about the work he put in, or both | Build a bridge or take a break |
+| The big drum | Scared by the noise, excited by the music, or both | Wear earmuffs or find a quiet spot |
+| Tiny wings | Happy to see a butterfly, scared it might touch him, or both | Look closely or give it space |
+
+Try **Both** in the drum story. Look at the two faces in Haze's thought
+bubble. Listen to what he likes about the music and what feels too loud.
+Let the child pick a picture. If they want to see what else could happen,
+**Try another ending** keeps the same feelings and offers the two pictures again.
+
+**Not sure** is a complete answer. Every choice leads to the same options.
+Stories have no score, time limit or automatic narration. **Read aloud**
+reads the current line and choices. **Stop** leaves the story. The board
+is always available. Choosing No, Stop or Break there pauses the story
+until the child is ready to come back or leave.
+
+The [stories](../lib/models/feeling_story.dart) are written in advance and
+work without an AI model. The story choices disappear when the child
+leaves the story. They never become a check-in or a note for the family.
+
 ## Five pillars
 
 | Pillar | What the child can say | What a parent gains |

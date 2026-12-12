@@ -20,6 +20,10 @@ The app keeps your routine and today's progress in the same private local storag
 
 You can skip a check-in. To keep a feeling or what helped, choose **Save for our week**, review the note and confirm. Anyone using Haze on this device can see it in **My day → Family → Our week**. There is one note per day. You can replace today's note or delete any note using its trash button. Haze keeps today and the previous six calendar days. It removes older notes when My Day next opens or refreshes. Haze does not upload these notes or send them to AI chat.
 
+## Stories with Haze
+
+Story choices stay on screen for the current story. Haze does not save them, add them to My Day or send them to AI chat. If you tap **Read aloud**, your device’s speech service reads the story text and choices.
+
 ## Microphone and speech
 
 Voice mimicry uses the microphone only with your permission. Captured audio is used for local playback and voice effects. Haze does not send microphone recordings to RevenueCat. Speech synthesis uses local voice assets or the device's speech services.
@@ -69,6 +73,10 @@ Para remover um cartão, abra **Prancha → Meus cartões**, toque no lápis, es
 O aplicativo guarda sua rotina e o progresso de hoje no mesmo espaço privado dos cartões, no aparelho. A rotina usa o cartão escolhido sem criar outra cópia da foto. O botão de alto-falante lê um passo usando o serviço de voz do aparelho.
 
 Você pode pular a pergunta sobre como se sente. Para guardar um sentimento ou o que ajudou, toque em **Guardar na semana**, confira a anotação e confirme. Qualquer pessoa que usar o Haze neste aparelho poderá ver a anotação em **Meu dia → Família → Nossa semana**. Há uma anotação por dia. Você pode substituir a de hoje ou apagar qualquer uma pelo botão da lixeira. O Haze mantém o dia atual e os seis dias anteriores. As anotações mais antigas são apagadas na próxima vez que Meu dia for aberto ou atualizado. O Haze não envia essas anotações para servidores nem para a conversa com a IA.
+
+## Histórias com o Haze
+
+As escolhas da história só valem enquanto ela está aberta. O Haze não guarda essas escolhas, não as inclui em Meu dia e não as envia para a conversa com a IA. Se você tocar em **Ouvir**, o serviço de voz do aparelho lê o texto e as opções da história.
 
 ## Microfone e voz
 

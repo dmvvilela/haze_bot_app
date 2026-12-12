@@ -4,7 +4,7 @@ A cute robot face app inspired by LOOI with expressive emotions, customizable co
 
 <img src="assets/images/logo.png" width="150" alt="HazeBot Logo"/>
 
-[My Day, family routines and product principles](docs/family-product.md)
+[My Day, stories and family routines](docs/family-product.md)
 
 ## 📸 Screenshots
 
@@ -21,6 +21,16 @@ A cute robot face app inspired by LOOI with expressive emotions, customizable co
 </div>
 
 ## ✨ Features
+
+### Stories with Haze
+
+Choose **Play** and tap a picture. Help Haze put a feeling into words,
+then pick something he can try. Each story has two illustrated endings.
+Try both in English or Brazilian Portuguese, with optional read-aloud.
+
+[Play a story together](docs/family-product.md#play-a-story-together)
+
+![The block tower, the big drum and tiny wings with both endings](test/goldens/story_scenes.png)
 
 ### 🎭 **Expressive Emotions**
 - **Happy** - Classic smile with smaller pupils
