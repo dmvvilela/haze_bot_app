@@ -7,6 +7,7 @@ import '../services/haze_brain.dart';
 import '../theme/haze_theme.dart';
 import '../i18n/strings.g.dart';
 import 'ai_consent_dialog.dart';
+import 'communication_board.dart';
 
 String thinkingStatus(RobotFaceState state) => switch (state.brainStatus) {
   BrainStatus.downloading => t.home.downloading(n: state.downloadProgress),
@@ -81,8 +82,14 @@ class _TalkComposerState extends State<TalkComposer> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.chat_bubble_outline, color: colors.primary),
-                    const SizedBox(width: 8),
+                    IconButton(
+                      tooltip: t.board.open,
+                      icon: Icon(
+                        Icons.grid_view_rounded,
+                        color: colors.primary,
+                      ),
+                      onPressed: () => openCommunicationBoard(context),
+                    ),
                     Expanded(
                       child: Semantics(
                         liveRegion: true,

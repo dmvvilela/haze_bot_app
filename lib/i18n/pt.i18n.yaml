@@ -173,6 +173,18 @@ aurea:
     - Valor
     - Composto
 
+board:
+  open: Prancha
+  title: Minhas palavras
+  prompt: O que você quer dizer?
+  placeholder: Escolha uma figura
+  clear: Limpar
+  say: Falar
+  stopVoice: Parar de falar
+  feelings: Sinto
+  needs: Preciso
+  activities: Quero fazer
+
 home:
   companion: Um pouco de companhia.
   greeting: Aqui com você.

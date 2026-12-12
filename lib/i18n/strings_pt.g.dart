@@ -46,6 +46,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$lab$pt lab = _Translations$lab$pt._(_root);
 	@override late final _Translations$ui$pt ui = _Translations$ui$pt._(_root);
 	@override late final _Translations$aurea$pt aurea = _Translations$aurea$pt._(_root);
+	@override late final _Translations$board$pt board = _Translations$board$pt._(_root);
 	@override late final _Translations$home$pt home = _Translations$home$pt._(_root);
 	@override late final _Translations$plus$pt plus = _Translations$plus$pt._(_root);
 }
@@ -219,6 +220,25 @@ class _Translations$aurea$pt extends Translations$aurea$en {
 		'Valor',
 		'Composto',
 	];
+}
+
+// Path: board
+class _Translations$board$pt extends Translations$board$en {
+	_Translations$board$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => 'Prancha';
+	@override String get title => 'Minhas palavras';
+	@override String get prompt => 'O que você quer dizer?';
+	@override String get placeholder => 'Escolha uma figura';
+	@override String get clear => 'Limpar';
+	@override String get say => 'Falar';
+	@override String get stopVoice => 'Parar de falar';
+	@override String get feelings => 'Sinto';
+	@override String get needs => 'Preciso';
+	@override String get activities => 'Quero fazer';
 }
 
 // Path: home
@@ -678,6 +698,16 @@ extension on TranslationsPt {
 			'aurea.layers.2' => 'Interpretação',
 			'aurea.layers.3' => 'Valor',
 			'aurea.layers.4' => 'Composto',
+			'board.open' => 'Prancha',
+			'board.title' => 'Minhas palavras',
+			'board.prompt' => 'O que você quer dizer?',
+			'board.placeholder' => 'Escolha uma figura',
+			'board.clear' => 'Limpar',
+			'board.say' => 'Falar',
+			'board.stopVoice' => 'Parar de falar',
+			'board.feelings' => 'Sinto',
+			'board.needs' => 'Preciso',
+			'board.activities' => 'Quero fazer',
 			'home.companion' => 'Um pouco de companhia.',
 			'home.greeting' => 'Aqui com você.',
 			'home.hint' => 'Toque para brincar · segure para fazer carinho',

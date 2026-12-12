@@ -173,6 +173,18 @@ aurea:
     - Value
     - Compound
 
+board:
+  open: Board
+  title: My words
+  prompt: What would you like to say?
+  placeholder: Pick a picture
+  clear: Clear
+  say: Say it
+  stopVoice: Stop speaking
+  feelings: Feelings
+  needs: Needs
+  activities: Activities
+
 home:
   companion: A little company.
   greeting: Here with you.

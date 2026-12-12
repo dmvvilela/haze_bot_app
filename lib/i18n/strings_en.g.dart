@@ -48,6 +48,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$lab$en lab = Translations$lab$en.internal(_root);
 	late final Translations$ui$en ui = Translations$ui$en.internal(_root);
 	late final Translations$aurea$en aurea = Translations$aurea$en.internal(_root);
+	late final Translations$board$en board = Translations$board$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$plus$en plus = Translations$plus$en.internal(_root);
 }
@@ -399,6 +400,45 @@ class Translations$aurea$en {
 		'Value',
 		'Compound',
 	];
+}
+
+// Path: board
+class Translations$board$en {
+	Translations$board$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Board'
+	String get open => 'Board';
+
+	/// en: 'My words'
+	String get title => 'My words';
+
+	/// en: 'What would you like to say?'
+	String get prompt => 'What would you like to say?';
+
+	/// en: 'Pick a picture'
+	String get placeholder => 'Pick a picture';
+
+	/// en: 'Clear'
+	String get clear => 'Clear';
+
+	/// en: 'Say it'
+	String get say => 'Say it';
+
+	/// en: 'Stop speaking'
+	String get stopVoice => 'Stop speaking';
+
+	/// en: 'Feelings'
+	String get feelings => 'Feelings';
+
+	/// en: 'Needs'
+	String get needs => 'Needs';
+
+	/// en: 'Activities'
+	String get activities => 'Activities';
 }
 
 // Path: home
@@ -1110,6 +1150,16 @@ extension on Translations {
 			'aurea.layers.2' => 'Appraisal',
 			'aurea.layers.3' => 'Value',
 			'aurea.layers.4' => 'Compound',
+			'board.open' => 'Board',
+			'board.title' => 'My words',
+			'board.prompt' => 'What would you like to say?',
+			'board.placeholder' => 'Pick a picture',
+			'board.clear' => 'Clear',
+			'board.say' => 'Say it',
+			'board.stopVoice' => 'Stop speaking',
+			'board.feelings' => 'Feelings',
+			'board.needs' => 'Needs',
+			'board.activities' => 'Activities',
 			'home.companion' => 'A little company.',
 			'home.greeting' => 'Here with you.',
 			'home.hint' => 'Tap to play · hold to cuddle',

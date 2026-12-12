@@ -14,6 +14,7 @@ import 'widgets/haze_lab_screen.dart';
 import 'widgets/aurea_lab_screen.dart';
 import 'widgets/robot_face_widget.dart';
 import 'widgets/color_picker_dialog.dart';
+import 'widgets/communication_board.dart';
 import 'widgets/settings_dialog.dart';
 import 'widgets/haze_plus_screen.dart';
 import 'widgets/timer_dialog.dart';
@@ -368,17 +369,17 @@ class RobotFaceScreen extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _HomeAction(
-                  icon: Icons.emoji_emotions_outlined,
-                  label: t.home.play,
-                  onTap: () => _showGame(context),
+                  icon: Icons.grid_view_rounded,
+                  label: t.board.open,
+                  onTap: () => openCommunicationBoard(context),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: _HomeAction(
-                  icon: Icons.auto_awesome_outlined,
-                  label: t.home.lab,
-                  onTap: () => _showLab(context),
+                  icon: Icons.emoji_emotions_outlined,
+                  label: t.home.play,
+                  onTap: () => _showGame(context),
                 ),
               ),
             ],
@@ -387,7 +388,7 @@ class RobotFaceScreen extends StatelessWidget {
           const Divider(height: 16),
           Wrap(
             alignment: WrapAlignment.center,
-            spacing: 12,
+            spacing: 4,
             children: [
               TextButton.icon(
                 onPressed: cubit.toggleMimic,
@@ -410,6 +411,11 @@ class RobotFaceScreen extends StatelessWidget {
                 onPressed: () => _showTimer(context),
                 icon: const Icon(Icons.timer, size: 19),
                 label: Text(t.home.timer),
+              ),
+              TextButton.icon(
+                onPressed: () => _showLab(context),
+                icon: const Icon(Icons.auto_awesome_outlined, size: 19),
+                label: Text(t.home.lab),
               ),
             ],
           ),
