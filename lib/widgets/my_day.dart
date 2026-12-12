@@ -1,0 +1,480 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../aurea/haze_turn.dart';
+import '../cubits/robot_face_cubit.dart';
+import '../i18n/strings.g.dart';
+import '../models/board_card.dart';
+import '../models/board_word.dart';
+import '../models/day_plan.dart';
+import '../services/day_store.dart';
+import '../services/haze_brain.dart';
+import '../theme/haze_theme.dart';
+import 'board_card_editor.dart';
+import 'board_picture.dart';
+import 'communication_board.dart';
+import 'day_picture.dart';
+import 'haze_face.dart';
+
+part 'day_family.dart';
+part 'day_tiles.dart';
+
+Future<void> openMyDay(BuildContext context) async {
+  FocusScope.of(context).unfocus();
+  final robot = context.read<RobotFaceCubit>();
+  robot.enterBoard();
+  try {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => BlocProvider.value(value: robot, child: const MyDay()),
+      ),
+    );
+  } finally {
+    robot.leaveBoard();
+  }
+}
+
+class MyDay extends StatefulWidget {
+  const MyDay({super.key, this.openStore = DayStore.open});
+  final Future<DayStore> Function() openStore;
+
+  @override
+  State<MyDay> createState() => _MyDayState();
+}
+
+class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
+  DayStore? _store;
+  DayPlan get _plan => _store!.plan;
+  bool _loading = true;
+  bool _saving = false;
+  Timer? _midnight;
+
+  // These choices live only on this screen. Nothing about the check-in
+  // enters the daily progress record, the conversation or the assistant.
+  BoardWord? _feeling;
+  bool _unsure = false;
+  bool _checking = false;
+  bool _celebrate = false;
+  bool _shared = false;
+  Support? _helped;
+
+  DayStage get _stage => _checking ? DayStage.checkIn : _plan.stage;
+  String get _language => context.read<RobotFaceCubit>().state.config.language;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _open();
+  }
+
+  @override
+  void dispose() {
+    _midnight?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  Future<void> _open() async {
+    setState(() => _loading = true);
+    try {
+      _store = await widget.openStore();
+      if (mounted) _schedule();
+    } catch (_) {
+      _store = null;
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  void _schedule() {
+    _midnight?.cancel();
+    final now = DateTime.now();
+    _midnight = Timer(
+      DateTime(now.year, now.month, now.day + 1).difference(now),
+      _refresh,
+    );
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        _store != null &&
+        !_saving &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      _refresh();
+    }
+  }
+
+  void _clearMoment() {
+    _feeling = null;
+    _unsure = _shared = _checking = _celebrate = false;
+    _helped = null;
+  }
+
+  Future<void> _refresh() => _change((plan) => plan);
+
+  Future<void> _change(
+    DayPlan Function(DayPlan) edit, [
+    VoidCallback? after,
+  ]) async {
+    if (_saving || !mounted) return;
+    final store = _store!;
+    final previous = store.plan.date;
+    setState(() => _saving = true);
+    try {
+      await store.refresh(DateTime.now());
+      if (!mounted) return;
+      if (previous != store.plan.date) {
+        _clearMoment();
+        return;
+      }
+      final updated = edit(store.plan);
+      if (updated != store.plan) await store.save(updated);
+      if (mounted) after?.call();
+    } catch (_) {
+      if (mounted) _error(context);
+    } finally {
+      if (mounted) {
+        setState(() => _saving = false);
+        _schedule();
+      }
+    }
+  }
+
+  Future<void> _board({bool help = false}) async {
+    var pause = false;
+    final current = _store?.plan.current;
+    final task = DayTask.values.asNameMap()[current];
+    final request = task == null
+        ? BoardWord.help
+        : BoardCard(
+            label: BoardWord.help.text(_language).label,
+            phrase: task.help,
+            picture: BoardWord.help,
+            response: CardResponse.caring,
+          );
+    await openCommunicationBoard(
+      context,
+      initialChoice: help ? request : null,
+      cards: _store?.cards,
+      onPause: () => pause = true,
+    );
+    if (!mounted || _store == null) return;
+    if (pause) {
+      await _pause();
+    } else {
+      await _refresh();
+    }
+  }
+
+  Future<void> _pause() => _change((p) => p.pause(), () {
+    _checking = _celebrate = false;
+  });
+
+  void _respond({BoardWord? feeling, bool unsure = false}) {
+    _change((p) => p.started ? p : p.choose(), () {
+      _checking = _celebrate = false;
+      if (feeling != null || unsure) {
+        _feeling = feeling;
+        _unsure = unsure;
+        _shared = false;
+      }
+    });
+  }
+
+  Future<void> _share(BuildContext context) async {
+    final copy = t.day;
+    final note = DayNote(feeling: _feeling, helped: _helped);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        scrollable: true,
+        title: Text(copy.preview),
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _NoteContents(note, _language),
+            const SizedBox(height: 12),
+            Text(copy.privateNote),
+            if (_plan.notes.containsKey(_plan.date)) Text(copy.replace),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(t.cards.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(copy.save),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) {
+      await _change((p) => p.note(p.date, note), () => _shared = true);
+    }
+  }
+
+  Future<void> _editPlan(BuildContext context) async {
+    final result = await Navigator.push<List<String>>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => Theme(
+          data: Theme.of(context),
+          child: _DayEditor(store: _store!, language: _language),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    await _change((p) => result == null ? p : p.plan(result), () {
+      if (result != null) {
+        _celebrate = false;
+        _helped = null;
+      }
+    });
+  }
+
+  Future<void> _week(BuildContext context) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => Theme(
+          data: Theme.of(context),
+          child: _Week(store: _store!, language: _language),
+        ),
+      ),
+    );
+    if (mounted) {
+      _shared = _shared && _plan.notes.containsKey(_plan.date);
+      await _refresh();
+    }
+  }
+
+  (HazeReaction, String) _greeting(DayStage stage) {
+    final copy = t.day;
+    if (stage == DayStage.checkIn) return (HazeReaction.welcome, copy.prompt);
+    if (stage == DayStage.resting) return (HazeReaction.peaceful, copy.quiet);
+    if (_celebrate && _plan.done.isNotEmpty) {
+      final last = DayTask.values.asNameMap()[_plan.done.last];
+      return (HazeReaction.proud, last?.praise ?? copy.win);
+    }
+    if (_unsure) return (HazeReaction.caring, copy.unsureReply);
+    final feeling = _feeling;
+    if (feeling != null && stage != DayStage.doing) {
+      return (feeling.reaction, feeling.text(_language).reply);
+    }
+    return switch (stage) {
+      DayStage.finished => (HazeReaction.thankful, copy.finish),
+      DayStage.doing => (HazeReaction.caring, copy.sideBySide),
+      _ => (
+        HazeReaction.welcome,
+        _plan.done.isEmpty ? copy.pick : copy.pickNext,
+      ),
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<RobotFaceCubit>().state;
+    return Theme(
+      data: HazeTheme.of(state.config.isDarkTheme),
+      child: Builder(
+        builder: (context) => Scaffold(
+          appBar: AppBar(
+            title: Text(t.day.title),
+            centerTitle: true,
+            actions: [
+              IconButton(
+                tooltip: t.board.open,
+                onPressed: _loading || _saving ? null : _board,
+                icon: const Icon(Icons.grid_view_rounded),
+              ),
+              if (_store != null)
+                PopupMenuButton<_FamilyAction>(
+                  enabled: !_saving,
+                  tooltip: t.day.family,
+                  icon: const Icon(Icons.family_restroom_rounded),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: _FamilyAction.plan,
+                      child: Text(t.day.edit),
+                    ),
+                    PopupMenuItem(
+                      value: _FamilyAction.week,
+                      child: Text(t.day.week),
+                    ),
+                  ],
+                  onSelected: (value) => value == _FamilyAction.plan
+                      ? _editPlan(context)
+                      : _week(context),
+                ),
+            ],
+          ),
+          body: SafeArea(
+            child: _loading
+                ? const Center(child: CircularProgressIndicator())
+                : _store == null
+                ? Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(t.day.readError),
+                        TextButton(
+                          onPressed: _open,
+                          child: Text(t.cards.retry),
+                        ),
+                      ],
+                    ),
+                  )
+                : _body(context, state),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context, RobotFaceState state) {
+    final robot = context.read<RobotFaceCubit>();
+    final stage = _stage;
+    final (reaction, reply) = _greeting(stage);
+    final copy = t.day;
+    final checking = stage == DayStage.checkIn;
+    final resting = stage == DayStage.resting;
+    final finished = stage == DayStage.finished;
+    final tasks = _steps(_store!);
+    final children = <Widget>[
+      if (checking)
+        _CheckIn(language: _language, respond: _respond)
+      else if (resting)
+        FilledButton.icon(
+          onPressed: () => _change((p) => p.resume()),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(copy.resume),
+        )
+      else ...[
+        if (stage == DayStage.doing)
+          _Doing(
+            current: tasks[_plan.current]!,
+            next: tasks[_plan.next],
+            done: () => _change((p) => p.finishStep(), () {
+              _celebrate = true;
+              _unsure = false;
+            }),
+            change: () => _change((p) => p.choose()),
+          )
+        else if (finished)
+          _Reflection(
+            selected: _helped,
+            choose: (v) => setState(() {
+              _helped = _helped == v ? null : v;
+              _shared = false;
+            }),
+          )
+        else if (_plan.steps.isEmpty) ...[
+          Text(copy.empty, textAlign: TextAlign.center),
+          FilledButton.icon(
+            onPressed: () => _editPlan(context),
+            icon: const Icon(Icons.add),
+            label: Text(copy.edit),
+          ),
+        ] else
+          _Choices(
+            pending: [for (final id in _plan.pending) tasks[id]!],
+            start: (id) => _change((p) => p.start(id), () {
+              _celebrate = _unsure = false;
+            }),
+          ),
+        if (_plan.done.isNotEmpty && _plan.current == null)
+          _DoneSteps(
+            done: [for (final id in _plan.done) tasks[id]!],
+            undo: () => _change((p) => p.undo(), () {
+              _helped = null;
+              _celebrate = false;
+            }),
+          ),
+        if (_feeling != null || _helped != null)
+          TextButton.icon(
+            onPressed: _shared ? null : () => _share(context),
+            icon: Icon(
+              _shared ? Icons.check_rounded : Icons.bookmark_border_rounded,
+            ),
+            label: Text(_shared ? copy.saved : copy.share),
+          ),
+        if (finished)
+          FilledButton.icon(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.home_outlined),
+            label: Text(copy.home),
+          ),
+        TextButton.icon(
+          onPressed: () => setState(() => _checking = true),
+          icon: _feeling == null
+              ? const Icon(Icons.mood)
+              : CardArt(picture: _feeling!, size: 28),
+          label: Text(copy.check),
+        ),
+      ],
+    ];
+    return AbsorbPointer(
+      absorbing: _saving,
+      child: LayoutBuilder(
+        builder: (context, bounds) {
+          final wide = bounds.maxWidth > 650 && bounds.maxHeight < 530;
+          final face = _DayFace(
+            height: (bounds.maxHeight * (wide ? .39 : .21)).clamp(90.0, 190.0),
+            state: state.copyWith(
+              brainStatus: BrainStatus.idle,
+              reaction: reaction,
+            ),
+            robot: robot,
+            reply: reply,
+          );
+          final actions = _Boundaries(
+            onHelp: () => _board(help: true),
+            onBreak: resting ? null : _pause,
+            onStop: () => Navigator.of(context).pop(),
+          );
+          Widget list(bool withFace) => ListView(
+            key: ValueKey((stage, _plan.done.length)),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            children: [if (withFace) face, ...children],
+          );
+          return Align(
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              width: wide ? 960 : 548,
+              child: wide
+                  ? Row(
+                      children: [
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(children: [face, actions]),
+                          ),
+                        ),
+                        Expanded(child: list(false)),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        Expanded(child: list(true)),
+                        actions,
+                      ],
+                    ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+void _error(BuildContext context) {
+  ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(t.day.writeError)));
+}

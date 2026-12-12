@@ -50,6 +50,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$aurea$en aurea = Translations$aurea$en.internal(_root);
 	late final Translations$board$en board = Translations$board$en.internal(_root);
 	late final Translations$cards$en cards = Translations$cards$en.internal(_root);
+	late final Translations$day$en day = Translations$day$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$plus$en plus = Translations$plus$en.internal(_root);
 }
@@ -545,6 +546,210 @@ class Translations$cards$en {
 
 	/// en: 'Couldn’t open that photo. Try a different one or choose a picture.'
 	String get photoError => 'Couldn’t open that photo. Try a different one or choose a picture.';
+}
+
+// Path: day
+class Translations$day$en {
+	Translations$day$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'My day'
+	String get title => 'My day';
+
+	/// en: 'How are you feeling?'
+	String get prompt => 'How are you feeling?';
+
+	/// en: 'Check in'
+	String get check => 'Check in';
+
+	/// en: 'Not sure'
+	String get unsure => 'Not sure';
+
+	/// en: 'It’s okay not to know.'
+	String get unsureReply => 'It’s okay not to know.';
+
+	/// en: 'Skip'
+	String get skip => 'Skip';
+
+	/// en: 'Where shall we start?'
+	String get pick => 'Where shall we start?';
+
+	/// en: 'What would you like to do next?'
+	String get pickNext => 'What would you like to do next?';
+
+	/// en: 'Choose a step'
+	String get choose => 'Choose a step';
+
+	/// en: 'Change step'
+	String get switchStep => 'Change step';
+
+	/// en: 'Now'
+	String get now => 'Now';
+
+	/// en: 'Next'
+	String get next => 'Next';
+
+	/// en: 'I did it!'
+	String get done => 'I did it!';
+
+	/// en: 'Undo'
+	String get undo => 'Undo';
+
+	/// en: 'Break'
+	String get rest => 'Break';
+
+	/// en: 'Take your time. I’ll be here.'
+	String get quiet => 'Take your time. I’ll be here.';
+
+	/// en: 'I’m ready'
+	String get resume => 'I’m ready';
+
+	/// en: 'That’s your whole routine!'
+	String get finish => 'That’s your whole routine!';
+
+	/// en: 'All done'
+	String get finished => 'All done';
+
+	/// en: 'Back home'
+	String get home => 'Back home';
+
+	/// en: 'Doing it together'
+	String get together => 'Doing it together';
+
+	/// en: 'More time'
+	String get time => 'More time';
+
+	/// en: 'Quiet'
+	String get silence => 'Quiet';
+
+	/// en: 'What helped today?'
+	String get helped => 'What helped today?';
+
+	/// en: 'Save for our week'
+	String get share => 'Save for our week';
+
+	/// en: 'Saved for our week'
+	String get saved => 'Saved for our week';
+
+	/// en: 'Save this for today?'
+	String get preview => 'Save this for today?';
+
+	/// en: 'Anyone using Haze on this device can see this in Our week for 7 days. You can delete it there.'
+	String get privateNote => 'Anyone using Haze on this device can see this in Our week for 7 days. You can delete it there.';
+
+	/// en: 'This replaces today’s earlier note.'
+	String get replace => 'This replaces today’s earlier note.';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'Our week'
+	String get week => 'Our week';
+
+	/// en: 'Only moments you chose to save here. They stay on this device for 7 days.'
+	String get weekHint => 'Only moments you chose to save here. They stay on this device for 7 days.';
+
+	/// en: 'Nothing shared yet.'
+	String get noNotes => 'Nothing shared yet.';
+
+	/// en: 'What could we make easier together tomorrow?'
+	String get question => 'What could we make easier together tomorrow?';
+
+	/// en: 'Delete note'
+	String get remove => 'Delete note';
+
+	/// en: 'Delete this note from our week?'
+	String get forget => 'Delete this note from our week?';
+
+	/// en: 'Family'
+	String get family => 'Family';
+
+	/// en: 'Plan together'
+	String get edit => 'Plan together';
+
+	/// en: 'Pick pictures in the order you like. Tap again to remove one.'
+	String get instructions => 'Pick pictures in the order you like. Tap again to remove one.';
+
+	/// en: 'Save routine'
+	String get savePlan => 'Save routine';
+
+	/// en: 'My routine'
+	String get routine => 'My routine';
+
+	/// en: 'Let’s pick some pictures together.'
+	String get empty => 'Let’s pick some pictures together.';
+
+	/// en: 'Add a picture card'
+	String get photo => 'Add a picture card';
+
+	/// en: 'I couldn’t save that. Try again.'
+	String get writeError => 'I couldn’t save that. Try again.';
+
+	/// en: 'I couldn’t open your day.'
+	String get readError => 'I couldn’t open your day.';
+
+	/// en: 'Brush teeth'
+	String get teeth => 'Brush teeth';
+
+	/// en: 'Get dressed'
+	String get clothes => 'Get dressed';
+
+	/// en: 'Breakfast'
+	String get breakfast => 'Breakfast';
+
+	/// en: 'Put on shoes'
+	String get shoes => 'Put on shoes';
+
+	/// en: 'Pack my bag'
+	String get bag => 'Pack my bag';
+
+	/// en: 'Put toys away'
+	String get tidy => 'Put toys away';
+
+	/// en: 'You brushed your teeth!'
+	String get teethWin => 'You brushed your teeth!';
+
+	/// en: 'You got dressed!'
+	String get clothesWin => 'You got dressed!';
+
+	/// en: 'You made time for breakfast!'
+	String get breakfastWin => 'You made time for breakfast!';
+
+	/// en: 'You got your shoes on!'
+	String get shoesWin => 'You got your shoes on!';
+
+	/// en: 'You packed your bag!'
+	String get bagWin => 'You packed your bag!';
+
+	/// en: 'You put your toys away!'
+	String get tidyWin => 'You put your toys away!';
+
+	/// en: 'You did that step!'
+	String get win => 'You did that step!';
+
+	/// en: 'Can you help me brush my teeth?'
+	String get teethHelp => 'Can you help me brush my teeth?';
+
+	/// en: 'Can you help me get dressed?'
+	String get clothesHelp => 'Can you help me get dressed?';
+
+	/// en: 'Can you help me with breakfast?'
+	String get breakfastHelp => 'Can you help me with breakfast?';
+
+	/// en: 'Can you help me with my shoes?'
+	String get shoesHelp => 'Can you help me with my shoes?';
+
+	/// en: 'Can you help me pack my bag?'
+	String get bagHelp => 'Can you help me pack my bag?';
+
+	/// en: 'Can you help me put my toys away?'
+	String get tidyHelp => 'Can you help me put my toys away?';
+
+	/// en: 'One step at a time.'
+	String get sideBySide => 'One step at a time.';
 }
 
 // Path: home
@@ -1298,6 +1503,71 @@ extension on Translations {
 			'cards.readError' => 'Couldn’t open your cards.',
 			'cards.writeError' => 'Couldn’t save this change. Please try again.',
 			'cards.photoError' => 'Couldn’t open that photo. Try a different one or choose a picture.',
+			'day.title' => 'My day',
+			'day.prompt' => 'How are you feeling?',
+			'day.check' => 'Check in',
+			'day.unsure' => 'Not sure',
+			'day.unsureReply' => 'It’s okay not to know.',
+			'day.skip' => 'Skip',
+			'day.pick' => 'Where shall we start?',
+			'day.pickNext' => 'What would you like to do next?',
+			'day.choose' => 'Choose a step',
+			'day.switchStep' => 'Change step',
+			'day.now' => 'Now',
+			'day.next' => 'Next',
+			'day.done' => 'I did it!',
+			'day.undo' => 'Undo',
+			'day.rest' => 'Break',
+			'day.quiet' => 'Take your time. I’ll be here.',
+			'day.resume' => 'I’m ready',
+			'day.finish' => 'That’s your whole routine!',
+			'day.finished' => 'All done',
+			'day.home' => 'Back home',
+			'day.together' => 'Doing it together',
+			'day.time' => 'More time',
+			'day.silence' => 'Quiet',
+			'day.helped' => 'What helped today?',
+			'day.share' => 'Save for our week',
+			'day.saved' => 'Saved for our week',
+			'day.preview' => 'Save this for today?',
+			'day.privateNote' => 'Anyone using Haze on this device can see this in Our week for 7 days. You can delete it there.',
+			'day.replace' => 'This replaces today’s earlier note.',
+			'day.save' => 'Save',
+			'day.week' => 'Our week',
+			'day.weekHint' => 'Only moments you chose to save here. They stay on this device for 7 days.',
+			'day.noNotes' => 'Nothing shared yet.',
+			'day.question' => 'What could we make easier together tomorrow?',
+			'day.remove' => 'Delete note',
+			'day.forget' => 'Delete this note from our week?',
+			'day.family' => 'Family',
+			'day.edit' => 'Plan together',
+			'day.instructions' => 'Pick pictures in the order you like. Tap again to remove one.',
+			'day.savePlan' => 'Save routine',
+			'day.routine' => 'My routine',
+			'day.empty' => 'Let’s pick some pictures together.',
+			'day.photo' => 'Add a picture card',
+			'day.writeError' => 'I couldn’t save that. Try again.',
+			'day.readError' => 'I couldn’t open your day.',
+			'day.teeth' => 'Brush teeth',
+			'day.clothes' => 'Get dressed',
+			'day.breakfast' => 'Breakfast',
+			'day.shoes' => 'Put on shoes',
+			'day.bag' => 'Pack my bag',
+			'day.tidy' => 'Put toys away',
+			'day.teethWin' => 'You brushed your teeth!',
+			'day.clothesWin' => 'You got dressed!',
+			'day.breakfastWin' => 'You made time for breakfast!',
+			'day.shoesWin' => 'You got your shoes on!',
+			'day.bagWin' => 'You packed your bag!',
+			'day.tidyWin' => 'You put your toys away!',
+			'day.win' => 'You did that step!',
+			'day.teethHelp' => 'Can you help me brush my teeth?',
+			'day.clothesHelp' => 'Can you help me get dressed?',
+			'day.breakfastHelp' => 'Can you help me with breakfast?',
+			'day.shoesHelp' => 'Can you help me with my shoes?',
+			'day.bagHelp' => 'Can you help me pack my bag?',
+			'day.tidyHelp' => 'Can you help me put my toys away?',
+			'day.sideBySide' => 'One step at a time.',
 			'home.companion' => 'A little company.',
 			'home.greeting' => 'Here with you.',
 			'home.hint' => 'Tap to play · hold to cuddle',

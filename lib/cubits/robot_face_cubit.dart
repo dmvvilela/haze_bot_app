@@ -84,7 +84,10 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   DateTime? _lastShake;
   bool _idleSleeping = false;
   bool _labActive = false;
-  bool _boardActive = false;
+  // My Day can open the communication board without returning the voice
+  // to chat or restarting idle reactions when the inner route closes.
+  int _boardDepth = 0;
+  bool get _boardActive => _boardDepth > 0;
   int _performanceId = 0;
   String? _activeVoiceLocale;
   String? _activeVoiceId;
@@ -269,7 +272,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   /// The board owns the voice while visible. An interrupted chat generation
   /// can finish offscreen, but may no longer speak or change the face.
   void enterBoard() {
-    _boardActive = true;
+    _boardDepth++;
     _turnId++;
     _performanceId++;
     _idleTimer?.cancel();
@@ -312,8 +315,8 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   void leaveBoard() {
     if (isClosed || !_boardActive) return;
     stopBoardSpeech();
-    _boardActive = false;
-    _recordActivity();
+    _boardDepth--;
+    if (!_boardActive) _recordActivity();
   }
 
   Future<void> _saveConsent(AiConsent consent) async {

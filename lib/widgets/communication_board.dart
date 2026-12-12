@@ -17,15 +17,26 @@ import 'board_card_editor.dart';
 import 'board_picture.dart';
 import 'haze_face.dart';
 
-Future<void> openCommunicationBoard(BuildContext context) async {
+Future<void> openCommunicationBoard(
+  BuildContext context, {
+  BoardChoice? initialChoice,
+  BoardCardStore? cards,
+  VoidCallback? onPause,
+}) async {
   FocusScope.of(context).unfocus();
   final robot = context.read<RobotFaceCubit>();
   robot.enterBoard();
   try {
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
-        builder: (_) =>
-            BlocProvider.value(value: robot, child: const CommunicationBoard()),
+        builder: (_) => BlocProvider.value(
+          value: robot,
+          child: CommunicationBoard(
+            initialChoice: initialChoice,
+            openCards: cards == null ? BoardCardStore.open : () async => cards,
+            onPause: onPause,
+          ),
+        ),
       ),
     );
   } finally {
@@ -38,7 +49,11 @@ class CommunicationBoard extends StatefulWidget {
     super.key,
     this.openCards = BoardCardStore.open,
     this.pickPhoto = pickBoardPhoto,
+    this.initialChoice,
+    this.onPause,
   });
+  final BoardChoice? initialChoice;
+  final VoidCallback? onPause;
   final Future<BoardCardStore> Function() openCards;
   final Future<Uint8List?> Function() pickPhoto;
 
@@ -48,13 +63,18 @@ class CommunicationBoard extends StatefulWidget {
 
 class _CommunicationBoardState extends State<CommunicationBoard> {
   BoardGroup _group = BoardGroup.feelings;
-  BoardChoice? _choice;
+  late BoardChoice? _choice = widget.initialChoice;
   BoardCardStore? _store;
   bool _loading = false;
   bool _editing = false;
 
   void _select(BoardChoice? word) {
     context.read<RobotFaceCubit>().stopBoardSpeech();
+    if (word == BoardWord.pause ||
+        word == BoardWord.no ||
+        word == BoardWord.stop) {
+      widget.onPause?.call();
+    }
     setState(() {
       _choice = word;
       _editing = false;

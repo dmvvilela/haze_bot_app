@@ -1,0 +1,300 @@
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:haze_bot_app/aurea/haze_turn.dart';
+import 'package:haze_bot_app/cubits/robot_face_cubit.dart';
+import 'package:haze_bot_app/i18n/strings.g.dart';
+import 'package:haze_bot_app/models/board_card.dart';
+import 'package:haze_bot_app/models/board_word.dart';
+import 'package:haze_bot_app/models/day_plan.dart';
+import 'package:haze_bot_app/services/board_card_store.dart';
+import 'package:haze_bot_app/services/day_store.dart';
+import 'package:haze_bot_app/widgets/communication_board.dart';
+import 'package:haze_bot_app/widgets/haze_face.dart';
+import 'package:haze_bot_app/widgets/my_day.dart';
+
+class _Cards implements BoardCardStore {
+  @override
+  final List<BoardCard> cards = [
+    const BoardCard(
+      id: 'garden',
+      label: 'Garden',
+      phrase: 'Let’s water the garden.',
+      picture: BoardWord.outside,
+      response: CardResponse.caring,
+    ),
+  ];
+
+  @override
+  Future<void> delete(int index) async => cards.removeAt(index);
+  @override
+  Future<void> save(
+    BoardCard card, {
+    int? editing,
+    required int position,
+    Uint8List? newPhoto,
+  }) async => throw UnimplementedError();
+}
+
+class _Day implements DayStore {
+  @override
+  final cards = _Cards();
+  @override
+  DayPlan plan = DayPlan.initial(DateTime.now());
+  bool fail = false;
+  @override
+  Future<void> refresh(DateTime now) async {
+    final ids = {
+      for (final t in DayTask.values) t.name,
+      for (final c in cards.cards) c.id,
+    };
+    plan = plan.forDay(now).plan(plan.steps.where(ids.contains));
+  }
+
+  @override
+  Future<void> save(DayPlan updated) async {
+    if (fail) throw StateError('storage');
+    plan = updated;
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late _Day day;
+  late RobotFaceCubit robot;
+  final spoken = <String>[];
+  setUp(() {
+    day = _Day();
+    spoken.clear();
+    SharedPreferences.setMockInitialValues({});
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('flutter_tts'), (
+          call,
+        ) async {
+          if (call.method == 'getVoices') return [];
+          if (call.method == 'speak') {
+            final data = call.arguments;
+            spoken.add(data is String ? data : data['text'] as String);
+          }
+          return 1;
+        });
+  });
+
+  Future<void> start(
+    WidgetTester tester, {
+    bool pt = false,
+    double scale = 1,
+    Size size = const Size(390, 844),
+    bool failRead = false,
+  }) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    robot = RobotFaceCubit()..startSecretInteractions();
+    addTearDown(robot.close);
+    await tester.pump();
+    LocaleSettings.setLocaleSync(pt ? AppLocale.pt : AppLocale.en);
+    if (pt) {
+      robot.updateLanguage('pt-BR');
+      robot.toggleTheme();
+      robot.setGentleMotion(true);
+    }
+    robot.enterBoard();
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(scale)),
+            child: child!,
+          ),
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => BlocProvider.value(
+                    value: robot,
+                    child: MyDay(
+                      openStore: () async {
+                        if (failRead) {
+                          failRead = false;
+                          throw const FormatException();
+                        }
+                        return day;
+                      },
+                    ),
+                  ),
+                ),
+              ),
+              child: const Text('Open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tap(tester, find.text('Open'));
+  }
+
+  testWidgets(
+    'skipping, declining and leaving never complete a task or share feelings',
+    (tester) async {
+      await start(tester);
+      await tap(tester, find.text(t.day.skip));
+      await tap(tester, find.text(t.day.bag));
+      expect(day.plan.current, 'bag');
+      await tap(tester, find.text(t.day.switchStep));
+      await tap(tester, find.text(t.day.shoes));
+      await tap(tester, find.text('Help'));
+      expect(find.text(t.day.shoesHelp), findsOneWidget);
+      expect(spoken, isEmpty);
+      await tap(tester, find.text(t.board.say));
+      expect(spoken, [t.day.shoesHelp]);
+      await tap(tester, find.text('No'));
+      await tester.pageBack();
+      await settle(tester);
+      expect(day.plan.stage, DayStage.resting);
+      expect(day.plan.done, isEmpty);
+      expect(find.text(t.day.quiet), findsOneWidget);
+      await tap(tester, find.text(t.day.resume));
+      expect(day.plan.current, 'shoes');
+      await tap(tester, find.text('Help'));
+      await tap(tester, find.text(t.board.say));
+      expect(spoken, [t.day.shoesHelp, t.day.shoesHelp]);
+      await tester.pageBack();
+      await settle(tester);
+      await tap(tester, find.text('Stop'));
+      expect(find.byType(MyDay), findsNothing);
+      expect(day.plan.done, isEmpty);
+      expect(day.plan.notes, isEmpty);
+      expect(robot.state.aiMessage, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('check-ins stay private until confirmed and can be deleted', (
+    tester,
+  ) async {
+    await start(tester);
+    await tap(tester, find.text('Sad'));
+    expect(
+      tester.widget<HazeFace>(find.byType(HazeFace)).state.reaction,
+      HazeReaction.caring,
+    );
+    expect(day.plan.notes, isEmpty);
+    await tap(tester, find.text(t.day.share));
+    expect(find.text(t.day.privateNote), findsOneWidget);
+    await tap(tester, find.text(t.cards.cancel));
+    expect(day.plan.notes, isEmpty);
+    await tap(tester, find.text(t.day.share));
+    await tap(tester, find.text(t.day.save));
+    expect(day.plan.notes.values.single.feeling, BoardWord.sad);
+    await tap(tester, find.text(t.day.bag));
+    await tap(tester, find.text(t.day.done));
+    expect(find.text(t.day.bagWin), findsOneWidget);
+    await tap(tester, find.text(t.day.shoes));
+    await tap(tester, find.text(t.day.done));
+    expect(day.plan.stage, DayStage.finished);
+    await tap(tester, find.text(t.day.time));
+    expect(day.plan.notes.values.single.helped, isNull);
+    await tap(tester, find.text(t.day.share));
+    expect(find.text(t.day.replace), findsOneWidget);
+    await tap(tester, find.text(t.day.save));
+    expect(day.plan.notes.values.single.helped, Support.time);
+    await tap(tester, find.byTooltip(t.day.family));
+    await tap(tester, find.text(t.day.week));
+    expect(find.text('I feel sad.'), findsOneWidget);
+    await tap(tester, find.byTooltip(t.day.remove));
+    await tap(tester, find.text(t.day.remove));
+    expect(day.plan.notes, isEmpty);
+    expect(find.text(t.day.noNotes), findsOneWidget);
+    expect(spoken, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    'a family can edit a routine and use its own card without changing the board',
+    (tester) async {
+      await start(tester);
+      await tap(tester, find.byTooltip(t.day.family));
+      await tap(tester, find.text(t.day.edit));
+      await tap(tester, find.text(t.day.bag));
+      await tap(tester, find.text('Garden'));
+      await tap(tester, find.text(t.day.savePlan));
+      expect(day.plan.steps, ['shoes', 'garden']);
+      await tap(tester, find.text(t.day.unsure));
+      expect(find.text(t.day.unsureReply), findsOneWidget);
+      await tap(tester, find.text('Garden'));
+      await tap(tester, find.text(t.day.done));
+      expect(day.plan.done, ['garden']);
+      expect(day.plan.notes, isEmpty);
+      await tap(tester, find.text(t.day.undo));
+      expect(day.plan.current, 'garden');
+      expect(day.cards.cards.single.label, 'Garden');
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('storage errors allow retry without inventing progress', (
+    tester,
+  ) async {
+    await start(tester, failRead: true);
+    expect(find.text(t.day.readError), findsOneWidget);
+    await tap(tester, find.text(t.cards.retry));
+    await tap(tester, find.text(t.day.skip));
+    await tap(tester, find.text(t.day.bag));
+    day.fail = true;
+    await tap(tester, find.text(t.day.done));
+    expect(day.plan.done, isEmpty);
+    expect(find.text(t.day.writeError), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final (size, scale) in [
+    (const Size(320, 568), 1.0),
+    (const Size(844, 390), 1.0),
+    (const Size(390, 844), 2.0),
+    (const Size(768, 1024), 1.0),
+  ]) {
+    testWidgets(
+      'Portuguese check-in, task, pause and board at $size × $scale',
+      (tester) async {
+        await start(tester, pt: true, size: size, scale: scale);
+        await tap(tester, find.text('Feliz'));
+        await tap(tester, find.text(t.day.shoes));
+        expect(find.text('Pare').hitTestable(), findsOneWidget);
+        await tap(tester, find.text('Pausa'));
+        expect(day.plan.stage, DayStage.resting);
+        await tap(tester, find.text(t.day.resume));
+        await tap(tester, find.byTooltip(t.board.open));
+        expect(find.byType(CommunicationBoard), findsOneWidget);
+        await tester.pageBack();
+        await settle(tester);
+        expect(day.plan.current, 'shoes');
+        expect(spoken, isEmpty);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
+}
+
+Future<void> settle(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+  await tester.pump(const Duration(milliseconds: 500));
+  await tester.pump();
+}
+
+Future<void> tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pump();
+  await tester.tap(finder);
+  await settle(tester);
+}

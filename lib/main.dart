@@ -15,6 +15,7 @@ import 'widgets/aurea_lab_screen.dart';
 import 'widgets/robot_face_widget.dart';
 import 'widgets/color_picker_dialog.dart';
 import 'widgets/communication_board.dart';
+import 'widgets/my_day.dart';
 import 'widgets/settings_dialog.dart';
 import 'widgets/haze_plus_screen.dart';
 import 'widgets/timer_dialog.dart';
@@ -360,10 +361,10 @@ class RobotFaceScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: _HomeAction(
-                  icon: Icons.chat_bubble_outline,
-                  label: t.home.talk,
+                  icon: Icons.wb_sunny_outlined,
+                  label: t.day.title,
                   primary: true,
-                  onTap: cubit.toggleChatComposer,
+                  onTap: () => openMyDay(context),
                 ),
               ),
               const SizedBox(width: 8),
@@ -380,6 +381,14 @@ class RobotFaceScreen extends StatelessWidget {
                   icon: Icons.emoji_emotions_outlined,
                   label: t.home.play,
                   onTap: () => _showGame(context),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _HomeAction(
+                  icon: Icons.chat_bubble_outline,
+                  label: t.home.talk,
+                  onTap: cubit.toggleChatComposer,
                 ),
               ),
             ],
