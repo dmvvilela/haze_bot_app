@@ -295,8 +295,8 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   }
 
   /// Only an explicit press of Say it reads the selected first-person phrase.
-  /// No board messages enter chat history, prompts or saved preferences.
-  Future<void> sayBoardWord(BoardWord word) async {
+  /// Using a card never adds a message to chat history, prompts or preferences.
+  Future<void> sayBoardWord(BoardChoice word) async {
     if (!_boardActive || isClosed) return;
     await _speak(
       word.text(state.config.language).phrase,

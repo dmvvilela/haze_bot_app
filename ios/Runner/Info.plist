@@ -28,6 +28,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose a photo for a communication card. Haze saves a small picture on this device.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Haze listens for a few seconds so it can repeat what you said in a funny robot voice. Recordings stay on this device and are deleted right after playback.</string>
 	<key>UIApplicationSceneManifest</key>

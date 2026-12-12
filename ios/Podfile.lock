@@ -13,6 +13,8 @@ PODS:
     - Flutter
   - flutter_tts (0.0.1):
     - Flutter
+  - image_picker_ios (0.0.1):
+    - Flutter
   - integration_test (0.0.1):
     - Flutter
   - large_file_handler (0.5.0):
@@ -46,6 +48,7 @@ DEPENDENCIES:
   - flutter_edge_ai (from `.symlinks/plugins/flutter_edge_ai/ios`)
   - flutter_soloud (from `.symlinks/plugins/flutter_soloud/ios`)
   - flutter_tts (from `.symlinks/plugins/flutter_tts/ios`)
+  - image_picker_ios (from `.symlinks/plugins/image_picker_ios/ios`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
   - large_file_handler (from `.symlinks/plugins/large_file_handler/ios`)
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
@@ -76,6 +79,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_soloud/ios"
   flutter_tts:
     :path: ".symlinks/plugins/flutter_tts/ios"
+  image_picker_ios:
+    :path: ".symlinks/plugins/image_picker_ios/ios"
   integration_test:
     :path: ".symlinks/plugins/integration_test/ios"
   large_file_handler:
@@ -103,6 +108,7 @@ SPEC CHECKSUMS:
   flutter_edge_ai: 82fdea23e6892d60f501c72e8ef3eee3469029fb
   flutter_soloud: a49c4dfe436fd99e47f4777fa270c557f6190054
   flutter_tts: 35ac3c7d42412733e795ea96ad2d7e05d0a75113
+  image_picker_ios: 872ad7b7cb44bf470e7324191b51ee0e26f45cb9
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
   large_file_handler: 0a9dfa3e7c1f2eececae5d2d938ad31be10250ae
   package_info_plus: af8e2ca6888548050f16fa2f1938db7b5a5df499

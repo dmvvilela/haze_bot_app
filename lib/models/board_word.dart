@@ -1,6 +1,12 @@
 import '../aurea/haze_turn.dart';
 
-enum BoardGroup { feelings, needs, activities, core }
+enum BoardGroup { feelings, needs, activities, core, mine }
+
+abstract interface class BoardChoice {
+  BoardWord get picture;
+  HazeReaction get reaction;
+  BoardText text(String language);
+}
 
 /// The short caption, the speaker's exact words and Haze's visual response.
 /// Keeping each translation with its picture makes a language change preserve
@@ -12,7 +18,7 @@ class BoardText {
   final String reply;
 }
 
-enum BoardWord {
+enum BoardWord implements BoardChoice {
   happy(
     BoardGroup.feelings,
     HazeReaction.playful,
@@ -155,10 +161,14 @@ enum BoardWord {
 
   const BoardWord(this.group, this.reaction, this._english, this._portuguese);
   final BoardGroup group;
+  @override
+  BoardWord get picture => this;
+  @override
   final HazeReaction reaction;
   final BoardText _english;
   final BoardText _portuguese;
 
+  @override
   BoardText text(String language) =>
       language.startsWith('pt') ? _portuguese : _english;
 }

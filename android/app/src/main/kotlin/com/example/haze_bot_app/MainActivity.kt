@@ -14,6 +14,12 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "haze/cards").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "directory" -> result.success(File(noBackupFilesDir, "board-cards").absolutePath)
+                else -> result.notImplemented()
+            }
+        }
         MethodChannel(
             messenger, "haze/litert", StandardMethodCodec.INSTANCE,
             messenger.makeBackgroundTaskQueue()

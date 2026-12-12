@@ -61,7 +61,10 @@ dependencies:
   # Utilities
   wakelock_plus: ^1.2.8
   crypto: ^3.0.6
+  image_picker: ^1.2.4
+  path_provider: ^2.1.5
   shared_preferences: ^2.3.2
+  uuid: ^4.6.0
   flutter_soloud: ^4.0.12
   record: ^7.1.1
   sensors_plus: ^7.1.0
@@ -69,7 +72,6 @@ dependencies:
   # v11 requires an unpublished CocoaPods dependency; keep the last verified iOS-compatible release.
   purchases_flutter: 10.18.1
 dev_dependencies:
-  path_provider: ^2.1.5
   flutter_driver:
     sdk: flutter
   flutter_test:
