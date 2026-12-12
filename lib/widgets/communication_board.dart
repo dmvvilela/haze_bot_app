@@ -523,47 +523,54 @@ class _Tiles extends StatelessWidget {
             : 3;
         final gap = core ? 7.0 : 10.0;
         final width = (bounds.maxWidth - (columns - 1) * gap) / columns;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final (index, word) in words.indexed)
-              SizedBox(
-                width: width,
-                child: _Tile(
-                  word: word,
-                  text: word.text(language),
-                  selected: edit == null && word == choice,
-                  editing: edit != null,
-                  size: personal
-                      ? math.min(pictureSize, width - 20)
-                      : pictureSize,
-                  horizontal: core && columns == 2,
-                  onTap: edit != null ? () => edit!(index) : () => select(word),
-                ),
-              ),
-            if (personal && edit == null)
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  minWidth: width,
-                  maxWidth: width,
-                  minHeight: math.min(pictureSize, width - 20) + 50,
-                ),
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.all(4),
-                  ),
-                  onPressed: onAdd,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.add_rounded, size: 32),
-                      Text(t.cards.add, textAlign: TextAlign.center),
-                    ],
+        // Anchor the first slot even when only one card exists or editing
+        // temporarily hides the Add tile.
+        return SizedBox(
+          width: bounds.maxWidth,
+          child: Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final (index, word) in words.indexed)
+                SizedBox(
+                  width: width,
+                  child: _Tile(
+                    word: word,
+                    text: word.text(language),
+                    selected: edit == null && word == choice,
+                    editing: edit != null,
+                    size: personal
+                        ? math.min(pictureSize, width - 20)
+                        : pictureSize,
+                    horizontal: core && columns == 2,
+                    onTap: edit != null
+                        ? () => edit!(index)
+                        : () => select(word),
                   ),
                 ),
-              ),
-          ],
+              if (personal && edit == null)
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minWidth: width,
+                    maxWidth: width,
+                    minHeight: math.min(pictureSize, width - 20) + 50,
+                  ),
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.all(4),
+                    ),
+                    onPressed: onAdd,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.add_rounded, size: 32),
+                        Text(t.cards.add, textAlign: TextAlign.center),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
         );
       },
     );

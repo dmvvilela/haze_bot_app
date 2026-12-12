@@ -197,6 +197,7 @@ void main() {
     await tap(tester, find.text('Stop'));
     await tap(tester, find.text('Park'));
     expect(spoken, isEmpty);
+    final firstSlot = tester.getCenter(find.text('Park'));
     expect(
       tester.widget<HazeFace>(find.byType(HazeFace)).state.reaction,
       CardResponse.happy.reaction,
@@ -206,6 +207,7 @@ void main() {
     expect(robot.state.aiConsent, AiConsent.unknown);
     expect(robot.state.aiMessage, isEmpty);
     await tap(tester, find.byTooltip(t.cards.manage));
+    expect(tester.getCenter(find.text('Park')), firstSlot);
     await tap(tester, find.text('Park'));
     await tester.enterText(find.byType(TextFormField).first, 'Playground');
     await tester.enterText(find.byType(TextFormField).last, '');
