@@ -42,6 +42,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$app$pt app = _Translations$app$pt._(_root);
 	@override late final _Translations$expressions$pt expressions = _Translations$expressions$pt._(_root);
 	@override late final _Translations$emotion_names$pt emotion_names = _Translations$emotion_names$pt._(_root);
+	@override late final _Translations$stories$pt stories = _Translations$stories$pt._(_root);
 	@override late final _Translations$game$pt game = _Translations$game$pt._(_root);
 	@override late final _Translations$lab$pt lab = _Translations$lab$pt._(_root);
 	@override late final _Translations$ui$pt ui = _Translations$ui$pt._(_root);
@@ -99,6 +100,25 @@ class _Translations$emotion_names$pt extends Translations$emotion_names$en {
 	@override String get winking => 'Piscando';
 	@override String get sad => 'Triste';
 	@override String get scared => 'Assustado';
+}
+
+// Path: stories
+class _Translations$stories$pt extends Translations$stories$en {
+	_Translations$stories$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Histórias com o Haze';
+	@override String get feel => 'Como será que o Haze se sente?';
+	@override String get both => 'Os dois';
+	@override String get tryWhat => 'O que o Haze pode tentar?';
+	@override String get listen => 'Ouvir';
+	@override String get again => 'Brincar de novo';
+	@override String get different => 'Tentar outro final';
+	@override String get library => 'Mais histórias';
+	@override String get previous => 'Voltar';
+	@override String get faces => 'Adivinhe a expressão';
 }
 
 // Path: game
@@ -684,6 +704,16 @@ extension on TranslationsPt {
 			'emotion_names.winking' => 'Piscando',
 			'emotion_names.sad' => 'Triste',
 			'emotion_names.scared' => 'Assustado',
+			'stories.title' => 'Histórias com o Haze',
+			'stories.feel' => 'Como será que o Haze se sente?',
+			'stories.both' => 'Os dois',
+			'stories.tryWhat' => 'O que o Haze pode tentar?',
+			'stories.listen' => 'Ouvir',
+			'stories.again' => 'Brincar de novo',
+			'stories.different' => 'Tentar outro final',
+			'stories.library' => 'Mais histórias',
+			'stories.previous' => 'Voltar',
+			'stories.faces' => 'Adivinhe a expressão',
 			'game.title' => 'Jogo dos Sentimentos',
 			'game.prompt' => 'Como o Haze está se sentindo?',
 			'game.correct' => ({required Object name}) => 'Isso mesmo — ${name}!',

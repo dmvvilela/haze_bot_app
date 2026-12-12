@@ -44,6 +44,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$app$en app = Translations$app$en.internal(_root);
 	late final Translations$expressions$en expressions = Translations$expressions$en.internal(_root);
 	late final Translations$emotion_names$en emotion_names = Translations$emotion_names$en.internal(_root);
+	late final Translations$stories$en stories = Translations$stories$en.internal(_root);
 	late final Translations$game$en game = Translations$game$en.internal(_root);
 	late final Translations$lab$en lab = Translations$lab$en.internal(_root);
 	late final Translations$ui$en ui = Translations$ui$en.internal(_root);
@@ -143,6 +144,45 @@ class Translations$emotion_names$en {
 
 	/// en: 'Scared'
 	String get scared => 'Scared';
+}
+
+// Path: stories
+class Translations$stories$en {
+	Translations$stories$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Stories with Haze'
+	String get title => 'Stories with Haze';
+
+	/// en: 'How might Haze feel?'
+	String get feel => 'How might Haze feel?';
+
+	/// en: 'Both'
+	String get both => 'Both';
+
+	/// en: 'What could Haze try?'
+	String get tryWhat => 'What could Haze try?';
+
+	/// en: 'Read aloud'
+	String get listen => 'Read aloud';
+
+	/// en: 'Play again'
+	String get again => 'Play again';
+
+	/// en: 'Try another ending'
+	String get different => 'Try another ending';
+
+	/// en: 'More stories'
+	String get library => 'More stories';
+
+	/// en: 'Go back'
+	String get previous => 'Go back';
+
+	/// en: 'Guess the face'
+	String get faces => 'Guess the face';
 }
 
 // Path: game
@@ -1334,6 +1374,16 @@ extension on Translations {
 			'emotion_names.winking' => 'Winking',
 			'emotion_names.sad' => 'Sad',
 			'emotion_names.scared' => 'Scared',
+			'stories.title' => 'Stories with Haze',
+			'stories.feel' => 'How might Haze feel?',
+			'stories.both' => 'Both',
+			'stories.tryWhat' => 'What could Haze try?',
+			'stories.listen' => 'Read aloud',
+			'stories.again' => 'Play again',
+			'stories.different' => 'Try another ending',
+			'stories.library' => 'More stories',
+			'stories.previous' => 'Go back',
+			'stories.faces' => 'Guess the face',
 			'game.title' => 'Feelings Game',
 			'game.prompt' => 'How does Haze feel?',
 			'game.correct' => ({required Object name}) => 'That\'s right — ${name}!',

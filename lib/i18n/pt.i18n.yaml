@@ -25,6 +25,18 @@ emotion_names:
   sad: Triste
   scared: Assustado
 
+stories:
+  title: Histórias com o Haze
+  feel: Como será que o Haze se sente?
+  both: Os dois
+  tryWhat: O que o Haze pode tentar?
+  listen: Ouvir
+  again: Brincar de novo
+  different: Tentar outro final
+  library: Mais histórias
+  previous: Voltar
+  faces: Adivinhe a expressão
+
 game:
   title: Jogo dos Sentimentos
   prompt: Como o Haze está se sentindo?

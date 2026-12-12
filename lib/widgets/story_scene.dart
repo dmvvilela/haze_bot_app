@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../cubits/robot_face_cubit.dart';
 import '../models/feeling_story.dart';
+import 'board_picture.dart';
 import 'haze_face.dart';
 
 part 'story_art.dart';
@@ -14,12 +15,14 @@ class StoryScene extends StatelessWidget {
     super.key,
     required this.story,
     required this.face,
+    this.feeling,
     this.action,
     this.thumbnail = false,
   });
 
   final FeelingStory story;
   final RobotFaceState face;
+  final StoryFeeling? feeling;
   final StoryAction? action;
   final bool thumbnail;
 
@@ -27,6 +30,8 @@ class StoryScene extends StatelessWidget {
   Widget build(BuildContext context) {
     final still =
         thumbnail ||
+        // The action choices follow the event. Keep the blocks on the floor.
+        (feeling != null && action == null) ||
         face.config.gentleMotion ||
         MediaQuery.disableAnimationsOf(context);
     return ExcludeSemantics(
@@ -51,7 +56,12 @@ class StoryScene extends StatelessWidget {
                         : 950,
                   ),
                   builder: (_, progress, child) => CustomPaint(
-                    painter: _ScenePainter(story, action, progress),
+                    painter: _ScenePainter(
+                      story,
+                      action,
+                      progress,
+                      feeling == StoryFeeling.both && action == null,
+                    ),
                     child: child,
                   ),
                   child: Stack(
@@ -81,10 +91,11 @@ class StoryScene extends StatelessWidget {
 }
 
 class _ScenePainter extends CustomPainter {
-  const _ScenePainter(this.story, this.action, this.progress);
+  const _ScenePainter(this.story, this.action, this.progress, this.mixed);
   final FeelingStory story;
   final StoryAction? action;
   final double progress;
+  final bool mixed;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -106,11 +117,24 @@ class _ScenePainter extends CustomPainter {
     }
     art.robot(action, t);
     if (story == FeelingStory.wings) art.butterfly(action, t);
+    if (mixed) {
+      art.dot(127, 43, 3, _Art.cream);
+      art.dot(135, 38, 5, _Art.cream);
+      art.box(139, 5, 72, 40, 20, _Art.cream);
+      art.box(142, 8, 66, 34, 17, _Art.ink);
+      final pictures = story.feelings.keys.map((f) => f.picture).nonNulls;
+      for (final (index, picture) in pictures.indexed) {
+        art.at(145.0 + index * 30, 10, 0, () {
+          BoardPicture(picture).paint(canvas, const Size.square(30));
+        });
+      }
+    }
   }
 
   @override
   bool shouldRepaint(_ScenePainter oldDelegate) =>
       oldDelegate.story != story ||
       oldDelegate.action != action ||
+      oldDelegate.mixed != mixed ||
       oldDelegate.progress != progress;
 }

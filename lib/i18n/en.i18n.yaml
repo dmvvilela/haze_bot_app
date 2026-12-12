@@ -25,6 +25,18 @@ emotion_names:
   sad: Sad
   scared: Scared
 
+stories:
+  title: Stories with Haze
+  feel: How might Haze feel?
+  both: Both
+  tryWhat: What could Haze try?
+  listen: Read aloud
+  again: Play again
+  different: Try another ending
+  library: More stories
+  previous: Go back
+  faces: Guess the face
+
 game:
   title: Feelings Game
   prompt: How does Haze feel?

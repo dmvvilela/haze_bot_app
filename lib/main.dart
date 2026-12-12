@@ -6,10 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'cubits/feelings_game_cubit.dart';
 import 'cubits/mix_game_cubit.dart';
 import 'cubits/robot_face_cubit.dart';
-import 'widgets/feelings_game_screen.dart';
+import 'widgets/play_screen.dart';
 import 'widgets/haze_lab_screen.dart';
 import 'widgets/aurea_lab_screen.dart';
 import 'widgets/robot_face_widget.dart';
@@ -380,7 +379,7 @@ class RobotFaceScreen extends StatelessWidget {
                 child: _HomeAction(
                   icon: Icons.emoji_emotions_outlined,
                   label: t.home.play,
-                  onTap: () => _showGame(context),
+                  onTap: () => openPlay(context),
                 ),
               ),
               const SizedBox(width: 8),
@@ -429,21 +428,6 @@ class RobotFaceScreen extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  void _showGame(BuildContext context) {
-    final cubit = context.read<RobotFaceCubit>();
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => MultiBlocProvider(
-          providers: [
-            BlocProvider.value(value: cubit),
-            BlocProvider(create: (_) => FeelingsGameCubit(cubit)),
-          ],
-          child: const FeelingsGameScreen(),
-        ),
       ),
     );
   }
