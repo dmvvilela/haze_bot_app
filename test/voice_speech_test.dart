@@ -6,6 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:haze_bot_app/cubits/robot_face_cubit.dart';
 import 'package:haze_bot_app/services/robot_voice_service.dart';
 import 'package:haze_bot_app/models/robot_config.dart';
+import 'package:haze_bot_app/models/board_word.dart';
+import 'package:haze_bot_app/services/haze_brain.dart';
 import 'package:haze_bot_app/i18n/strings.g.dart';
 
 class _PlatformVoice extends RobotVoiceService {
@@ -74,6 +76,74 @@ void main() {
     }
     expect(condition(), isTrue);
   }
+
+  test(
+    'the board only speaks the chosen phrase and can stop or repeat it',
+    () async {
+      final robot = RobotFaceCubit(voice: _PlatformVoice());
+      addTearDown(robot.close);
+      robot.enterBoard();
+      expect(spoken, isEmpty);
+      await robot.sayBoardWord(BoardWord.help);
+      await robot.sayBoardWord(BoardWord.help);
+      expect(spoken, [
+        ('I need help.', 'samantha'),
+        ('I need help.', 'samantha'),
+      ]);
+      robot.updateLanguage('pt-BR');
+      holdSpeech = true;
+      final saying = robot.sayBoardWord(BoardWord.water);
+      await until(() => spoken.length == 3);
+      expect(spoken.last, ('Quero água.', 'luciana'));
+      robot.stopBoardSpeech();
+      await saying;
+      expect(robot.state.isSpeaking, isFalse);
+      expect(robot.state.aiMessage, isEmpty);
+      expect(robot.state.aiConsent, AiConsent.unknown);
+      expect(robot.state.brainStatus, BrainStatus.idle);
+      robot.leaveBoard();
+      await robot.sayBoardWord(BoardWord.yes);
+      expect(spoken, hasLength(3));
+    },
+  );
+
+  test(
+    'the board preempts chat without leaking a choice to the next prompt',
+    () async {
+      final answer = Completer<String>();
+      final prompts = <String>[];
+      final robot = RobotFaceCubit(
+        voice: _PlatformVoice(),
+        brain: HazeBrain(
+          generate: (prompt) {
+            prompts.add(prompt);
+            return prompts.length == 1
+                ? answer.future
+                : Future.value('Purple!');
+          },
+        ),
+      );
+      addTearDown(robot.close);
+      await until(() => selected != null);
+      await robot.grantAiConsent();
+      final pendingChat = robot.talkToHaze('What color is the sky?');
+      await until(() => prompts.isNotEmpty);
+      robot.enterBoard();
+      await robot.sayBoardWord(BoardWord.scared);
+      robot.onShake();
+      answer.complete('Blue!');
+      await pendingChat;
+      expect(spoken, [('I feel scared.', 'samantha')]);
+      expect(robot.state.isLoadingAI, isFalse);
+      expect(robot.state.aiMessage, isEmpty);
+      expect(prompts, hasLength(1));
+      robot.leaveBoard();
+      await robot.talkToHaze('What color is a grape?');
+      expect(prompts.last, isNot(contains('scared')));
+      expect(prompts.last, isNot(contains('Blue!')));
+      expect(robot.state.aiMessage, 'Purple!');
+    },
+  );
 
   test('speaking preview uses the selected voice on every utterance', () async {
     final robot = RobotFaceCubit(voice: _PlatformVoice());

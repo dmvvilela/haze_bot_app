@@ -11,6 +11,7 @@ import 'dart:math' as math;
 import 'dart:async';
 
 import '../models/robot_config.dart';
+import '../models/board_word.dart';
 import '../aurea/aurea_companion.dart';
 import '../aurea/haze_turn.dart';
 import '../aurea/aurea_model.dart';
@@ -83,6 +84,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   DateTime? _lastShake;
   bool _idleSleeping = false;
   bool _labActive = false;
+  bool _boardActive = false;
   int _performanceId = 0;
   String? _activeVoiceLocale;
   String? _activeVoiceId;
@@ -264,6 +266,56 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     emit(state.copyWith(showChatComposer: !state.showChatComposer));
   }
 
+  /// The board owns the voice while visible. An interrupted chat generation
+  /// can finish offscreen, but may no longer speak or change the face.
+  void enterBoard() {
+    _boardActive = true;
+    _turnId++;
+    _performanceId++;
+    _idleTimer?.cancel();
+    _idleSleeping = false;
+    _reactionTimer?.cancel();
+    _secretMessageTimer?.cancel();
+    _dizzyTimer?.cancel();
+    mood.releaseExpression();
+    if (state.mimicStatus == MimicStatus.listening) {
+      unawaited(voice.stopListening(cancel: true));
+    }
+    _stopSpeech();
+    emit(
+      state.copyWith(
+        aiMessage: '',
+        isLoadingAI: false,
+        reaction: null,
+        isPressed: false,
+        lookTarget: null,
+        mimicStatus: MimicStatus.idle,
+      ),
+    );
+  }
+
+  /// Only an explicit press of Say it reads the selected first-person phrase.
+  /// No board messages enter chat history, prompts or saved preferences.
+  Future<void> sayBoardWord(BoardWord word) async {
+    if (!_boardActive || isClosed) return;
+    await _speak(
+      word.text(state.config.language).phrase,
+      ignoreSpeechEnabled: true,
+      userMessage: true,
+    );
+  }
+
+  void stopBoardSpeech() {
+    if (_boardActive && !isClosed) _stopSpeech();
+  }
+
+  void leaveBoard() {
+    if (isClosed || !_boardActive) return;
+    stopBoardSpeech();
+    _boardActive = false;
+    _recordActivity();
+  }
+
   Future<void> _saveConsent(AiConsent consent) async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -433,6 +485,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
 
   void _stopSpeech() {
     _speechRequest++;
+    voice.unmeteredSpeech.value = false;
     if (state.isSpeaking) emit(state.copyWith(isSpeaking: false));
     unawaited(_safeTtsCall(_flutterTts.stop, 'stop speech'));
     unawaited(voice.stopPlayback());
@@ -606,7 +659,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   void _recordActivity() {
     _idleSleeping = false;
     _idleTimer?.cancel();
-    if (state.config.neverSleep || _labActive) return;
+    if (state.config.neverSleep || _labActive || _boardActive) return;
     _idleTimer = Timer(const Duration(seconds: 45), () {
       if (isClosed ||
           state.config.neverSleep ||
@@ -630,6 +683,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   /// Called by the motion sensor. Repeated samples from one physical shake are
   /// collapsed into a single dizzy reaction.
   void onShake() {
+    if (_boardActive) return;
     final now = DateTime.now();
     if (_lastShake != null &&
         now.difference(_lastShake!) < const Duration(seconds: 2)) {
@@ -838,6 +892,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     RobotExpression? emotion,
     AureaExpression? affect,
     bool ignoreSpeechEnabled = false,
+    bool userMessage = false,
     String? characterClipId,
   }) async {
     final line = text.trim();
@@ -884,7 +939,10 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
           ? false
           : await _playCharacterClip(characterClipId, isCurrent: current);
       if (!current()) return;
-      if (!spoken) spoken = await _speakCaptured(line, isCurrent: current);
+      // An AAC phrase uses the unfiltered device voice, with no audio file.
+      if (!spoken && !userMessage) {
+        spoken = await _speakCaptured(line, isCurrent: current);
+      }
       if (!current()) return;
       if (!spoken) {
         voice.unmeteredSpeech.value = true;
@@ -1003,9 +1061,13 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
         await voice.stopPlayback();
         final listening = await voice.startListening();
         if (!listening || isClosed) return;
+        if (_boardActive) {
+          await voice.stopListening(cancel: true);
+          return;
+        }
         emit(state.copyWith(mimicStatus: MimicStatus.listening));
         final wav = await voice.onCaptured;
-        if (isClosed) return;
+        if (isClosed || _boardActive) return;
         if (wav == null) {
           emit(state.copyWith(mimicStatus: MimicStatus.idle));
           return;
@@ -1014,7 +1076,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
           state.copyWith(mimicStatus: MimicStatus.replaying, isSpeaking: true),
         );
         await voice.playWavBytes(wav, preset: VoicePreset.chipmunk);
-        if (!isClosed) {
+        if (!isClosed && !_boardActive) {
           emit(
             state.copyWith(mimicStatus: MimicStatus.idle, isSpeaking: false),
           );
@@ -1336,7 +1398,11 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     String? builtInReply,
   }) async {
     // A shortcut can interrupt a long wait, including the first download.
-    if (isClosed || (state.isLoadingAI && turn?.localReply == null)) return;
+    if (isClosed ||
+        _boardActive ||
+        (state.isLoadingAI && turn?.localReply == null)) {
+      return;
+    }
     final id = ++_turnId;
     bool current() => !isClosed && id == _turnId;
     final local = turn?.localReply ?? builtInReply;
