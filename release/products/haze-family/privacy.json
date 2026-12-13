@@ -11,7 +11,7 @@
       "Purchase History": ["App Functionality", "Analytics"],
       "Other User Content": ["App Functionality"]
     },
-    "publicStorefronts": "The initial US and Brazil web checks still showed only purchase history."
+    "publicStorefronts": "Verified Purchase History and Other User Content under Data Not Linked to You on the US and Brazilian App Store pages."
   },
   "google": {
     "playConsole": "Changes in review",

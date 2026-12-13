@@ -16,6 +16,10 @@
       "pt-BR"
     ],
     "publicVersion": "2.3.0",
+    "ageRating": {
+      "parentalControls": false,
+      "build8Recommendation": "Set Parental Controls to Yes for Kids mode, which restricts access to purchases and open-ended chat. The adult question does not verify age."
+    },
     "subscriptions": {
       "haze_family_annual": "READY_TO_SUBMIT",
       "haze_family_monthly": "READY_TO_SUBMIT"
@@ -49,6 +53,12 @@
     "planState": {
       "monthly": "ACTIVE",
       "annual": "ACTIVE"
+    },
+    "appContent": {
+      "completedDeclarations": 10,
+      "needsAttention": 0,
+      "audience": "All age groups, including children",
+      "inReview": ["Data safety"]
     },
     "verification": "Internal-only edit validated and committed. A fresh edit read back both tracks and the bundle hash. The separate release lifecycle endpoint reached its listing quota."
   },
@@ -86,9 +96,9 @@
     "publicMarketingCopyOrScreenshotsUploaded": false
   },
   "beforePublicRelease": [
-    "Remaining coverage includes Apple annual, Play monthly, pending purchases, renewals, expiration, clean installs and separate lifetime restoration on iOS build 8.",
-    "Verify the new Apple label on the public storefronts and confirm Google Play approval of Data safety.",
-    "Review audience and age declarations for the family features.",
-    "Include both Apple subscriptions with an approved future app submission. No public review or rollout requested for this build."
+    "Remaining test coverage includes Apple annual, Play monthly, pending purchases, Apple renewals, expiration, clean installs and separate lifetime restoration on iOS build 8.",
+    "Confirm Google Play approval of Data safety.",
+    "Update Apple's Parental Controls answer when preparing 3.0.0.",
+    "Create the 3.0.0 App Store version and include both first-time Family subscriptions and their group with build 8 when authorized."
   ]
 }

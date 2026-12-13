@@ -16,6 +16,17 @@
     "gives_access": true
   },
   "entitlement": "haze_family",
+  "renewalCheck": {
+    "playTestPurchase": true,
+    "acknowledged": true,
+    "testPeriodMinutes": 30,
+    "productionBillingPeriod": "P1Y",
+    "firstTwoRenewalsUTC": [
+      "2026-12-13T06:46:10.289Z",
+      "2026-12-13T07:16:10.289Z"
+    ],
+    "verification": "The initial order and two renewals shared one Google Play test purchase token. RevenueCat recorded three consecutive sandbox periods and granted haze_family after renewal."
+  },
   "checks": {
     "purchaseUnlocked": true,
     "weeklyPlannerOpened": true,
