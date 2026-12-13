@@ -25,6 +25,33 @@ emotion_names:
   sad: Triste
   scared: Assustado
 
+family:
+  kids: Modo infantil
+  start: Iniciar modo infantil
+  intro: "Só Meu dia, a prancha, histórias e Ursinho. Para sair, segure o botão dos adultos."
+  awake: Manter a tela ligada
+  awakeHint: Só enquanto o modo infantil estiver na tela.
+  adults: Segure para sair
+  leave: Sair do modo infantil?
+  stay: Ficar aqui
+  exit: Voltar ao Haze
+  sounds: Efeitos sonoros
+  mainHint: Sons ao brincar com o Haze
+  soft: Sons suaves
+  softHint: "Notinhas nas histórias, nas rotinas e com o Ursinho"
+  muted: Ative Efeitos sonoros nos ajustes primeiro.
+  touch: Toques suaves
+  touchHint: Vibração leve ao tocar neste aparelho
+  teddy: Ursinho
+  hug: Abraçar o Ursinho
+  again: Mais um abraço
+  close: O Ursinho está aqui.
+  hello: Um abraço ou um pouco de silêncio?
+  quiet: Ficar em silêncio
+  together: Podemos ficar aqui um pouquinho.
+  invitation: O que você quer fazer?
+  empty: Seus cartões vão aparecer aqui.
+
 stories:
   title: Histórias com o Haze
   feel: Como será que o Haze se sente?

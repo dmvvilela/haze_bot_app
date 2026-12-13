@@ -6,6 +6,7 @@ import '../cubits/robot_face_cubit.dart';
 import '../i18n/strings.g.dart';
 import '../models/robot_config.dart';
 import '../services/haze_brain.dart';
+import 'feedback_settings.dart';
 
 class SettingsDialog extends StatelessWidget {
   const SettingsDialog({super.key});
@@ -109,14 +110,13 @@ class SettingsDialog extends StatelessWidget {
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Sound effects'),
-                    subtitle: const Text(
-                      'Chirps when you poke or play with Haze',
-                    ),
+                    title: Text(t.family.sounds),
+                    subtitle: Text(t.family.mainHint),
                     value: state.config.soundEnabled,
                     onChanged: (_) =>
                         context.read<RobotFaceCubit>().toggleSound(),
                   ),
+                  const FeedbackSettings(),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.bedtime_off_outlined),

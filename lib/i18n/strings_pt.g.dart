@@ -42,6 +42,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$app$pt app = _Translations$app$pt._(_root);
 	@override late final _Translations$expressions$pt expressions = _Translations$expressions$pt._(_root);
 	@override late final _Translations$emotion_names$pt emotion_names = _Translations$emotion_names$pt._(_root);
+	@override late final _Translations$family$pt family = _Translations$family$pt._(_root);
 	@override late final _Translations$stories$pt stories = _Translations$stories$pt._(_root);
 	@override late final _Translations$game$pt game = _Translations$game$pt._(_root);
 	@override late final _Translations$lab$pt lab = _Translations$lab$pt._(_root);
@@ -100,6 +101,40 @@ class _Translations$emotion_names$pt extends Translations$emotion_names$en {
 	@override String get winking => 'Piscando';
 	@override String get sad => 'Triste';
 	@override String get scared => 'Assustado';
+}
+
+// Path: family
+class _Translations$family$pt extends Translations$family$en {
+	_Translations$family$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get kids => 'Modo infantil';
+	@override String get start => 'Iniciar modo infantil';
+	@override String get intro => 'Só Meu dia, a prancha, histórias e Ursinho. Para sair, segure o botão dos adultos.';
+	@override String get awake => 'Manter a tela ligada';
+	@override String get awakeHint => 'Só enquanto o modo infantil estiver na tela.';
+	@override String get adults => 'Segure para sair';
+	@override String get leave => 'Sair do modo infantil?';
+	@override String get stay => 'Ficar aqui';
+	@override String get exit => 'Voltar ao Haze';
+	@override String get sounds => 'Efeitos sonoros';
+	@override String get mainHint => 'Sons ao brincar com o Haze';
+	@override String get soft => 'Sons suaves';
+	@override String get softHint => 'Notinhas nas histórias, nas rotinas e com o Ursinho';
+	@override String get muted => 'Ative Efeitos sonoros nos ajustes primeiro.';
+	@override String get touch => 'Toques suaves';
+	@override String get touchHint => 'Vibração leve ao tocar neste aparelho';
+	@override String get teddy => 'Ursinho';
+	@override String get hug => 'Abraçar o Ursinho';
+	@override String get again => 'Mais um abraço';
+	@override String get close => 'O Ursinho está aqui.';
+	@override String get hello => 'Um abraço ou um pouco de silêncio?';
+	@override String get quiet => 'Ficar em silêncio';
+	@override String get together => 'Podemos ficar aqui um pouquinho.';
+	@override String get invitation => 'O que você quer fazer?';
+	@override String get empty => 'Seus cartões vão aparecer aqui.';
 }
 
 // Path: stories
@@ -720,6 +755,31 @@ extension on TranslationsPt {
 			'emotion_names.winking' => 'Piscando',
 			'emotion_names.sad' => 'Triste',
 			'emotion_names.scared' => 'Assustado',
+			'family.kids' => 'Modo infantil',
+			'family.start' => 'Iniciar modo infantil',
+			'family.intro' => 'Só Meu dia, a prancha, histórias e Ursinho. Para sair, segure o botão dos adultos.',
+			'family.awake' => 'Manter a tela ligada',
+			'family.awakeHint' => 'Só enquanto o modo infantil estiver na tela.',
+			'family.adults' => 'Segure para sair',
+			'family.leave' => 'Sair do modo infantil?',
+			'family.stay' => 'Ficar aqui',
+			'family.exit' => 'Voltar ao Haze',
+			'family.sounds' => 'Efeitos sonoros',
+			'family.mainHint' => 'Sons ao brincar com o Haze',
+			'family.soft' => 'Sons suaves',
+			'family.softHint' => 'Notinhas nas histórias, nas rotinas e com o Ursinho',
+			'family.muted' => 'Ative Efeitos sonoros nos ajustes primeiro.',
+			'family.touch' => 'Toques suaves',
+			'family.touchHint' => 'Vibração leve ao tocar neste aparelho',
+			'family.teddy' => 'Ursinho',
+			'family.hug' => 'Abraçar o Ursinho',
+			'family.again' => 'Mais um abraço',
+			'family.close' => 'O Ursinho está aqui.',
+			'family.hello' => 'Um abraço ou um pouco de silêncio?',
+			'family.quiet' => 'Ficar em silêncio',
+			'family.together' => 'Podemos ficar aqui um pouquinho.',
+			'family.invitation' => 'O que você quer fazer?',
+			'family.empty' => 'Seus cartões vão aparecer aqui.',
 			'stories.title' => 'Histórias com o Haze',
 			'stories.feel' => 'Como será que o Haze se sente?',
 			'stories.both' => 'Os dois',

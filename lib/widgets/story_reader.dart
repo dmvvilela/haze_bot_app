@@ -5,6 +5,7 @@ import '../cubits/robot_face_cubit.dart';
 import '../i18n/strings.g.dart';
 import '../models/board_word.dart';
 import '../models/feeling_story.dart';
+import '../services/sound_service.dart';
 import '../theme/haze_theme.dart';
 import 'board_card_editor.dart';
 import 'board_picture.dart';
@@ -75,6 +76,7 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
 
   void _change({StoryFeeling? feeling, StoryAction? action}) {
     robot.stopBoardSpeech();
+    if (action != null) robot.playCue(HazeSound.turn);
     setState(() {
       _feeling = feeling;
       _action = action;

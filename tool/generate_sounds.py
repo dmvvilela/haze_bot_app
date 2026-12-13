@@ -131,3 +131,16 @@ write("chime.wav",
 write("startup.wav",
       tone(320, 1100, 0.40, amp=0.45, release=0.5, harmonic=0.3) +
       tone(1318, 1318, 0.18, amp=0.4, release=0.7))
+
+# Optional, deliberately quiet cues for a child's own actions. No negative
+# cue and no background loop. Keep a short tail so speech can take over.
+write("turn.wav", tone(392, 465, 0.16, amp=0.15, attack=0.024,
+                       release=0.76, harmonic=0.1))
+write("softWin.wav",
+      tone(440, 440, 0.13, amp=0.14, attack=0.02, release=0.75) +
+      tone(554, 554, 0.26, amp=0.12, attack=0.022, release=0.85))
+write("snuggle.wav",
+      tone(247, 330, 0.28, amp=0.16, attack=0.055, release=0.66,
+           vib_rate=5.0, vib_depth=4.0, harmonic=0.12) +
+      tone(330, 294, 0.37, amp=0.13, attack=0.045, release=0.75,
+           vib_rate=4.0, vib_depth=3.0, harmonic=0.12))

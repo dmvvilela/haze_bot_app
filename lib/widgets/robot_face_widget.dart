@@ -4,7 +4,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter/services.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
 import '../cubits/robot_face_cubit.dart';
@@ -110,7 +109,7 @@ class _RobotFaceWidgetState extends State<RobotFaceWidget> {
                 if (_pointers.length >= 2 && !_twoFingerTriggered) {
                   _twoFingerTriggered = true;
                   if (!gentle) {
-                    HapticFeedback.heavyImpact();
+                    cubit.touch();
                     cubit.onShake();
                   }
                 }
@@ -129,7 +128,7 @@ class _RobotFaceWidgetState extends State<RobotFaceWidget> {
                 behavior: HitTestBehavior.opaque,
                 onTap: widget.onTap ?? cubit.onTap,
                 onLongPress: () {
-                  if (!gentle) HapticFeedback.mediumImpact();
+                  if (!gentle) cubit.touch();
                   (widget.onLongPress ?? cubit.cuddle).call();
                 },
                 onPanStart: (details) => lookAt(details.localPosition),

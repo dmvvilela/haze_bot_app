@@ -12,6 +12,7 @@ import '../models/board_word.dart';
 import '../models/day_plan.dart';
 import '../services/day_store.dart';
 import '../services/haze_brain.dart';
+import '../services/sound_service.dart';
 import '../theme/haze_theme.dart';
 import 'board_card_editor.dart';
 import 'board_picture.dart';
@@ -119,7 +120,9 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
   }
 
   void _showNext() {
-    context.read<RobotFaceCubit>().stopBoardSpeech();
+    final robot = context.read<RobotFaceCubit>();
+    robot.stopBoardSpeech();
+    robot.playCue(HazeSound.turn);
     setState(() {
       _moment = _Moment.routine;
       _beat = _beat == DemoBeat.trying ? DemoBeat.finish : DemoBeat.trying;
@@ -408,6 +411,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
             caption: caption,
             demonstrate: task == null ? null : _showNext,
             done: () => _change((p) => p.finishStep(), () {
+              robot.playCue(HazeSound.softWin);
               _moment = _Moment.celebrate;
             }),
             change: () =>

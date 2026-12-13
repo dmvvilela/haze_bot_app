@@ -25,6 +25,33 @@ emotion_names:
   sad: Sad
   scared: Scared
 
+family:
+  kids: Kids mode
+  start: Start Kids mode
+  intro: "Just My day, the board, stories and Teddy. Hold the grown-ups button to leave."
+  awake: Keep the screen on
+  awakeHint: Only while Kids mode is open on screen.
+  adults: Hold for grown-ups
+  leave: Leave Kids mode?
+  stay: Stay here
+  exit: Back to Haze
+  sounds: Sound effects
+  mainHint: Chirps when you play with Haze
+  soft: Soft play sounds
+  softHint: "Little notes for Teddy, stories and routines"
+  muted: Turn on Sound effects in Settings first.
+  touch: Gentle taps
+  touchHint: Light touch feedback on this device
+  teddy: Teddy
+  hug: Hug Teddy
+  again: Another hug
+  close: Teddy is right here.
+  hello: A hug or a quiet moment?
+  quiet: Sit quietly
+  together: We can stay here a while.
+  invitation: What would you like to do?
+  empty: Your own cards will appear here.
+
 stories:
   title: Stories with Haze
   feel: How might Haze feel?

@@ -61,7 +61,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       .loadString('assets/aurea/prototype.json')
       .then((data) => AureaCompanion(AureaCatalog.decode(data)));
   final TimerService _timerService = TimerService();
-  final SoundService sounds = SoundService();
+  final SoundService sounds;
   final RobotVoiceService voice;
   final HazePlusController plus;
   late final Future<void> _ttsReady;
@@ -97,7 +97,9 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     FlutterTts? tts,
     RobotVoiceService? voice,
     HazePlusController? plus,
-  }) : _brain = brain ?? HazeBrain(),
+    SoundService? sounds,
+  }) : sounds = sounds ?? SoundService(),
+       _brain = brain ?? HazeBrain(),
        _flutterTts = tts ?? FlutterTts(),
        voice = voice ?? RobotVoiceService(),
        plus = plus ?? HazePlusController(),
@@ -272,6 +274,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   /// The board owns the voice while visible. An interrupted chat generation
   /// can finish offscreen, but may no longer speak or change the face.
   void enterBoard() {
+    unawaited(sounds.stopCue());
     _boardDepth++;
     _turnId++;
     _performanceId++;
@@ -305,11 +308,15 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   /// A routine label uses the same direct, interruptible voice as a card.
   Future<void> readBoardText(String text) async {
     if (!_boardActive || isClosed) return;
+    unawaited(sounds.stopCue());
     await _speak(text, ignoreSpeechEnabled: true, userMessage: true);
   }
 
   void stopBoardSpeech() {
-    if (_boardActive && !isClosed) _stopSpeech();
+    if (_boardActive && !isClosed) {
+      unawaited(sounds.stopCue());
+      _stopSpeech();
+    }
   }
 
   void leaveBoard() {
@@ -561,7 +568,56 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   Future<void> speakLine(String text, {RobotExpression? emotion}) =>
       _speak(text, emotion: emotion);
 
+  late final Future<bool> supportsHaptics = _checkHaptics();
+
+  Future<bool> _checkHaptics() async {
+    try {
+      return await const MethodChannel(
+            'haze/feedback',
+          ).invokeMethod<bool>('supportsHaptics') ??
+          false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
+  void setPlaySounds(bool enabled) {
+    if (!enabled) unawaited(sounds.stopCue());
+    emit(state.copyWith(config: state.config.copyWith(playSounds: enabled)));
+  }
+
+  void setTouchFeedback(bool enabled) {
+    emit(state.copyWith(config: state.config.copyWith(touchFeedback: enabled)));
+  }
+
+  Future<void> touch() async {
+    if (!state.config.touchFeedback ||
+        !await supportsHaptics ||
+        isClosed ||
+        !state.config.touchFeedback) {
+      return;
+    }
+    try {
+      await HapticFeedback.lightImpact();
+    } on PlatformException {
+      // Touch feedback is optional.
+    } on MissingPluginException {
+      return;
+    }
+  }
+
+  void playCue(HazeSound cue) {
+    if (state.isSpeaking || isClosed) return;
+    if (state.config.soundEnabled && state.config.playSounds) {
+      unawaited(sounds.cue(cue));
+    }
+    unawaited(touch());
+  }
+
   void toggleSound() {
+    if (state.config.soundEnabled) unawaited(sounds.stopCue());
     final newConfig = state.config.copyWith(
       soundEnabled: !state.config.soundEnabled,
     );

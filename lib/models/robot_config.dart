@@ -16,6 +16,8 @@ abstract class RobotConfig with _$RobotConfig {
     @Default(HazeVoice.compactWit) HazeVoice hazeVoice,
     @Default(true) bool robotVoiceEnabled,
     @Default(true) bool soundEnabled,
+    @Default(false) bool playSounds,
+    @Default(false) bool touchFeedback,
     @Default(0.55) double speechRate,
     @Default(0.95) double speechPitch,
     @Default('en-US') String language,

@@ -16,6 +16,9 @@ Played through `SoundService` (`lib/services/sound_service.dart`) via the
 
 | Sound | Feels like | Use it for | Currently wired to |
 |---|---|---|---|
+| `turn` | quiet rising note | a voluntary action | story endings and demonstrations |
+| `softWin` | two soft notes | a completed step | My Day |
+| `snuggle` | a warm hum | hug | Teddy |
 | `poke` | quick happy blip | acknowledging a touch | tapping the face |
 | `correct` | "ding-ding!" | success, right answer | feelings game correct pick |
 | `wrong` | soft double-boop | gentle "not quite" (never harsh) | feelings game wrong pick |

@@ -44,6 +44,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$app$en app = Translations$app$en.internal(_root);
 	late final Translations$expressions$en expressions = Translations$expressions$en.internal(_root);
 	late final Translations$emotion_names$en emotion_names = Translations$emotion_names$en.internal(_root);
+	late final Translations$family$en family = Translations$family$en.internal(_root);
 	late final Translations$stories$en stories = Translations$stories$en.internal(_root);
 	late final Translations$game$en game = Translations$game$en.internal(_root);
 	late final Translations$lab$en lab = Translations$lab$en.internal(_root);
@@ -144,6 +145,90 @@ class Translations$emotion_names$en {
 
 	/// en: 'Scared'
 	String get scared => 'Scared';
+}
+
+// Path: family
+class Translations$family$en {
+	Translations$family$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Kids mode'
+	String get kids => 'Kids mode';
+
+	/// en: 'Start Kids mode'
+	String get start => 'Start Kids mode';
+
+	/// en: 'Just My day, the board, stories and Teddy. Hold the grown-ups button to leave.'
+	String get intro => 'Just My day, the board, stories and Teddy. Hold the grown-ups button to leave.';
+
+	/// en: 'Keep the screen on'
+	String get awake => 'Keep the screen on';
+
+	/// en: 'Only while Kids mode is open on screen.'
+	String get awakeHint => 'Only while Kids mode is open on screen.';
+
+	/// en: 'Hold for grown-ups'
+	String get adults => 'Hold for grown-ups';
+
+	/// en: 'Leave Kids mode?'
+	String get leave => 'Leave Kids mode?';
+
+	/// en: 'Stay here'
+	String get stay => 'Stay here';
+
+	/// en: 'Back to Haze'
+	String get exit => 'Back to Haze';
+
+	/// en: 'Sound effects'
+	String get sounds => 'Sound effects';
+
+	/// en: 'Chirps when you play with Haze'
+	String get mainHint => 'Chirps when you play with Haze';
+
+	/// en: 'Soft play sounds'
+	String get soft => 'Soft play sounds';
+
+	/// en: 'Little notes for Teddy, stories and routines'
+	String get softHint => 'Little notes for Teddy, stories and routines';
+
+	/// en: 'Turn on Sound effects in Settings first.'
+	String get muted => 'Turn on Sound effects in Settings first.';
+
+	/// en: 'Gentle taps'
+	String get touch => 'Gentle taps';
+
+	/// en: 'Light touch feedback on this device'
+	String get touchHint => 'Light touch feedback on this device';
+
+	/// en: 'Teddy'
+	String get teddy => 'Teddy';
+
+	/// en: 'Hug Teddy'
+	String get hug => 'Hug Teddy';
+
+	/// en: 'Another hug'
+	String get again => 'Another hug';
+
+	/// en: 'Teddy is right here.'
+	String get close => 'Teddy is right here.';
+
+	/// en: 'A hug or a quiet moment?'
+	String get hello => 'A hug or a quiet moment?';
+
+	/// en: 'Sit quietly'
+	String get quiet => 'Sit quietly';
+
+	/// en: 'We can stay here a while.'
+	String get together => 'We can stay here a while.';
+
+	/// en: 'What would you like to do?'
+	String get invitation => 'What would you like to do?';
+
+	/// en: 'Your own cards will appear here.'
+	String get empty => 'Your own cards will appear here.';
 }
 
 // Path: stories
@@ -1422,6 +1507,31 @@ extension on Translations {
 			'emotion_names.winking' => 'Winking',
 			'emotion_names.sad' => 'Sad',
 			'emotion_names.scared' => 'Scared',
+			'family.kids' => 'Kids mode',
+			'family.start' => 'Start Kids mode',
+			'family.intro' => 'Just My day, the board, stories and Teddy. Hold the grown-ups button to leave.',
+			'family.awake' => 'Keep the screen on',
+			'family.awakeHint' => 'Only while Kids mode is open on screen.',
+			'family.adults' => 'Hold for grown-ups',
+			'family.leave' => 'Leave Kids mode?',
+			'family.stay' => 'Stay here',
+			'family.exit' => 'Back to Haze',
+			'family.sounds' => 'Sound effects',
+			'family.mainHint' => 'Chirps when you play with Haze',
+			'family.soft' => 'Soft play sounds',
+			'family.softHint' => 'Little notes for Teddy, stories and routines',
+			'family.muted' => 'Turn on Sound effects in Settings first.',
+			'family.touch' => 'Gentle taps',
+			'family.touchHint' => 'Light touch feedback on this device',
+			'family.teddy' => 'Teddy',
+			'family.hug' => 'Hug Teddy',
+			'family.again' => 'Another hug',
+			'family.close' => 'Teddy is right here.',
+			'family.hello' => 'A hug or a quiet moment?',
+			'family.quiet' => 'Sit quietly',
+			'family.together' => 'We can stay here a while.',
+			'family.invitation' => 'What would you like to do?',
+			'family.empty' => 'Your own cards will appear here.',
 			'stories.title' => 'Stories with Haze',
 			'stories.feel' => 'How might Haze feel?',
 			'stories.both' => 'Both',

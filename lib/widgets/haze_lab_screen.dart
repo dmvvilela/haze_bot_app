@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../chemistry/chemistry.dart';
@@ -129,7 +128,7 @@ class _HazeLabScreenState extends State<HazeLabScreen> {
                       child: RobotFaceWidget(
                         onTap: () {
                           if (!_free) return;
-                          HapticFeedback.lightImpact();
+                          _robot.touch();
                           cubit.labBoop();
                           _showReaction(_LabReaction.boop);
                         },
@@ -253,7 +252,7 @@ class _HazeLabScreenState extends State<HazeLabScreen> {
             level: _robot.mood.level(chem),
             baseline: _robot.mood.baselines()[chem]!,
             onDose: (delta) {
-              HapticFeedback.lightImpact();
+              _robot.touch();
               final wasPaused = _robot.mood.paused;
               _robot.mood.setPaused(true);
               final previous = _robot.mood.emotions();

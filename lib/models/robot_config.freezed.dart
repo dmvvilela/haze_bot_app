@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RobotConfig {
 
- RobotExpression get expression;@ColorConverter() Color get eyeColor;@ColorConverter() Color get mouthColor; bool get speechEnabled; bool get chatVoiceEnabled; bool get gentleMotion; HazeVoice get hazeVoice; bool get robotVoiceEnabled; bool get soundEnabled; double get speechRate; double get speechPitch; String get language; bool get isDarkTheme; bool get neverSleep;
+ RobotExpression get expression;@ColorConverter() Color get eyeColor;@ColorConverter() Color get mouthColor; bool get speechEnabled; bool get chatVoiceEnabled; bool get gentleMotion; HazeVoice get hazeVoice; bool get robotVoiceEnabled; bool get soundEnabled; bool get playSounds; bool get touchFeedback; double get speechRate; double get speechPitch; String get language; bool get isDarkTheme; bool get neverSleep;
 /// Create a copy of RobotConfig
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $RobotConfigCopyWith<RobotConfig> get copyWith => _$RobotConfigCopyWithImpl<Robo
 @override
 bool operator ==(Object other) {
   final _this = this as RobotConfig;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RobotConfig&&(identical(other.expression, _this.expression) || other.expression == _this.expression)&&(identical(other.eyeColor, _this.eyeColor) || other.eyeColor == _this.eyeColor)&&(identical(other.mouthColor, _this.mouthColor) || other.mouthColor == _this.mouthColor)&&(identical(other.speechEnabled, _this.speechEnabled) || other.speechEnabled == _this.speechEnabled)&&(identical(other.chatVoiceEnabled, _this.chatVoiceEnabled) || other.chatVoiceEnabled == _this.chatVoiceEnabled)&&(identical(other.gentleMotion, _this.gentleMotion) || other.gentleMotion == _this.gentleMotion)&&(identical(other.hazeVoice, _this.hazeVoice) || other.hazeVoice == _this.hazeVoice)&&(identical(other.robotVoiceEnabled, _this.robotVoiceEnabled) || other.robotVoiceEnabled == _this.robotVoiceEnabled)&&(identical(other.soundEnabled, _this.soundEnabled) || other.soundEnabled == _this.soundEnabled)&&(identical(other.speechRate, _this.speechRate) || other.speechRate == _this.speechRate)&&(identical(other.speechPitch, _this.speechPitch) || other.speechPitch == _this.speechPitch)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.isDarkTheme, _this.isDarkTheme) || other.isDarkTheme == _this.isDarkTheme)&&(identical(other.neverSleep, _this.neverSleep) || other.neverSleep == _this.neverSleep));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RobotConfig&&(identical(other.expression, _this.expression) || other.expression == _this.expression)&&(identical(other.eyeColor, _this.eyeColor) || other.eyeColor == _this.eyeColor)&&(identical(other.mouthColor, _this.mouthColor) || other.mouthColor == _this.mouthColor)&&(identical(other.speechEnabled, _this.speechEnabled) || other.speechEnabled == _this.speechEnabled)&&(identical(other.chatVoiceEnabled, _this.chatVoiceEnabled) || other.chatVoiceEnabled == _this.chatVoiceEnabled)&&(identical(other.gentleMotion, _this.gentleMotion) || other.gentleMotion == _this.gentleMotion)&&(identical(other.hazeVoice, _this.hazeVoice) || other.hazeVoice == _this.hazeVoice)&&(identical(other.robotVoiceEnabled, _this.robotVoiceEnabled) || other.robotVoiceEnabled == _this.robotVoiceEnabled)&&(identical(other.soundEnabled, _this.soundEnabled) || other.soundEnabled == _this.soundEnabled)&&(identical(other.playSounds, _this.playSounds) || other.playSounds == _this.playSounds)&&(identical(other.touchFeedback, _this.touchFeedback) || other.touchFeedback == _this.touchFeedback)&&(identical(other.speechRate, _this.speechRate) || other.speechRate == _this.speechRate)&&(identical(other.speechPitch, _this.speechPitch) || other.speechPitch == _this.speechPitch)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.isDarkTheme, _this.isDarkTheme) || other.isDarkTheme == _this.isDarkTheme)&&(identical(other.neverSleep, _this.neverSleep) || other.neverSleep == _this.neverSleep));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as RobotConfig;
-  return Object.hash(runtimeType,_this.expression,_this.eyeColor,_this.mouthColor,_this.speechEnabled,_this.chatVoiceEnabled,_this.gentleMotion,_this.hazeVoice,_this.robotVoiceEnabled,_this.soundEnabled,_this.speechRate,_this.speechPitch,_this.language,_this.isDarkTheme,_this.neverSleep);
+  return Object.hash(runtimeType,_this.expression,_this.eyeColor,_this.mouthColor,_this.speechEnabled,_this.chatVoiceEnabled,_this.gentleMotion,_this.hazeVoice,_this.robotVoiceEnabled,_this.soundEnabled,_this.playSounds,_this.touchFeedback,_this.speechRate,_this.speechPitch,_this.language,_this.isDarkTheme,_this.neverSleep);
 }
 
 @override
 String toString() {
   final _this = this as RobotConfig;
-  return 'RobotConfig(expression: ${_this.expression}, eyeColor: ${_this.eyeColor}, mouthColor: ${_this.mouthColor}, speechEnabled: ${_this.speechEnabled}, chatVoiceEnabled: ${_this.chatVoiceEnabled}, gentleMotion: ${_this.gentleMotion}, hazeVoice: ${_this.hazeVoice}, robotVoiceEnabled: ${_this.robotVoiceEnabled}, soundEnabled: ${_this.soundEnabled}, speechRate: ${_this.speechRate}, speechPitch: ${_this.speechPitch}, language: ${_this.language}, isDarkTheme: ${_this.isDarkTheme}, neverSleep: ${_this.neverSleep})';
+  return 'RobotConfig(expression: ${_this.expression}, eyeColor: ${_this.eyeColor}, mouthColor: ${_this.mouthColor}, speechEnabled: ${_this.speechEnabled}, chatVoiceEnabled: ${_this.chatVoiceEnabled}, gentleMotion: ${_this.gentleMotion}, hazeVoice: ${_this.hazeVoice}, robotVoiceEnabled: ${_this.robotVoiceEnabled}, soundEnabled: ${_this.soundEnabled}, playSounds: ${_this.playSounds}, touchFeedback: ${_this.touchFeedback}, speechRate: ${_this.speechRate}, speechPitch: ${_this.speechPitch}, language: ${_this.language}, isDarkTheme: ${_this.isDarkTheme}, neverSleep: ${_this.neverSleep})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $RobotConfigCopyWith<$Res>  {
   factory $RobotConfigCopyWith(RobotConfig value, $Res Function(RobotConfig) _then) = _$RobotConfigCopyWithImpl;
 @useResult
 $Res call({
- RobotExpression expression,@ColorConverter() Color eyeColor,@ColorConverter() Color mouthColor, bool speechEnabled, bool chatVoiceEnabled, bool gentleMotion, HazeVoice hazeVoice, bool robotVoiceEnabled, bool soundEnabled, double speechRate, double speechPitch, String language, bool isDarkTheme, bool neverSleep
+ RobotExpression expression,@ColorConverter() Color eyeColor,@ColorConverter() Color mouthColor, bool speechEnabled, bool chatVoiceEnabled, bool gentleMotion, HazeVoice hazeVoice, bool robotVoiceEnabled, bool soundEnabled, bool playSounds, bool touchFeedback, double speechRate, double speechPitch, String language, bool isDarkTheme, bool neverSleep
 });
 
 
@@ -71,7 +71,7 @@ class _$RobotConfigCopyWithImpl<$Res>
 
 /// Create a copy of RobotConfig
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? expression = null,Object? eyeColor = null,Object? mouthColor = null,Object? speechEnabled = null,Object? chatVoiceEnabled = null,Object? gentleMotion = null,Object? hazeVoice = null,Object? robotVoiceEnabled = null,Object? soundEnabled = null,Object? speechRate = null,Object? speechPitch = null,Object? language = null,Object? isDarkTheme = null,Object? neverSleep = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? expression = null,Object? eyeColor = null,Object? mouthColor = null,Object? speechEnabled = null,Object? chatVoiceEnabled = null,Object? gentleMotion = null,Object? hazeVoice = null,Object? robotVoiceEnabled = null,Object? soundEnabled = null,Object? playSounds = null,Object? touchFeedback = null,Object? speechRate = null,Object? speechPitch = null,Object? language = null,Object? isDarkTheme = null,Object? neverSleep = null,}) {
   return _then(RobotConfig(
 expression: null == expression ? _self.expression : expression // ignore: cast_nullable_to_non_nullable
 as RobotExpression,eyeColor: null == eyeColor ? _self.eyeColor : eyeColor // ignore: cast_nullable_to_non_nullable
@@ -82,6 +82,8 @@ as bool,gentleMotion: null == gentleMotion ? _self.gentleMotion : gentleMotion /
 as bool,hazeVoice: null == hazeVoice ? _self.hazeVoice : hazeVoice // ignore: cast_nullable_to_non_nullable
 as HazeVoice,robotVoiceEnabled: null == robotVoiceEnabled ? _self.robotVoiceEnabled : robotVoiceEnabled // ignore: cast_nullable_to_non_nullable
 as bool,soundEnabled: null == soundEnabled ? _self.soundEnabled : soundEnabled // ignore: cast_nullable_to_non_nullable
+as bool,playSounds: null == playSounds ? _self.playSounds : playSounds // ignore: cast_nullable_to_non_nullable
+as bool,touchFeedback: null == touchFeedback ? _self.touchFeedback : touchFeedback // ignore: cast_nullable_to_non_nullable
 as bool,speechRate: null == speechRate ? _self.speechRate : speechRate // ignore: cast_nullable_to_non_nullable
 as double,speechPitch: null == speechPitch ? _self.speechPitch : speechPitch // ignore: cast_nullable_to_non_nullable
 as double,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
@@ -172,10 +174,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( RobotExpression expression, @ColorConverter()  Color eyeColor, @ColorConverter()  Color mouthColor,  bool speechEnabled,  bool chatVoiceEnabled,  bool gentleMotion,  HazeVoice hazeVoice,  bool robotVoiceEnabled,  bool soundEnabled,  double speechRate,  double speechPitch,  String language,  bool isDarkTheme,  bool neverSleep)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( RobotExpression expression, @ColorConverter()  Color eyeColor, @ColorConverter()  Color mouthColor,  bool speechEnabled,  bool chatVoiceEnabled,  bool gentleMotion,  HazeVoice hazeVoice,  bool robotVoiceEnabled,  bool soundEnabled,  bool playSounds,  bool touchFeedback,  double speechRate,  double speechPitch,  String language,  bool isDarkTheme,  bool neverSleep)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RobotConfig() when $default != null:
-return $default(_that.expression,_that.eyeColor,_that.mouthColor,_that.speechEnabled,_that.chatVoiceEnabled,_that.gentleMotion,_that.hazeVoice,_that.robotVoiceEnabled,_that.soundEnabled,_that.speechRate,_that.speechPitch,_that.language,_that.isDarkTheme,_that.neverSleep);case _:
+return $default(_that.expression,_that.eyeColor,_that.mouthColor,_that.speechEnabled,_that.chatVoiceEnabled,_that.gentleMotion,_that.hazeVoice,_that.robotVoiceEnabled,_that.soundEnabled,_that.playSounds,_that.touchFeedback,_that.speechRate,_that.speechPitch,_that.language,_that.isDarkTheme,_that.neverSleep);case _:
   return orElse();
 
 }
@@ -193,10 +195,10 @@ return $default(_that.expression,_that.eyeColor,_that.mouthColor,_that.speechEna
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( RobotExpression expression, @ColorConverter()  Color eyeColor, @ColorConverter()  Color mouthColor,  bool speechEnabled,  bool chatVoiceEnabled,  bool gentleMotion,  HazeVoice hazeVoice,  bool robotVoiceEnabled,  bool soundEnabled,  double speechRate,  double speechPitch,  String language,  bool isDarkTheme,  bool neverSleep)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( RobotExpression expression, @ColorConverter()  Color eyeColor, @ColorConverter()  Color mouthColor,  bool speechEnabled,  bool chatVoiceEnabled,  bool gentleMotion,  HazeVoice hazeVoice,  bool robotVoiceEnabled,  bool soundEnabled,  bool playSounds,  bool touchFeedback,  double speechRate,  double speechPitch,  String language,  bool isDarkTheme,  bool neverSleep)  $default,) {final _that = this;
 switch (_that) {
 case _RobotConfig():
-return $default(_that.expression,_that.eyeColor,_that.mouthColor,_that.speechEnabled,_that.chatVoiceEnabled,_that.gentleMotion,_that.hazeVoice,_that.robotVoiceEnabled,_that.soundEnabled,_that.speechRate,_that.speechPitch,_that.language,_that.isDarkTheme,_that.neverSleep);case _:
+return $default(_that.expression,_that.eyeColor,_that.mouthColor,_that.speechEnabled,_that.chatVoiceEnabled,_that.gentleMotion,_that.hazeVoice,_that.robotVoiceEnabled,_that.soundEnabled,_that.playSounds,_that.touchFeedback,_that.speechRate,_that.speechPitch,_that.language,_that.isDarkTheme,_that.neverSleep);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -213,10 +215,10 @@ return $default(_that.expression,_that.eyeColor,_that.mouthColor,_that.speechEna
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( RobotExpression expression, @ColorConverter()  Color eyeColor, @ColorConverter()  Color mouthColor,  bool speechEnabled,  bool chatVoiceEnabled,  bool gentleMotion,  HazeVoice hazeVoice,  bool robotVoiceEnabled,  bool soundEnabled,  double speechRate,  double speechPitch,  String language,  bool isDarkTheme,  bool neverSleep)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( RobotExpression expression, @ColorConverter()  Color eyeColor, @ColorConverter()  Color mouthColor,  bool speechEnabled,  bool chatVoiceEnabled,  bool gentleMotion,  HazeVoice hazeVoice,  bool robotVoiceEnabled,  bool soundEnabled,  bool playSounds,  bool touchFeedback,  double speechRate,  double speechPitch,  String language,  bool isDarkTheme,  bool neverSleep)?  $default,) {final _that = this;
 switch (_that) {
 case _RobotConfig() when $default != null:
-return $default(_that.expression,_that.eyeColor,_that.mouthColor,_that.speechEnabled,_that.chatVoiceEnabled,_that.gentleMotion,_that.hazeVoice,_that.robotVoiceEnabled,_that.soundEnabled,_that.speechRate,_that.speechPitch,_that.language,_that.isDarkTheme,_that.neverSleep);case _:
+return $default(_that.expression,_that.eyeColor,_that.mouthColor,_that.speechEnabled,_that.chatVoiceEnabled,_that.gentleMotion,_that.hazeVoice,_that.robotVoiceEnabled,_that.soundEnabled,_that.playSounds,_that.touchFeedback,_that.speechRate,_that.speechPitch,_that.language,_that.isDarkTheme,_that.neverSleep);case _:
   return null;
 
 }
@@ -228,7 +230,7 @@ return $default(_that.expression,_that.eyeColor,_that.mouthColor,_that.speechEna
 @JsonSerializable()
 
 class _RobotConfig implements RobotConfig {
-  const _RobotConfig({this.expression = RobotExpression.happy, @ColorConverter() this.eyeColor = Colors.cyan, @ColorConverter() this.mouthColor = Colors.pink, this.speechEnabled = false, this.chatVoiceEnabled = true, this.gentleMotion = false, this.hazeVoice = HazeVoice.compactWit, this.robotVoiceEnabled = true, this.soundEnabled = true, this.speechRate = 0.55, this.speechPitch = 0.95, this.language = 'en-US', this.isDarkTheme = true, this.neverSleep = false});
+  const _RobotConfig({this.expression = RobotExpression.happy, @ColorConverter() this.eyeColor = Colors.cyan, @ColorConverter() this.mouthColor = Colors.pink, this.speechEnabled = false, this.chatVoiceEnabled = true, this.gentleMotion = false, this.hazeVoice = HazeVoice.compactWit, this.robotVoiceEnabled = true, this.soundEnabled = true, this.playSounds = false, this.touchFeedback = false, this.speechRate = 0.55, this.speechPitch = 0.95, this.language = 'en-US', this.isDarkTheme = true, this.neverSleep = false});
   factory _RobotConfig.fromJson(Map<String, dynamic> json) => _$RobotConfigFromJson(json);
 
 @override@JsonKey() final  RobotExpression expression;
@@ -240,6 +242,8 @@ class _RobotConfig implements RobotConfig {
 @override@JsonKey() final  HazeVoice hazeVoice;
 @override@JsonKey() final  bool robotVoiceEnabled;
 @override@JsonKey() final  bool soundEnabled;
+@override@JsonKey() final  bool playSounds;
+@override@JsonKey() final  bool touchFeedback;
 @override@JsonKey() final  double speechRate;
 @override@JsonKey() final  double speechPitch;
 @override@JsonKey() final  String language;
@@ -259,18 +263,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RobotConfig&&(identical(other.expression, expression) || other.expression == expression)&&(identical(other.eyeColor, eyeColor) || other.eyeColor == eyeColor)&&(identical(other.mouthColor, mouthColor) || other.mouthColor == mouthColor)&&(identical(other.speechEnabled, speechEnabled) || other.speechEnabled == speechEnabled)&&(identical(other.chatVoiceEnabled, chatVoiceEnabled) || other.chatVoiceEnabled == chatVoiceEnabled)&&(identical(other.gentleMotion, gentleMotion) || other.gentleMotion == gentleMotion)&&(identical(other.hazeVoice, hazeVoice) || other.hazeVoice == hazeVoice)&&(identical(other.robotVoiceEnabled, robotVoiceEnabled) || other.robotVoiceEnabled == robotVoiceEnabled)&&(identical(other.soundEnabled, soundEnabled) || other.soundEnabled == soundEnabled)&&(identical(other.speechRate, speechRate) || other.speechRate == speechRate)&&(identical(other.speechPitch, speechPitch) || other.speechPitch == speechPitch)&&(identical(other.language, language) || other.language == language)&&(identical(other.isDarkTheme, isDarkTheme) || other.isDarkTheme == isDarkTheme)&&(identical(other.neverSleep, neverSleep) || other.neverSleep == neverSleep));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RobotConfig&&(identical(other.expression, expression) || other.expression == expression)&&(identical(other.eyeColor, eyeColor) || other.eyeColor == eyeColor)&&(identical(other.mouthColor, mouthColor) || other.mouthColor == mouthColor)&&(identical(other.speechEnabled, speechEnabled) || other.speechEnabled == speechEnabled)&&(identical(other.chatVoiceEnabled, chatVoiceEnabled) || other.chatVoiceEnabled == chatVoiceEnabled)&&(identical(other.gentleMotion, gentleMotion) || other.gentleMotion == gentleMotion)&&(identical(other.hazeVoice, hazeVoice) || other.hazeVoice == hazeVoice)&&(identical(other.robotVoiceEnabled, robotVoiceEnabled) || other.robotVoiceEnabled == robotVoiceEnabled)&&(identical(other.soundEnabled, soundEnabled) || other.soundEnabled == soundEnabled)&&(identical(other.playSounds, playSounds) || other.playSounds == playSounds)&&(identical(other.touchFeedback, touchFeedback) || other.touchFeedback == touchFeedback)&&(identical(other.speechRate, speechRate) || other.speechRate == speechRate)&&(identical(other.speechPitch, speechPitch) || other.speechPitch == speechPitch)&&(identical(other.language, language) || other.language == language)&&(identical(other.isDarkTheme, isDarkTheme) || other.isDarkTheme == isDarkTheme)&&(identical(other.neverSleep, neverSleep) || other.neverSleep == neverSleep));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,expression,eyeColor,mouthColor,speechEnabled,chatVoiceEnabled,gentleMotion,hazeVoice,robotVoiceEnabled,soundEnabled,speechRate,speechPitch,language,isDarkTheme,neverSleep);
+    return Object.hash(runtimeType,expression,eyeColor,mouthColor,speechEnabled,chatVoiceEnabled,gentleMotion,hazeVoice,robotVoiceEnabled,soundEnabled,playSounds,touchFeedback,speechRate,speechPitch,language,isDarkTheme,neverSleep);
 }
 
 @override
 String toString() {
-    return 'RobotConfig(expression: $expression, eyeColor: $eyeColor, mouthColor: $mouthColor, speechEnabled: $speechEnabled, chatVoiceEnabled: $chatVoiceEnabled, gentleMotion: $gentleMotion, hazeVoice: $hazeVoice, robotVoiceEnabled: $robotVoiceEnabled, soundEnabled: $soundEnabled, speechRate: $speechRate, speechPitch: $speechPitch, language: $language, isDarkTheme: $isDarkTheme, neverSleep: $neverSleep)';
+    return 'RobotConfig(expression: $expression, eyeColor: $eyeColor, mouthColor: $mouthColor, speechEnabled: $speechEnabled, chatVoiceEnabled: $chatVoiceEnabled, gentleMotion: $gentleMotion, hazeVoice: $hazeVoice, robotVoiceEnabled: $robotVoiceEnabled, soundEnabled: $soundEnabled, playSounds: $playSounds, touchFeedback: $touchFeedback, speechRate: $speechRate, speechPitch: $speechPitch, language: $language, isDarkTheme: $isDarkTheme, neverSleep: $neverSleep)';
 }
 
 
@@ -281,7 +285,7 @@ abstract mixin class _$RobotConfigCopyWith<$Res> implements $RobotConfigCopyWith
   factory _$RobotConfigCopyWith(_RobotConfig value, $Res Function(_RobotConfig) _then) = __$RobotConfigCopyWithImpl;
 @override @useResult
 $Res call({
- RobotExpression expression,@ColorConverter() Color eyeColor,@ColorConverter() Color mouthColor, bool speechEnabled, bool chatVoiceEnabled, bool gentleMotion, HazeVoice hazeVoice, bool robotVoiceEnabled, bool soundEnabled, double speechRate, double speechPitch, String language, bool isDarkTheme, bool neverSleep
+ RobotExpression expression,@ColorConverter() Color eyeColor,@ColorConverter() Color mouthColor, bool speechEnabled, bool chatVoiceEnabled, bool gentleMotion, HazeVoice hazeVoice, bool robotVoiceEnabled, bool soundEnabled, bool playSounds, bool touchFeedback, double speechRate, double speechPitch, String language, bool isDarkTheme, bool neverSleep
 });
 
 
@@ -298,7 +302,7 @@ class __$RobotConfigCopyWithImpl<$Res>
 
 /// Create a copy of RobotConfig
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? expression = null,Object? eyeColor = null,Object? mouthColor = null,Object? speechEnabled = null,Object? chatVoiceEnabled = null,Object? gentleMotion = null,Object? hazeVoice = null,Object? robotVoiceEnabled = null,Object? soundEnabled = null,Object? speechRate = null,Object? speechPitch = null,Object? language = null,Object? isDarkTheme = null,Object? neverSleep = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? expression = null,Object? eyeColor = null,Object? mouthColor = null,Object? speechEnabled = null,Object? chatVoiceEnabled = null,Object? gentleMotion = null,Object? hazeVoice = null,Object? robotVoiceEnabled = null,Object? soundEnabled = null,Object? playSounds = null,Object? touchFeedback = null,Object? speechRate = null,Object? speechPitch = null,Object? language = null,Object? isDarkTheme = null,Object? neverSleep = null,}) {
   return _then(_RobotConfig(
 expression: null == expression ? _self.expression : expression // ignore: cast_nullable_to_non_nullable
 as RobotExpression,eyeColor: null == eyeColor ? _self.eyeColor : eyeColor // ignore: cast_nullable_to_non_nullable
@@ -309,6 +313,8 @@ as bool,gentleMotion: null == gentleMotion ? _self.gentleMotion : gentleMotion /
 as bool,hazeVoice: null == hazeVoice ? _self.hazeVoice : hazeVoice // ignore: cast_nullable_to_non_nullable
 as HazeVoice,robotVoiceEnabled: null == robotVoiceEnabled ? _self.robotVoiceEnabled : robotVoiceEnabled // ignore: cast_nullable_to_non_nullable
 as bool,soundEnabled: null == soundEnabled ? _self.soundEnabled : soundEnabled // ignore: cast_nullable_to_non_nullable
+as bool,playSounds: null == playSounds ? _self.playSounds : playSounds // ignore: cast_nullable_to_non_nullable
+as bool,touchFeedback: null == touchFeedback ? _self.touchFeedback : touchFeedback // ignore: cast_nullable_to_non_nullable
 as bool,speechRate: null == speechRate ? _self.speechRate : speechRate // ignore: cast_nullable_to_non_nullable
 as double,speechPitch: null == speechPitch ? _self.speechPitch : speechPitch // ignore: cast_nullable_to_non_nullable
 as double,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable

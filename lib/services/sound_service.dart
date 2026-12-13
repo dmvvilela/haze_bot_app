@@ -19,6 +19,9 @@ enum HazeSound {
   chime,
   startup,
   proud,
+  turn,
+  softWin,
+  snuggle,
 }
 
 extension on HazeSound {
@@ -58,7 +61,38 @@ class SoundService {
     }
   }
 
+  // A single interruptible player keeps short family cues from stacking.
+  AudioPlayer? _cue;
+  int _cueId = 0;
+
+  Future<void> cue(HazeSound sound) async {
+    if (!enabled || _unavailable) return;
+    final id = ++_cueId;
+    try {
+      final player = _cue ??= AudioPlayer();
+      await player.stop();
+      if (id != _cueId || !enabled) return;
+      await player.setSource(AssetSource(sound.asset));
+      if (id == _cueId && enabled) await player.resume();
+    } catch (e) {
+      if (e is MissingPluginException) _unavailable = true;
+      debugPrint('SoundService: cue unavailable: $e');
+    }
+  }
+
+  Future<void> stopCue() async {
+    _cueId++;
+    try {
+      await _cue?.stop();
+    } catch (_) {}
+  }
+
   Future<void> dispose() async {
+    await stopCue();
+    try {
+      await _cue?.dispose();
+    } catch (_) {}
+    _cue = null;
     for (final player in _players) {
       try {
         await player.dispose();

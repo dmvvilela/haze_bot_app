@@ -1,3 +1,4 @@
+import CoreHaptics
 import Flutter
 import UIKit
 
@@ -16,6 +17,15 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let feedback = FlutterMethodChannel(
+      name: "haze/feedback", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    feedback.setMethodCallHandler { call, result in
+      guard call.method == "supportsHaptics" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      result(CHHapticEngine.capabilitiesForHardware().supportsHaptics)
+    }
     let cards = FlutterMethodChannel(
       name: "haze/cards", binaryMessenger: engineBridge.applicationRegistrar.messenger())
     cards.setMethodCallHandler { call, result in
