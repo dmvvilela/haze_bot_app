@@ -2,14 +2,16 @@
 
 Automation for shipping Haze Bot to the App Store (iOS) and Google Play (Android).
 
-## Haze 3.0 private testing
+## Haze 3.0 store review
 
-The [Family previews](marketing/family/README.md) and bilingual store copy
-are staged locally. Build 8 uses the separate [Family product catalog](products/haze-family/catalog.json).
+Both stores received build 8, the [Family previews](marketing/family/README.md)
+and bilingual store copy on December 13, 2026. The [submission record](releases/3.0.0.json)
+documents review status at submission, screenshot verification and remaining regional requirements.
+Build 8 uses the separate [Family product catalog](products/haze-family/catalog.json).
 The Apple product review screenshots are in that directory.
 See [Family setup](../docs/family-product.md) for the free and paid features.
 
-The [build 8 record](releases/3.0.0-internal.json) links to the physical
+The [private testing snapshot](releases/3.0.0-internal.json) links to the physical
 [iPhone monthly](products/haze-family/apple-sandbox.json) and
 [Android annual](products/haze-family/android-sandbox.json) sandbox checks.
 Both used upgrades from build 7 with local data intact. The

@@ -1,0 +1,50 @@
+{
+  "version": "3.0.0",
+  "buildNumber": 8,
+  "verifiedOn": "2026-12-13",
+  "privateTestingSnapshot": "3.0.0-internal.json",
+  "androidBillingEvidence": "../products/haze-family/android-sandbox.json",
+  "locales": ["en-US", "pt-BR"],
+  "availability": "Both stores received the tested build for review. Public availability of 3.0.0 is unconfirmed.",
+  "ios": {
+    "appId": "6747320369",
+    "versionId": "b08341a2-d43b-4bb4-aca6-e5e2e9bf6f22",
+    "buildId": "a7bcf152-214d-4c28-a7ad-5059abca3a5f",
+    "buildProcessingState": "VALID",
+    "submissionId": "7f072208-63fa-4014-be2f-62689e64c1f5",
+    "submittedDate": "2026-12-13T07:52:39.511Z",
+    "state": "WAITING_FOR_REVIEW",
+    "releaseType": "AFTER_APPROVAL",
+    "reviewItemCount": 4,
+    "subscriptionGroup": "22698607",
+    "subscriptions": {
+      "haze_family_monthly": "WAITING_FOR_REVIEW",
+      "haze_family_annual": "WAITING_FOR_REVIEW"
+    },
+    "verification": "The metadata comparison returned zero changes. All 24 iPhone and iPad screenshots were COMPLETE with matching checksums and order.",
+    "ageRating": {
+      "global": "4+",
+      "parentalControls": true,
+      "ageAssurance": false,
+      "locationSharing": false,
+      "datingAndRelationships": false
+    },
+    "mainlandChina": {
+      "enabled": true,
+      "deadline": "2027-01-31",
+      "missingInformation": ["Security Assessment", "AI-Generated or Synthetic Content"],
+      "reference": "https://developer.apple.com/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information"
+    }
+  },
+  "android": {
+    "package": "com.d2vsolutions.haze_bot_app",
+    "bundleSHA256": "7eb7c747676b718f5580a8af9cdc8955d3d3c3dbcc929aa459667b3942d554b7",
+    "track": "production",
+    "versionCodes": ["8"],
+    "trackReleaseStatus": "completed",
+    "publishingOverview": "Changes in review",
+    "managedPublishing": false,
+    "scope": "Full production rollout, localized descriptions, phone screenshots and the previously submitted Data safety declaration.",
+    "verification": "A new Play edit confirmed the production track, bundle hash, both localized release notes and listings, and all 10 phone screenshot hashes in order. Play Console confirmed review was pending."
+  }
+}

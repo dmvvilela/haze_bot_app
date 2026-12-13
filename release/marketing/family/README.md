@@ -3,7 +3,7 @@
 The 34 exports cover the check-in, communication board, Teddy, Kids mode and
 stories, plus the weekly planner on Apple devices. The planner is labeled
 as a subscription. English and Brazilian Portuguese copy is in the renderer.
-These are local materials for a future store update.
+The [build 8 submission](../../releases/3.0.0.json) used these exports in both stores.
 
 | Format | English | Português |
 |---|---|---|

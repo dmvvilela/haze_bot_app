@@ -27,6 +27,17 @@
     ],
     "verification": "The initial order and two renewals shared one Google Play test purchase token. RevenueCat recorded three consecutive sandbox periods and granted haze_family after renewal."
   },
+  "expirationCheck": {
+    "renewalsStopped": true,
+    "playStates": ["SUBSCRIPTION_STATE_CANCELED", "SUBSCRIPTION_STATE_EXPIRED"],
+    "expiredAtUTC": "2026-12-13T07:46:10.289Z",
+    "revenueCat": {
+      "status": "expired",
+      "auto_renewal_status": "will_not_renew",
+      "gives_access": false
+    },
+    "deviceAfterExpirationTested": false
+  },
   "checks": {
     "purchaseUnlocked": true,
     "weeklyPlannerOpened": true,
