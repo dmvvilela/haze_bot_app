@@ -1,1 +1,1 @@
-sentimentos,emoções,virtual,amigo,olhos,animado,mesa,foco,timer,compaixão,coragem,gratidão
+visual,rotina,sentimentos,comunicação,cartões,emoções,agenda,histórias,robô,manhã,ursinho

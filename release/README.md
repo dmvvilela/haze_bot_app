@@ -2,7 +2,14 @@
 
 Automation for shipping Haze Bot to the App Store (iOS) and Google Play (Android).
 
-## Current screenshot campaign
+## Haze 3.0 private testing
+
+The [Family previews](marketing/family/README.md) and bilingual store copy
+are staged locally. Build 8 uses the separate [Family product catalog](products/haze-family/catalog.json).
+The Apple product review screenshots are in that directory.
+See [Family setup](../docs/family-product.md) for the free and paid features.
+
+## Previous public screenshot campaign
 
 The refreshed Aurea campaign is in [marketing/aurea](marketing/aurea/README.md):
 30 composed screenshots for iPhone, iPad, and Android, in English and Portuguese,
