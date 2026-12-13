@@ -10,6 +10,7 @@ import 'communication_board.dart';
 import 'feelings_game_screen.dart';
 import 'story_reader.dart';
 import 'story_scene.dart';
+import 'teddy.dart';
 
 Future<void> openPlay(BuildContext context) async {
   FocusScope.of(context).unfocus();
@@ -168,6 +169,12 @@ class PlayScreen extends StatelessWidget {
                             ),
                           ),
                         ),
+                      FilledButton.tonalIcon(
+                        onPressed: () => openTeddy(context),
+                        style: FilledButton.styleFrom(enableFeedback: false),
+                        icon: const Icon(Icons.favorite_rounded),
+                        label: Text(t.family.teddy),
+                      ),
                       const Divider(height: 28),
                       OutlinedButton(
                         onPressed: () => _guess(context),
