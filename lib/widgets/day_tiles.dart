@@ -417,12 +417,12 @@ class _Doing extends StatelessWidget {
         ),
         if (next case final step?)
           Padding(
-            padding: const EdgeInsets.fromLTRB(10, 12, 10, 4),
+            padding: EdgeInsets.fromLTRB(10, small ? 6 : 12, 10, 4),
             child: Row(
               children: [
                 Text(t.day.next, style: theme.textTheme.titleMedium),
                 const SizedBox(width: 12),
-                step.draw(46),
+                step.draw(small ? 34 : 46),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(step.label, style: theme.textTheme.titleMedium),

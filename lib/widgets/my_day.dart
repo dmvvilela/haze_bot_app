@@ -477,6 +477,13 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
       child: LayoutBuilder(
         builder: (context, bounds) {
           final wide = bounds.maxWidth > 650 && bounds.maxHeight < 530;
+          // Reserve room for the caption and pinned controls. On short
+          // phones, keep the next picture above the bottom edge too.
+          final sceneWidth = switch (bounds.maxHeight) {
+            final h when wide => (h - 150) * 1.8,
+            final h when h < 525 && !resting => (h - 335) * 1.8,
+            final h => h * .63,
+          };
           final face = task != null || resting
               ? _CompanionScene(
                   task: task,
@@ -490,10 +497,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
                         ? reaction
                         : null,
                   ),
-                  maxWidth: (bounds.maxHeight * (wide ? .94 : .63)).clamp(
-                    195.0,
-                    460.0,
-                  ),
+                  maxWidth: sceneWidth.clamp(195.0, 460.0),
                 )
               : _DayFace(
                   height: (bounds.maxHeight * (wide ? .39 : .21)).clamp(
