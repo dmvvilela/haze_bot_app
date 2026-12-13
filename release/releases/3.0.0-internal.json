@@ -1,0 +1,88 @@
+{
+  "verifiedOn": "2026-12-13",
+  "versionName": "3.0.0",
+  "versionCode": 8,
+  "distribution": "TestFlight internal and Google Play internal testing only",
+  "apple": {
+    "bundleId": "com.d2vsolutions.hazeBotApp",
+    "buildId": "a7bcf152-214d-4c28-a7ad-5059abca3a5f",
+    "sha256": "e6c430bc001745820e49b1ca702cb8fcd8ac6e684fab9a62437c490eeb7b7f61",
+    "state": "VALID",
+    "internal": "IN_BETA_TESTING",
+    "external": "READY_FOR_BETA_SUBMISSION",
+    "confirmedInInternalGroup": true,
+    "testingNotes": [
+      "en-US",
+      "pt-BR"
+    ],
+    "publicVersion": "2.3.0",
+    "subscriptions": {
+      "haze_family_annual": "READY_TO_SUBMIT",
+      "haze_family_monthly": "READY_TO_SUBMIT"
+    }
+  },
+  "google": {
+    "package": "com.d2vsolutions.haze_bot_app",
+    "bundle": {
+      "versionCode": 8,
+      "sha1": "be2cc5189868448cd1f05ae2e7be397d77908760",
+      "sha256": "7eb7c747676b718f5580a8af9cdc8955d3d3c3dbcc929aa459667b3942d554b7"
+    },
+    "internal": [
+      {
+        "versions": [
+          "8"
+        ],
+        "name": "3.0.0 (8)",
+        "status": "completed"
+      }
+    ],
+    "production": [
+      {
+        "versions": [
+          "7"
+        ],
+        "name": "2.3.0 Haze Plus — internal test",
+        "status": "completed"
+      }
+    ],
+    "planState": {
+      "monthly": "ACTIVE",
+      "annual": "ACTIVE"
+    },
+    "verification": "Internal-only edit validated and committed. A fresh edit read back both tracks and the bundle hash. The separate release lifecycle endpoint reached its listing quota."
+  },
+  "billing": {
+    "catalog": "../products/haze-family/catalog.json",
+    "revenueCatEntitlement": "haze_family",
+    "activeProducts": [
+      "haze_family:annual",
+      "haze_family:monthly",
+      "haze_family_annual",
+      "haze_family_monthly"
+    ],
+    "introductoryOffers": 0,
+    "sandboxTransactionVerified": false
+  },
+  "web": {
+    "commit": "ae71de8",
+    "privacy": "https://danvilela.com/haze/privacy-policy",
+    "terms": "https://danvilela.com/haze/terms",
+    "report": "Private category and UTC day record verified, including expiration. Synthetic test removed."
+  },
+  "checks": {
+    "flutterTests": 234,
+    "analyzerErrors": 0,
+    "analyzerWarnings": 0,
+    "materialDeprecationInfos": 53,
+    "simulator": "English and Brazilian Portuguese setup, simulated price and grant, weekday save, handoff, Teddy, board, My day and stories on iPhone and iPad.",
+    "android": "Release splits installed locally on Pixel 8 emulator. Checked adult prompt, unavailable billing, Kids mode, Teddy, board, check-in and stories. No Play billing account.",
+    "screenshots": 34,
+    "publicStoreMetadataUploaded": false
+  },
+  "beforePublicRelease": [
+    "Exercise sandbox purchase, approval, renewal, expiration and restore for both plans in each store. Recheck lifetime restoration independently.",
+    "Reconcile store privacy and audience declarations with the new family features and category-only reporting.",
+    "Include both Apple subscriptions with an approved future app submission. No public review or rollout requested for this build."
+  ]
+}
