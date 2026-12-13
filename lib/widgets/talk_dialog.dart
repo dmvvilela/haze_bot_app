@@ -1,4 +1,5 @@
 import 'adult.dart';
+import 'report_reply.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -104,6 +105,12 @@ class _TalkComposerState extends State<TalkComposer> {
                         ),
                       ),
                     ),
+                    if (state.aiMessage.isNotEmpty && !state.isLoadingAI)
+                      IconButton(
+                        tooltip: t.planner.report,
+                        icon: const Icon(Icons.flag_outlined),
+                        onPressed: () => reportReply(context),
+                      ),
                     IconButton(
                       tooltip: state.config.chatVoiceEnabled
                           ? t.home.muteChat
