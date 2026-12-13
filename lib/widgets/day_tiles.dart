@@ -192,7 +192,11 @@ class _CheckIn extends StatelessWidget {
                 word.tint,
                 (size) => CardArt(picture: word, size: size),
               ),
-              small ? 42 : 60,
+              small
+                  ? 42
+                  : MediaQuery.sizeOf(context).shortestSide >= 700
+                  ? 86
+                  : 60,
               () => respond(feeling: word),
             ),
         ], 3),
@@ -209,7 +213,10 @@ class _Choices extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = pending.length > 2 ? 64.0 : 96.0;
+    final tablet = MediaQuery.sizeOf(context).shortestSide >= 700;
+    final size = pending.length > 2
+        ? (tablet ? 88.0 : 64.0)
+        : (tablet ? 132.0 : 96.0);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

@@ -31,6 +31,8 @@ extension on HazeSound {
 /// Plays short UI chirps. A small pool of players so quick sounds (poke,
 /// game answers) can overlap instead of cutting each other off.
 class SoundService {
+  SoundService({AudioPlayer? cuePlayer}) : _cue = cuePlayer;
+
   static const _poolSize = 3;
 
   final List<AudioPlayer> _players = [];

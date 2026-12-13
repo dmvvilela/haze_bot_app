@@ -15,6 +15,7 @@ import 'widgets/robot_face_widget.dart';
 import 'widgets/color_picker_dialog.dart';
 import 'widgets/communication_board.dart';
 import 'widgets/my_day.dart';
+import 'widgets/kids_mode.dart';
 import 'widgets/settings_dialog.dart';
 import 'widgets/haze_plus_screen.dart';
 import 'widgets/timer_dialog.dart';
@@ -128,6 +129,19 @@ class RobotFaceScreen extends StatelessWidget {
                         ],
                       ),
                       actions: [
+                        if (MediaQuery.sizeOf(context).width >= 520 &&
+                            MediaQuery.textScalerOf(context).scale(16) < 26)
+                          TextButton.icon(
+                            onPressed: () => openKidsMode(context),
+                            icon: const Icon(Icons.child_care_rounded),
+                            label: Text(t.family.kids),
+                          )
+                        else
+                          IconButton(
+                            onPressed: () => openKidsMode(context),
+                            tooltip: t.family.kids,
+                            icon: const Icon(Icons.child_care_rounded),
+                          ),
                         IconButton(
                           tooltip: t.home.hide,
                           icon: const Icon(Icons.visibility_off_outlined),
@@ -247,14 +261,14 @@ class RobotFaceScreen extends StatelessWidget {
                     );
                     return Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1000),
+                        constraints: const BoxConstraints(maxWidth: 1220),
                         child: landscape && visible
                             ? Row(
                                 children: [
                                   Expanded(child: hero),
                                   SizedBox(
-                                    width: constraints.maxWidth * .42 > 380
-                                        ? 380
+                                    width: constraints.maxWidth * .42 > 460
+                                        ? 460
                                         : constraints.maxWidth * .42,
                                     child: SingleChildScrollView(
                                       child: controls(),

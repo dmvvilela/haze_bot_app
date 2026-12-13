@@ -91,6 +91,7 @@ void main() {
     double scale = 1,
     Size size = const Size(390, 844),
     bool failRead = false,
+    bool kids = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -104,7 +105,11 @@ void main() {
       robot.toggleTheme();
       robot.setGentleMotion(true);
     }
-    robot.enterBoard();
+    if (kids) {
+      robot.beginKidsMode();
+    } else {
+      robot.enterBoard();
+    }
     await tester.pumpWidget(
       TranslationProvider(
         child: MaterialApp(
@@ -141,6 +146,20 @@ void main() {
     );
     await tap(tester, find.text('Open'));
   }
+
+  testWidgets('Kids mode keeps the family plan and journal private', (
+    tester,
+  ) async {
+    await start(tester, kids: true, size: const Size(1180, 820));
+    expect(find.byTooltip(t.day.family), findsNothing);
+    await tap(tester, find.text('Sad'));
+    expect(find.text(t.day.share), findsNothing);
+    await tap(tester, find.text(t.day.shoes));
+    await tap(tester, find.text(t.day.watch));
+    expect(find.text(t.day.continueDemo), findsOneWidget);
+    expect(day.plan.notes, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   testWidgets(
     'skipping, declining and leaving never complete a task or share feelings',

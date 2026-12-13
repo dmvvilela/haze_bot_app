@@ -28,8 +28,10 @@ emotion_names:
 family:
   kids: Modo infantil
   start: Iniciar modo infantil
-  intro: "Só Meu dia, a prancha, histórias e Ursinho. Para sair, segure o botão dos adultos."
+  intro: "A criança pode escolher Meu dia, a prancha, as histórias ou o Ursinho. Para sair, segure o cadeado e confirme."
+  guided: "Para manter o aparelho no Haze, use o Acesso Guiado em Ajustes de Acessibilidade."
   awake: Manter a tela ligada
+  silentTimer: "O temporizador vai continuar contando. Se terminar no modo infantil, não vai tocar."
   awakeHint: Só enquanto o modo infantil estiver na tela.
   adults: Segure para sair
   leave: Sair do modo infantil?

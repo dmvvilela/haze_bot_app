@@ -161,11 +161,17 @@ class Translations$family$en {
 	/// en: 'Start Kids mode'
 	String get start => 'Start Kids mode';
 
-	/// en: 'Just My day, the board, stories and Teddy. Hold the grown-ups button to leave.'
-	String get intro => 'Just My day, the board, stories and Teddy. Hold the grown-ups button to leave.';
+	/// en: 'Choose from My day, the board, stories and Teddy. Hold the lock button and confirm to leave Kids mode.'
+	String get intro => 'Choose from My day, the board, stories and Teddy. Hold the lock button and confirm to leave Kids mode.';
+
+	/// en: 'To keep this device in Haze, use Guided Access in Accessibility settings.'
+	String get guided => 'To keep this device in Haze, use Guided Access in Accessibility settings.';
 
 	/// en: 'Keep the screen on'
 	String get awake => 'Keep the screen on';
+
+	/// en: 'Your timer will keep running. If it ends in Kids mode, it will be silent.'
+	String get silentTimer => 'Your timer will keep running. If it ends in Kids mode, it will be silent.';
 
 	/// en: 'Only while Kids mode is open on screen.'
 	String get awakeHint => 'Only while Kids mode is open on screen.';
@@ -1509,8 +1515,10 @@ extension on Translations {
 			'emotion_names.scared' => 'Scared',
 			'family.kids' => 'Kids mode',
 			'family.start' => 'Start Kids mode',
-			'family.intro' => 'Just My day, the board, stories and Teddy. Hold the grown-ups button to leave.',
+			'family.intro' => 'Choose from My day, the board, stories and Teddy. Hold the lock button and confirm to leave Kids mode.',
+			'family.guided' => 'To keep this device in Haze, use Guided Access in Accessibility settings.',
 			'family.awake' => 'Keep the screen on',
+			'family.silentTimer' => 'Your timer will keep running. If it ends in Kids mode, it will be silent.',
 			'family.awakeHint' => 'Only while Kids mode is open on screen.',
 			'family.adults' => 'Hold for grown-ups',
 			'family.leave' => 'Leave Kids mode?',

@@ -84,8 +84,22 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   DateTime? _lastShake;
   bool _idleSleeping = false;
   bool _labActive = false;
-  // My Day can open the communication board without returning the voice
-  // to chat or restarting idle reactions when the inner route closes.
+  // Scoped to the handoff route, including activities opened from it.
+  bool _kidsMode = false;
+  bool get inKidsMode => _kidsMode;
+
+  void beginKidsMode() {
+    _kidsMode = true;
+    enterBoard();
+  }
+
+  void endKidsMode() {
+    _kidsMode = false;
+    leaveBoard();
+  }
+
+  // Nested routes must not give the voice back to chat or restart idle
+  // reactions until the last activity closes.
   int _boardDepth = 0;
   bool get _boardActive => _boardDepth > 0;
   int _performanceId = 0;
@@ -1385,6 +1399,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   }
 
   void _onTimerComplete() {
+    if (inKidsMode) return;
     // Audible even with speech off — a silent timer isn't a timer.
     sounds.play(HazeSound.chime);
     mood.timerFinished();

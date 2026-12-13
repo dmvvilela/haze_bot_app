@@ -39,6 +39,7 @@ void main() {
     bool portuguese = false,
     double scale = 1,
     CommunicationBoard? board,
+    bool kids = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -52,7 +53,11 @@ void main() {
       robot.toggleTheme();
       robot.setGentleMotion(true);
     }
-    if (board != null) robot.enterBoard();
+    if (kids) {
+      robot.beginKidsMode();
+    } else if (board != null) {
+      robot.enterBoard();
+    }
     await tester.pumpWidget(
       TranslationProvider(
         child: MaterialApp(
@@ -84,6 +89,42 @@ void main() {
     await tester.pump();
   }
 
+  for (final empty in [true, false]) {
+    testWidgets('Kids mode can use cards without editing (empty: $empty)', (
+      tester,
+    ) async {
+      final store = _Cards();
+      if (!empty) {
+        store.cards.add(
+          const BoardCard(
+            id: 'garden',
+            label: 'Garden',
+            phrase: 'Water the garden.',
+            picture: BoardWord.outside,
+            response: CardResponse.caring,
+          ),
+        );
+      }
+      await home(
+        tester,
+        kids: true,
+        size: const Size(1180, 820),
+        board: CommunicationBoard(openCards: () async => store),
+      );
+      await tap(tester, find.text(t.board.mine));
+      expect(find.byTooltip(t.cards.manage), findsNothing);
+      expect(find.text(t.cards.add), findsNothing);
+      expect(find.text(t.cards.start), findsNothing);
+      if (empty) {
+        expect(find.text(t.family.empty), findsOneWidget);
+      } else {
+        await tap(tester, find.text('Garden'));
+        expect(find.text('Water the garden.'), findsOneWidget);
+      }
+      expect(spoken, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
   testWidgets('the board pictures stay recognizable without text', (
     tester,
   ) async {

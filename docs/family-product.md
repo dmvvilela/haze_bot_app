@@ -7,6 +7,37 @@ repeating instructions and more time noticing what their child can do.
 Discipline means practicing how to choose, start, ask for support, and try
 again. A child who says “I need help” has done something worth recognizing.
 
+## Hand over the iPad
+
+Open **Kids mode** from Home using the smiling child icon. Choose whether
+to keep the screen on for this session, then tap **Start Kids mode**.
+The awake setting applies while Haze is in the foreground and ends when
+you leave Kids mode. Turning it off lets the device use its normal timeout.
+
+The child can open **My day**, **Board**, **Stories with Haze** or **Teddy**.
+They can still use their personal cards, ask for help and finish steps.
+The card and routine editors, family notes, scoring, chat and store stay
+out of this menu. Haze skips timer chimes during the handoff.
+
+Hold the lock button on the four-picture menu and confirm to return to Haze.
+This helps with accidental exits. Anyone can do it. For device-level
+restrictions, set up [Guided Access](https://support.apple.com/en-ie/111795)
+and start it while Haze is open. Restarting Haze starts a regular session.
+
+### Teddy and sensory choices
+
+Teddy is also available from **Play**. Tap the picture or **Hug Teddy**
+for a hug. **Sit quietly** gives the child a place to stay without a timer,
+score or prompt to continue. No, Break and Stop on Teddy's board switch
+the scene to quiet company. The same bear sits with Haze on a My Day break.
+
+**Soft play sounds** and **Gentle taps** start off. You can change them
+in Settings or when starting Kids mode. Turning one on previews it.
+The preferences carry over to later sessions. Soft sounds follow the main
+sound effects setting. Touch feedback is independent and only appears
+on supported hardware. The board only speaks when the child asks.
+The toggle for gentle taps stays hidden on [iPads without haptic hardware](https://developer.apple.com/documentation/corehaptics/preparing-your-app-to-play-haptics).
+
 ## Try My Day
 
 Open **My day** from Home. Pick a feeling, choose **Not sure**, or skip.

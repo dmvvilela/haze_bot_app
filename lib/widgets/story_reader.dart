@@ -130,7 +130,9 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, size) {
-                final wide = size.maxWidth > 640 && size.maxHeight < 520;
+                final wide =
+                    (size.maxWidth > 640 && size.maxHeight < 520) ||
+                    (size.maxWidth >= 700 && size.maxWidth > size.maxHeight);
                 final face = RobotFaceState(
                   config: config.copyWith(
                     expression:
@@ -154,7 +156,7 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                 return Align(
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: wide ? 1000 : 540),
+                    constraints: BoxConstraints(maxWidth: wide ? 1220 : 740),
                     child: wide && !_resting
                         ? Row(
                             children: [
@@ -173,7 +175,7 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                                   ],
                                 ),
                               ),
-                              Expanded(child: contents),
+                              Expanded(child: Center(child: contents)),
                             ],
                           )
                         : Column(
@@ -223,6 +225,11 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
     final small = height < 640 && scene != null;
     final large = MediaQuery.textScalerOf(context).scale(16) > 22;
     final (gap, sceneWidth, pictureSize) = switch (height) {
+      _ when MediaQuery.sizeOf(context).shortestSide >= 700 => (
+        20.0,
+        680.0,
+        78.0,
+      ),
       _ when small => (7.0, 210.0, 38.0),
       < 720 => (10.0, 300.0, 44.0),
       _ => (16.0, 460.0, 56.0),

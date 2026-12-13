@@ -112,8 +112,10 @@ class _Translations$family$pt extends Translations$family$en {
 	// Translations
 	@override String get kids => 'Modo infantil';
 	@override String get start => 'Iniciar modo infantil';
-	@override String get intro => 'Só Meu dia, a prancha, histórias e Ursinho. Para sair, segure o botão dos adultos.';
+	@override String get intro => 'A criança pode escolher Meu dia, a prancha, as histórias ou o Ursinho. Para sair, segure o cadeado e confirme.';
+	@override String get guided => 'Para manter o aparelho no Haze, use o Acesso Guiado em Ajustes de Acessibilidade.';
 	@override String get awake => 'Manter a tela ligada';
+	@override String get silentTimer => 'O temporizador vai continuar contando. Se terminar no modo infantil, não vai tocar.';
 	@override String get awakeHint => 'Só enquanto o modo infantil estiver na tela.';
 	@override String get adults => 'Segure para sair';
 	@override String get leave => 'Sair do modo infantil?';
@@ -757,8 +759,10 @@ extension on TranslationsPt {
 			'emotion_names.scared' => 'Assustado',
 			'family.kids' => 'Modo infantil',
 			'family.start' => 'Iniciar modo infantil',
-			'family.intro' => 'Só Meu dia, a prancha, histórias e Ursinho. Para sair, segure o botão dos adultos.',
+			'family.intro' => 'A criança pode escolher Meu dia, a prancha, as histórias ou o Ursinho. Para sair, segure o cadeado e confirme.',
+			'family.guided' => 'Para manter o aparelho no Haze, use o Acesso Guiado em Ajustes de Acessibilidade.',
 			'family.awake' => 'Manter a tela ligada',
+			'family.silentTimer' => 'O temporizador vai continuar contando. Se terminar no modo infantil, não vai tocar.',
 			'family.awakeHint' => 'Só enquanto o modo infantil estiver na tela.',
 			'family.adults' => 'Segure para sair',
 			'family.leave' => 'Sair do modo infantil?',

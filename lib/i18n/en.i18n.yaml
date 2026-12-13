@@ -28,8 +28,10 @@ emotion_names:
 family:
   kids: Kids mode
   start: Start Kids mode
-  intro: "Just My day, the board, stories and Teddy. Hold the grown-ups button to leave."
+  intro: "Choose from My day, the board, stories and Teddy. Hold the lock button and confirm to leave Kids mode."
+  guided: "To keep this device in Haze, use Guided Access in Accessibility settings."
   awake: Keep the screen on
+  silentTimer: "Your timer will keep running. If it ends in Kids mode, it will be silent."
   awakeHint: Only while Kids mode is open on screen.
   adults: Hold for grown-ups
   leave: Leave Kids mode?

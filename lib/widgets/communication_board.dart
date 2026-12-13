@@ -133,6 +133,7 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
     final state = context.watch<RobotFaceCubit>().state;
     final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
     final strings = t.board;
+    final kids = context.read<RobotFaceCubit>().inKidsMode;
     final theme = HazeTheme.of(state.config.isDarkTheme);
     return Theme(
       data: theme,
@@ -149,7 +150,8 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
           centerTitle: true,
           toolbarHeight: scale > 1.4 ? 100 : 56,
           actions: [
-            if (_group == BoardGroup.mine &&
+            if (!kids &&
+                _group == BoardGroup.mine &&
                 (_store?.cards.isNotEmpty ?? false))
               IconButton(
                 tooltip: _editing ? t.cards.done : t.cards.manage,
@@ -175,22 +177,23 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
             builder: (context, size) {
               final wide =
                   size.maxWidth >= 600 && size.maxWidth > size.maxHeight;
-              final width = math.min(size.maxWidth, wide ? 960.0 : 580.0);
+              final tablet = size.maxWidth >= 700 && size.maxHeight >= 540;
+              final width = math.min(size.maxWidth, wide ? 1220.0 : 760.0);
               final height = size.maxHeight;
               final inset = width < 370 ? 12.0 : 18.0;
               final gap = height < 590 ? 8.0 : 12.0;
               final compact =
                   !wide && (height < 615 || scale > 1.25 || width < 355);
               final faceHeight = wide
-                  ? (height * .43).clamp(104.0, 240.0)
+                  ? (height * .43).clamp(104.0, tablet ? 320.0 : 240.0)
                   : compact
                   ? (height * .22).clamp(80.0, 144.0)
-                  : (height * .25).clamp(105.0, 226.0);
+                  : (height * .25).clamp(105.0, tablet ? 276.0 : 226.0);
               final core = _Tiles(
                 group: BoardGroup.core,
                 choice: _choice,
                 language: state.config.language,
-                pictureSize: (height * .06).clamp(32.0, 50.0),
+                pictureSize: (height * .06).clamp(32.0, tablet ? 68.0 : 50.0),
                 select: _select,
               );
               final conversation = [
@@ -218,19 +221,22 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
                           ],
                         )
                 else if (_group == BoardGroup.mine && _store!.cards.isEmpty)
-                  _FirstCard(onAdd: _edit)
+                  kids ? Text(t.family.empty) : _FirstCard(onAdd: _edit)
                 else
                   _Tiles(
                     group: _group,
                     cards: _store?.cards ?? const [],
-                    onAdd: _edit,
+                    onAdd: kids ? null : _edit,
                     edit: _editing ? (index) => _edit(index: index) : null,
                     choice: _choice,
                     language: state.config.language,
                     pictureSize: wide
-                        ? ((height - 184) / 2).clamp(48.0, 102.0)
+                        ? ((height - 184) / 2).clamp(
+                            48.0,
+                            tablet ? 144.0 : 102.0,
+                          )
                         : ((height - faceHeight - (compact ? 282 : 372)) / 2)
-                              .clamp(44.0, 108.0),
+                              .clamp(44.0, tablet ? 142.0 : 108.0),
                     select: _select,
                   ),
               ];
@@ -244,7 +250,9 @@ class _CommunicationBoardState extends State<CommunicationBoard> {
                   );
 
               return Align(
-                alignment: Alignment.topCenter,
+                alignment: tablet && wide
+                    ? Alignment.center
+                    : Alignment.topCenter,
                 child: SizedBox(
                   width: width,
                   child: Padding(
@@ -568,7 +576,7 @@ class _Tiles extends StatelessWidget {
                         : () => select(word),
                   ),
                 ),
-              if (personal && edit == null)
+              if (personal && edit == null && onAdd != null)
                 ConstrainedBox(
                   constraints: BoxConstraints(
                     minWidth: width,

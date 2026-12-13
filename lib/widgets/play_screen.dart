@@ -85,7 +85,7 @@ class PlayScreen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 570),
+                  constraints: const BoxConstraints(maxWidth: 740),
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                     children: [
@@ -135,9 +135,12 @@ class PlayScreen extends StatelessWidget {
                                   ),
                                   thumbnail: true,
                                 );
+                                final titleStyle = size.maxWidth >= 570
+                                    ? theme.textTheme.titleLarge
+                                    : theme.textTheme.titleMedium;
                                 final label = Text(
                                   story.title.text(config.language),
-                                  style: theme.textTheme.titleMedium?.copyWith(
+                                  style: titleStyle?.copyWith(
                                     fontWeight: FontWeight.bold,
                                     height: 1.2,
                                   ),
@@ -175,47 +178,49 @@ class PlayScreen extends StatelessWidget {
                         icon: const Icon(Icons.favorite_rounded),
                         label: Text(t.family.teddy),
                       ),
-                      const Divider(height: 28),
-                      OutlinedButton(
-                        onPressed: () => _guess(context),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: colors.onSurface,
-                          backgroundColor: colors.surface,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 16,
+                      if (!context.read<RobotFaceCubit>().inKidsMode) ...[
+                        const Divider(height: 28),
+                        OutlinedButton(
+                          onPressed: () => _guess(context),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: colors.onSurface,
+                            backgroundColor: colors.surface,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 16,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.emoji_emotions_outlined,
+                                color: colors.primary,
+                                size: 32,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      t.game.play,
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                    Text(
+                                      t.stories.faces,
+                                      style: theme.textTheme.bodyMedium,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(
+                                Icons.chevron_right_rounded,
+                                color: colors.primary,
+                              ),
+                            ],
                           ),
                         ),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.emoji_emotions_outlined,
-                              color: colors.primary,
-                              size: 32,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    t.game.play,
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  Text(
-                                    t.stories.faces,
-                                    style: theme.textTheme.bodyMedium,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Icon(
-                              Icons.chevron_right_rounded,
-                              color: colors.primary,
-                            ),
-                          ],
-                        ),
-                      ),
+                      ],
                     ],
                   ),
                 ),

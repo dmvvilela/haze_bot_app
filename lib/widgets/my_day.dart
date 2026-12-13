@@ -333,7 +333,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
                 onPressed: _loading || _saving ? null : _board,
                 icon: const Icon(Icons.grid_view_rounded),
               ),
-              if (_store != null)
+              if (_store != null && !context.read<RobotFaceCubit>().inKidsMode)
                 PopupMenuButton<_FamilyAction>(
                   enabled: !_saving,
                   onOpened: context.read<RobotFaceCubit>().stopBoardSpeech,
@@ -427,11 +427,12 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
           )
         else if (_plan.steps.isEmpty) ...[
           Text(copy.empty, textAlign: TextAlign.center),
-          FilledButton.icon(
-            onPressed: () => _editPlan(context),
-            icon: const Icon(Icons.add),
-            label: Text(copy.edit),
-          ),
+          if (!robot.inKidsMode)
+            FilledButton.icon(
+              onPressed: () => _editPlan(context),
+              icon: const Icon(Icons.add),
+              label: Text(copy.edit),
+            ),
         ] else
           _Choices(
             pending: [for (final id in _plan.pending) tasks[id]!],
@@ -447,7 +448,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
               _moment = _Moment.routine;
             }),
           ),
-        if (_feeling != null || _helped != null)
+        if (!robot.inKidsMode && (_feeling != null || _helped != null))
           TextButton.icon(
             onPressed: _shared ? null : () => _share(context),
             icon: Icon(
@@ -480,7 +481,10 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
       absorbing: _saving,
       child: LayoutBuilder(
         builder: (context, bounds) {
-          final wide = bounds.maxWidth > 650 && bounds.maxHeight < 530;
+          final tablet = bounds.maxWidth >= 700 && bounds.maxHeight >= 540;
+          final wide =
+              (bounds.maxWidth > 650 && bounds.maxHeight < 530) ||
+              (tablet && bounds.maxWidth > bounds.maxHeight);
           // Reserve room for the caption and pinned controls. On short
           // phones, keep the next picture above the bottom edge too.
           final sceneWidth = switch (bounds.maxHeight) {
@@ -501,12 +505,12 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
                         ? reaction
                         : null,
                   ),
-                  maxWidth: sceneWidth.clamp(195.0, 460.0),
+                  maxWidth: sceneWidth.clamp(195.0, tablet ? 680.0 : 460.0),
                 )
               : _DayFace(
                   height: (bounds.maxHeight * (wide ? .39 : .21)).clamp(
                     90.0,
-                    190.0,
+                    tablet ? 340.0 : 190.0,
                   ),
                   state: state.copyWith(
                     brainStatus: BrainStatus.idle,
@@ -535,6 +539,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
               );
             }
             return ListView(
+              shrinkWrap: tablet && wide,
               key: ValueKey((stage, _plan.done.length)),
               padding: insets,
               children: [if (withFace) face, ...children],
@@ -544,7 +549,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
           return Align(
             alignment: Alignment.topCenter,
             child: SizedBox(
-              width: wide ? 960 : 548,
+              width: wide ? 1220 : 740,
               child: wide
                   ? Row(
                       children: [
@@ -552,13 +557,15 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
                           child: Column(
                             children: [
                               Expanded(
-                                child: SingleChildScrollView(child: face),
+                                child: Center(
+                                  child: SingleChildScrollView(child: face),
+                                ),
                               ),
                               actions,
                             ],
                           ),
                         ),
-                        Expanded(child: list(false)),
+                        Expanded(child: Center(child: list(false))),
                       ],
                     )
                   : Column(
