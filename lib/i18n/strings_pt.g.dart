@@ -311,6 +311,22 @@ class _Translations$day$pt extends Translations$day$en {
 	final TranslationsPt _root; // ignore: unused_field
 
 	// Translations
+	@override String get watch => 'Me mostra';
+	@override String get continueDemo => 'E depois?';
+	@override String get replayDemo => 'De novo';
+	@override String get readDemo => 'Ouvir o que o Haze disse';
+	@override String get shoesTry => 'Essa tira é difícil de fechar. Posso pedir ajuda.';
+	@override String get shoesEnd => 'Fechamos juntos. Agora é só bater os pés!';
+	@override String get bagTry => 'O livro vai primeiro.';
+	@override String get bagEnd => 'Zíííp! Meu livro está guardadinho.';
+	@override String get teethTry => 'Escova, escova… Tem uma bolha na minha antena?';
+	@override String get teethEnd => 'Poc! Meu sorriso ficou brilhando.';
+	@override String get clothesTry => 'Opa! Minha camiseta cobriu meus olhos.';
+	@override String get clothesEnd => 'Achei as mangas! Olha eu aqui.';
+	@override String get breakfastTry => 'Vou começar com uma mordidinha. Croc!';
+	@override String get breakfastEnd => 'Um gole de água. Posso ir com calma.';
+	@override String get tidyTry => 'Lá vai a bola. Um brinquedo de cada vez.';
+	@override String get tidyEnd => 'Meu foguete pousou do ladinho dela!';
 	@override String get restOffer => 'Uma pausa ou um passinho?';
 	@override String get readStep => 'Ler este passo em voz alta';
 	@override String get title => 'Meu dia';
@@ -889,6 +905,22 @@ extension on TranslationsPt {
 			'cards.readError' => 'Não foi possível abrir seus cartões.',
 			'cards.writeError' => 'Não foi possível salvar a alteração. Tente de novo.',
 			'cards.photoError' => 'Não foi possível abrir a foto. Tente outra ou escolha uma figura.',
+			'day.watch' => 'Me mostra',
+			'day.continueDemo' => 'E depois?',
+			'day.replayDemo' => 'De novo',
+			'day.readDemo' => 'Ouvir o que o Haze disse',
+			'day.shoesTry' => 'Essa tira é difícil de fechar. Posso pedir ajuda.',
+			'day.shoesEnd' => 'Fechamos juntos. Agora é só bater os pés!',
+			'day.bagTry' => 'O livro vai primeiro.',
+			'day.bagEnd' => 'Zíííp! Meu livro está guardadinho.',
+			'day.teethTry' => 'Escova, escova… Tem uma bolha na minha antena?',
+			'day.teethEnd' => 'Poc! Meu sorriso ficou brilhando.',
+			'day.clothesTry' => 'Opa! Minha camiseta cobriu meus olhos.',
+			'day.clothesEnd' => 'Achei as mangas! Olha eu aqui.',
+			'day.breakfastTry' => 'Vou começar com uma mordidinha. Croc!',
+			'day.breakfastEnd' => 'Um gole de água. Posso ir com calma.',
+			'day.tidyTry' => 'Lá vai a bola. Um brinquedo de cada vez.',
+			'day.tidyEnd' => 'Meu foguete pousou do ladinho dela!',
 			'day.restOffer' => 'Uma pausa ou um passinho?',
 			'day.readStep' => 'Ler este passo em voz alta',
 			'day.title' => 'Meu dia',

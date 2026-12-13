@@ -596,6 +596,54 @@ class Translations$day$en {
 
 	// Translations
 
+	/// en: 'Show me'
+	String get watch => 'Show me';
+
+	/// en: 'Then what?'
+	String get continueDemo => 'Then what?';
+
+	/// en: 'Play again'
+	String get replayDemo => 'Play again';
+
+	/// en: 'Read Haze’s words aloud'
+	String get readDemo => 'Read Haze’s words aloud';
+
+	/// en: 'This strap is tricky. I can ask for help.'
+	String get shoesTry => 'This strap is tricky. I can ask for help.';
+
+	/// en: 'We did the straps together. Tap, tap!'
+	String get shoesEnd => 'We did the straps together. Tap, tap!';
+
+	/// en: 'My book goes in first.'
+	String get bagTry => 'My book goes in first.';
+
+	/// en: 'Ziiiip! My book is safe inside.'
+	String get bagEnd => 'Ziiiip! My book is safe inside.';
+
+	/// en: 'Brush, brush… Is that a bubble on my antenna?'
+	String get teethTry => 'Brush, brush… Is that a bubble on my antenna?';
+
+	/// en: 'Pop! Now my smile sparkles.'
+	String get teethEnd => 'Pop! Now my smile sparkles.';
+
+	/// en: 'Oops! My shirt is over my eyes.'
+	String get clothesTry => 'Oops! My shirt is over my eyes.';
+
+	/// en: 'There I am! I found the sleeves.'
+	String get clothesEnd => 'There I am! I found the sleeves.';
+
+	/// en: 'I’ll start with a little bite. Crunch!'
+	String get breakfastTry => 'I’ll start with a little bite. Crunch!';
+
+	/// en: 'A sip of water. I can take my time.'
+	String get breakfastEnd => 'A sip of water. I can take my time.';
+
+	/// en: 'In goes the ball. One toy at a time.'
+	String get tidyTry => 'In goes the ball. One toy at a time.';
+
+	/// en: 'My rocket landed right beside it!'
+	String get tidyEnd => 'My rocket landed right beside it!';
+
 	/// en: 'A break or one small step?'
 	String get restOffer => 'A break or one small step?';
 
@@ -1559,6 +1607,22 @@ extension on Translations {
 			'cards.readError' => 'Couldn’t open your cards.',
 			'cards.writeError' => 'Couldn’t save this change. Please try again.',
 			'cards.photoError' => 'Couldn’t open that photo. Try a different one or choose a picture.',
+			'day.watch' => 'Show me',
+			'day.continueDemo' => 'Then what?',
+			'day.replayDemo' => 'Play again',
+			'day.readDemo' => 'Read Haze’s words aloud',
+			'day.shoesTry' => 'This strap is tricky. I can ask for help.',
+			'day.shoesEnd' => 'We did the straps together. Tap, tap!',
+			'day.bagTry' => 'My book goes in first.',
+			'day.bagEnd' => 'Ziiiip! My book is safe inside.',
+			'day.teethTry' => 'Brush, brush… Is that a bubble on my antenna?',
+			'day.teethEnd' => 'Pop! Now my smile sparkles.',
+			'day.clothesTry' => 'Oops! My shirt is over my eyes.',
+			'day.clothesEnd' => 'There I am! I found the sleeves.',
+			'day.breakfastTry' => 'I’ll start with a little bite. Crunch!',
+			'day.breakfastEnd' => 'A sip of water. I can take my time.',
+			'day.tidyTry' => 'In goes the ball. One toy at a time.',
+			'day.tidyEnd' => 'My rocket landed right beside it!',
 			'day.restOffer' => 'A break or one small step?',
 			'day.readStep' => 'Read this step aloud',
 			'day.title' => 'My day',

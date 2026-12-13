@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../i18n/strings.g.dart';
 import '../models/day_plan.dart';
+import 'day_scene.dart';
 
 extension DayTaskText on DayTask {
   (String, String, String) get _copy {
@@ -13,6 +14,23 @@ extension DayTaskText on DayTask {
       DayTask.shoes => (s.shoes, s.shoesWin, s.shoesHelp),
       DayTask.bag => (s.bag, s.bagWin, s.bagHelp),
       DayTask.tidy => (s.tidy, s.tidyWin, s.tidyHelp),
+    };
+  }
+
+  String demonstration(DemoBeat beat) {
+    final s = t.day;
+    final (attempt, ending) = switch (this) {
+      DayTask.teeth => (s.teethTry, s.teethEnd),
+      DayTask.clothes => (s.clothesTry, s.clothesEnd),
+      DayTask.breakfast => (s.breakfastTry, s.breakfastEnd),
+      DayTask.shoes => (s.shoesTry, s.shoesEnd),
+      DayTask.bag => (s.bagTry, s.bagEnd),
+      DayTask.tidy => (s.tidyTry, s.tidyEnd),
+    };
+    return switch (beat) {
+      DemoBeat.ready => title,
+      DemoBeat.trying => attempt,
+      DemoBeat.finish => ending,
     };
   }
 

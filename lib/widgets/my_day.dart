@@ -17,6 +17,7 @@ import 'board_card_editor.dart';
 import 'board_picture.dart';
 import 'communication_board.dart';
 import 'day_picture.dart';
+import 'day_scene.dart';
 import 'haze_face.dart';
 
 part 'day_family.dart';
@@ -62,6 +63,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
   BoardWord? _feeling;
   _Moment _moment = _Moment.routine;
   bool _checking = false;
+  DemoBeat _beat = DemoBeat.ready;
   bool _shared = false;
   Support? _helped;
 
@@ -116,7 +118,16 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     }
   }
 
+  void _showNext() {
+    context.read<RobotFaceCubit>().stopBoardSpeech();
+    setState(() {
+      _moment = _Moment.routine;
+      _beat = _beat == DemoBeat.trying ? DemoBeat.finish : DemoBeat.trying;
+    });
+  }
+
   void _clearMoment() {
+    _beat = DemoBeat.ready;
     _feeling = null;
     _moment = _Moment.routine;
     _shared = _checking = false;
@@ -133,6 +144,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     context.read<RobotFaceCubit>().stopBoardSpeech();
     final store = _store!;
     final previous = store.plan.date;
+    final current = store.plan.current;
     setState(() => _saving = true);
     try {
       await store.refresh(DateTime.now());
@@ -149,7 +161,13 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
       if (mounted) _error(context);
     } finally {
       if (mounted) {
-        setState(() => _saving = false);
+        setState(() {
+          _saving = false;
+          if (store.plan.current != current ||
+              store.plan.stage != DayStage.doing) {
+            _beat = DemoBeat.ready;
+          }
+        });
         _schedule();
       }
     }
@@ -366,6 +384,12 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     final resting = stage == DayStage.resting;
     final finished = stage == DayStage.finished;
     final tasks = _pictures;
+    final task = stage == DayStage.doing
+        ? DayTask.values.asNameMap()[_plan.current]
+        : null;
+    final caption = task == null || _beat == DemoBeat.ready
+        ? null
+        : task.demonstration(_beat);
     final children = <Widget>[
       if (checking)
         _CheckIn(language: _language, respond: _respond)
@@ -380,6 +404,9 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
           _Doing(
             current: tasks[_plan.current]!,
             next: tasks[_plan.next],
+            beat: _beat,
+            caption: caption,
+            demonstrate: task == null ? null : _showNext,
             done: () => _change((p) => p.finishStep(), () {
               _moment = _Moment.celebrate;
             }),
@@ -433,7 +460,10 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
         TextButton.icon(
           onPressed: () {
             robot.stopBoardSpeech();
-            setState(() => _checking = true);
+            setState(() {
+              _beat = DemoBeat.ready;
+              _checking = true;
+            });
           },
           icon: _feeling == null
               ? const Icon(Icons.mood)
@@ -447,25 +477,62 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
       child: LayoutBuilder(
         builder: (context, bounds) {
           final wide = bounds.maxWidth > 650 && bounds.maxHeight < 530;
-          final face = _DayFace(
-            height: (bounds.maxHeight * (wide ? .39 : .21)).clamp(90.0, 190.0),
-            state: state.copyWith(
-              brainStatus: BrainStatus.idle,
-              reaction: reaction,
-            ),
-            robot: robot,
-            reply: reply,
-          );
+          final face = task != null || resting
+              ? _CompanionScene(
+                  task: task,
+                  beat: _beat,
+                  reply: caption ?? reply,
+                  face: RobotFaceState(
+                    config: state.config,
+                    isSpeaking: state.isSpeaking,
+                    isBlinking: state.isBlinking,
+                    reaction: resting || _moment != _Moment.routine
+                        ? reaction
+                        : null,
+                  ),
+                  maxWidth: (bounds.maxHeight * (wide ? .94 : .63)).clamp(
+                    195.0,
+                    460.0,
+                  ),
+                )
+              : _DayFace(
+                  height: (bounds.maxHeight * (wide ? .39 : .21)).clamp(
+                    90.0,
+                    190.0,
+                  ),
+                  state: state.copyWith(
+                    brainStatus: BrainStatus.idle,
+                    reaction: reaction,
+                  ),
+                  robot: robot,
+                  reply: reply,
+                );
           final actions = _Boundaries(
             onHelp: () => _board(help: true),
             onBreak: resting ? null : _pause,
             onStop: () => Navigator.of(context).pop(),
           );
-          Widget list(bool withFace) => ListView(
-            key: ValueKey((stage, _plan.done.length)),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            children: [if (withFace) face, ...children],
-          );
+          Widget list(bool withFace) {
+            const insets = EdgeInsets.symmetric(horizontal: 16, vertical: 8);
+            if (task != null) {
+              // Bring Haze back into view after a tap at large text sizes.
+              // Keeping the scene mounted prevents a scroll from replaying it.
+              return SingleChildScrollView(
+                key: ValueKey((task, _beat)),
+                padding: insets,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [if (withFace) face, ...children],
+                ),
+              );
+            }
+            return ListView(
+              key: ValueKey((stage, _plan.done.length)),
+              padding: insets,
+              children: [if (withFace) face, ...children],
+            );
+          }
+
           return Align(
             alignment: Alignment.topCenter,
             child: SizedBox(
@@ -474,8 +541,13 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
                   ? Row(
                       children: [
                         Expanded(
-                          child: SingleChildScrollView(
-                            child: Column(children: [face, actions]),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: SingleChildScrollView(child: face),
+                              ),
+                              actions,
+                            ],
                           ),
                         ),
                         Expanded(child: list(false)),

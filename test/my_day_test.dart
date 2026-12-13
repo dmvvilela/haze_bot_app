@@ -13,6 +13,8 @@ import 'package:haze_bot_app/models/day_plan.dart';
 import 'package:haze_bot_app/services/board_card_store.dart';
 import 'package:haze_bot_app/services/day_store.dart';
 import 'package:haze_bot_app/widgets/communication_board.dart';
+import 'package:haze_bot_app/widgets/day_picture.dart';
+import 'package:haze_bot_app/widgets/day_scene.dart';
 import 'package:haze_bot_app/widgets/haze_face.dart';
 import 'package:haze_bot_app/widgets/my_day.dart';
 
@@ -229,6 +231,8 @@ void main() {
       await tap(tester, find.text(t.day.unsure));
       expect(find.text(t.day.unsureReply), findsOneWidget);
       await tap(tester, find.text('Garden'));
+      expect(find.byType(DayScene), findsNothing);
+      expect(find.text(t.day.watch), findsNothing);
       await tap(tester, find.text(t.day.done));
       expect(day.plan.done, ['garden']);
       expect(day.plan.notes, isEmpty);
@@ -297,6 +301,98 @@ void main() {
     },
   );
 
+  for (final task in DayTask.values) {
+    testWidgets(
+      '${task.name} is optional, waits for taps and replays without recording a task',
+      (tester) async {
+        day.plan = day.plan.plan([task.name]).start(task.name);
+        await start(tester);
+        final copy = t.day;
+        final scene = find.byType(DayScene);
+        expect(tester.widget<DayScene>(scene).task, task);
+        final before = day.plan;
+        await tap(tester, find.text(copy.watch));
+        await tester.pump(const Duration(seconds: 10));
+        expect(find.text(task.demonstration(DemoBeat.trying)), findsOneWidget);
+        expect(tester.widget<DayScene>(scene).beat, DemoBeat.trying);
+        await tap(tester, find.text(copy.continueDemo));
+        await tester.pump(const Duration(seconds: 10));
+        expect(find.text(task.demonstration(DemoBeat.finish)), findsOneWidget);
+        await tap(tester, find.text(copy.replayDemo));
+        expect(find.text(task.demonstration(DemoBeat.trying)), findsOneWidget);
+        expect(day.plan, same(before));
+        expect(day.plan.done, isEmpty);
+        expect(day.plan.notes, isEmpty);
+        expect(robot.state.aiMessage, isEmpty);
+        expect(spoken, isEmpty);
+        await tap(tester, find.text(copy.done));
+        expect(day.plan.done, [task.name]);
+        await tap(tester, find.text(copy.undo));
+        expect(day.plan.done, isEmpty);
+        expect(find.text(copy.watch), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
+
+  testWidgets('Haze can ask for help without speaking for the child', (
+    tester,
+  ) async {
+    day.plan = day.plan.start('shoes');
+    await start(tester);
+    final copy = t.day;
+    await tap(tester, find.text(copy.watch));
+    expect(spoken, isEmpty);
+    await tap(tester, find.byTooltip(copy.readDemo));
+    expect(spoken, [copy.shoesTry]);
+    await tap(tester, find.text('Help'));
+    expect(find.text(copy.shoesHelp), findsOneWidget);
+    expect(spoken, [copy.shoesTry]);
+    await tap(tester, find.text(t.board.say));
+    expect(spoken, [copy.shoesTry, copy.shoesHelp]);
+    await tester.pageBack();
+    await settle(tester);
+    expect(find.text(copy.continueDemo), findsOneWidget);
+    await tap(tester, find.text('Break'));
+    expect(tester.widget<DayScene>(find.byType(DayScene)).task, isNull);
+    await tester.pump(const Duration(seconds: 30));
+    expect(find.text(copy.quiet), findsOneWidget);
+    expect(day.plan.current, 'shoes');
+    expect(day.plan.paused, isTrue);
+    await tap(tester, find.text(copy.resume));
+    expect(find.text(copy.watch), findsOneWidget);
+    await tap(tester, find.text(copy.watch));
+    await tap(tester, find.text(copy.switchStep));
+    await tap(tester, find.text(copy.bag));
+    expect(find.text(copy.watch), findsOneWidget);
+    expect(find.text(copy.shoesTry), findsNothing);
+    expect(day.plan.done, isEmpty);
+    expect(spoken, hasLength(2));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    'a check-in replaces the demonstration and a stop never marks it done',
+    (tester) async {
+      day.plan = day.plan.start('bag');
+      await start(tester);
+      final copy = t.day;
+      await tap(tester, find.text(copy.watch));
+      await tap(tester, find.text(copy.check));
+      await tap(tester, find.text('Sad'));
+      expect(find.text(BoardWord.sad.text('en').reply), findsOneWidget);
+      expect(find.text(copy.watch), findsOneWidget);
+      await tap(tester, find.text(copy.watch));
+      await tap(tester, find.text('Stop'));
+      expect(find.byType(MyDay), findsNothing);
+      expect(day.plan.current, 'bag');
+      expect(day.plan.done, isEmpty);
+      expect(day.plan.notes, isEmpty);
+      expect(spoken, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets('storage errors allow retry without inventing progress', (
     tester,
   ) async {
@@ -327,6 +423,12 @@ void main() {
         await tap(tester, find.text('Feliz'));
         await tap(tester, find.text(t.day.shoes));
         expect(find.text('Pare').hitTestable(), findsOneWidget);
+        await tap(tester, find.text(t.day.watch));
+        expect(find.text(t.day.shoesTry), findsOneWidget);
+        expect(find.text('Pare').hitTestable(), findsOneWidget);
+        await tap(tester, find.text(t.day.continueDemo));
+        expect(find.text(t.day.shoesEnd), findsOneWidget);
+        expect(day.plan.done, isEmpty);
         await tap(tester, find.text('Pausa'));
         expect(day.plan.stage, DayStage.resting);
         await tap(tester, find.text(t.day.resume));

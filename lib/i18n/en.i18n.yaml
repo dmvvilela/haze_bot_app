@@ -232,6 +232,22 @@ cards:
   photoError: Couldn’t open that photo. Try a different one or choose a picture.
 
 day:
+  watch: "Show me"
+  continueDemo: "Then what?"
+  replayDemo: "Play again"
+  readDemo: "Read Haze’s words aloud"
+  shoesTry: "This strap is tricky. I can ask for help."
+  shoesEnd: "We did the straps together. Tap, tap!"
+  bagTry: "My book goes in first."
+  bagEnd: "Ziiiip! My book is safe inside."
+  teethTry: "Brush, brush… Is that a bubble on my antenna?"
+  teethEnd: "Pop! Now my smile sparkles."
+  clothesTry: "Oops! My shirt is over my eyes."
+  clothesEnd: "There I am! I found the sleeves."
+  breakfastTry: "I’ll start with a little bite. Crunch!"
+  breakfastEnd: "A sip of water. I can take my time."
+  tidyTry: "In goes the ball. One toy at a time."
+  tidyEnd: "My rocket landed right beside it!"
   restOffer: "A break or one small step?"
   readStep: "Read this step aloud"
   title: "My day"

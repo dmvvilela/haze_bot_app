@@ -229,13 +229,76 @@ class _Choices extends StatelessWidget {
   }
 }
 
+class _CompanionScene extends StatelessWidget {
+  const _CompanionScene({
+    required this.task,
+    required this.beat,
+    required this.reply,
+    required this.face,
+    required this.maxWidth,
+  });
+
+  final DayTask? task;
+  final DemoBeat beat;
+  final String reply;
+  final RobotFaceState face;
+  final double maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final compact = MediaQuery.sizeOf(context).height < 660;
+    return Column(
+      children: [
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: DayScene(
+            task: task,
+            beat: beat,
+            face: face,
+            look: context.read<RobotFaceCubit>().plus.look,
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: 6,
+            vertical: compact ? 6 : 12,
+          ),
+          child: Semantics(
+            liveRegion: true,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: compact ? 40 : 46),
+              child: Center(
+                child: Text(
+                  reply,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontSize: compact ? 16 : 18,
+                    height: 1.25,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _Doing extends StatelessWidget {
   const _Doing({
+    required this.beat,
+    required this.caption,
+    required this.demonstrate,
     required this.current,
     required this.next,
     required this.done,
     required this.change,
   });
+  final DemoBeat beat;
+  final String? caption;
+  final VoidCallback? demonstrate;
   final _Step current;
   final _Step? next;
   final VoidCallback done;
@@ -249,59 +312,106 @@ class _Doing extends StatelessWidget {
     final speaking = context.select<RobotFaceCubit, bool>(
       (c) => c.state.isSpeaking,
     );
+    final copy = t.day;
+    final read = IconButton(
+      onPressed: speaking
+          ? robot.stopBoardSpeech
+          : () => robot.readBoardText(caption ?? current.label),
+      tooltip: speaking
+          ? t.board.stopVoice
+          : caption == null
+          ? copy.readStep
+          : copy.readDemo,
+      icon: Icon(
+        speaking ? Icons.stop_circle_outlined : Icons.volume_up_outlined,
+      ),
+    );
+    final label = Text(
+      current.label,
+      textAlign: TextAlign.center,
+      style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+    );
+    final now = Text(
+      copy.now,
+      style: theme.textTheme.titleMedium?.copyWith(
+        color: theme.colorScheme.primary,
+      ),
+    );
+    final complete = FilledButton.icon(
+      onPressed: done,
+      style: FilledButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      ),
+      icon: const Icon(Icons.check_circle_outline),
+      label: Text(copy.done, textAlign: TextAlign.center),
+    );
+    final show = OutlinedButton.icon(
+      onPressed: demonstrate,
+      style: OutlinedButton.styleFrom(
+        enableFeedback: false,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      ),
+      icon: Icon(switch (beat) {
+        DemoBeat.ready => Icons.play_circle_outline_rounded,
+        DemoBeat.trying => Icons.arrow_forward_rounded,
+        DemoBeat.finish => Icons.replay_rounded,
+      }),
+      label: Text(switch (beat) {
+        DemoBeat.ready => copy.watch,
+        DemoBeat.trying => copy.continueDemo,
+        DemoBeat.finish => copy.replayDemo,
+      }, textAlign: TextAlign.center),
+    );
+    final large = MediaQuery.textScalerOf(context).scale(16) > 21;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         HazePanel(
+          padding: EdgeInsets.all(small ? 10 : 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Stack(
-                alignment: Alignment.topCenter,
-                children: [
-                  Column(
+              if (demonstrate != null) ...[
+                Row(
+                  children: [
+                    current.draw(small ? 42 : 54),
+                    const SizedBox(width: 6),
+                    Expanded(child: Column(children: [now, label])),
+                    read,
+                  ],
+                ),
+                SizedBox(height: small ? 8 : 14),
+                if (large) ...[
+                  show,
+                  const SizedBox(height: 8),
+                  complete,
+                ] else
+                  Row(
                     children: [
-                      Text(
-                        t.day.now,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: theme.colorScheme.primary,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      current.draw(small ? 86 : 116),
+                      Expanded(child: show),
+                      const SizedBox(width: 8),
+                      Expanded(child: complete),
                     ],
                   ),
-                  Positioned(
-                    right: 0,
-                    top: 0,
-                    child: IconButton(
-                      onPressed: speaking
-                          ? robot.stopBoardSpeech
-                          : () => robot.readBoardText(current.label),
-                      tooltip: speaking ? t.board.stopVoice : t.day.readStep,
-                      icon: Icon(
-                        speaking
-                            ? Icons.stop_circle_outlined
-                            : Icons.volume_up_outlined,
-                      ),
+              ] else ...[
+                Stack(
+                  alignment: Alignment.topCenter,
+                  children: [
+                    Column(
+                      children: [
+                        now,
+                        const SizedBox(height: 6),
+                        current.draw(small ? 86 : 116),
+                      ],
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                current.label,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
+                    Positioned(top: 0, right: 0, child: read),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 18),
-              FilledButton.icon(
-                onPressed: done,
-                icon: const Icon(Icons.check_circle_outline),
-                label: Text(t.day.done),
-              ),
+                const SizedBox(height: 8),
+                label,
+                const SizedBox(height: 18),
+                complete,
+              ],
             ],
           ),
         ),

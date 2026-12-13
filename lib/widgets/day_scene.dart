@@ -54,8 +54,12 @@ class DayScene extends StatelessWidget {
     );
     final origin = task == null ? const Offset(85, -4) : const Offset(15, 0);
     return TweenAnimationBuilder<double>(
-      key: ValueKey((task, still)),
-      tween: Tween(begin: target, end: target),
+      // Replay starts with the original objects in place, never in reverse.
+      key: ValueKey((task, beat, still)),
+      tween: Tween(
+        begin: still ? target : math.max(0.0, target - 1),
+        end: target,
+      ),
       duration: still || beat == DemoBeat.ready
           ? Duration.zero
           : const Duration(milliseconds: 1700),

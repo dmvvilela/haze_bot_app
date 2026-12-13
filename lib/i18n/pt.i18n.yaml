@@ -232,6 +232,22 @@ cards:
   photoError: Não foi possível abrir a foto. Tente outra ou escolha uma figura.
 
 day:
+  watch: "Me mostra"
+  continueDemo: "E depois?"
+  replayDemo: "De novo"
+  readDemo: "Ouvir o que o Haze disse"
+  shoesTry: "Essa tira é difícil de fechar. Posso pedir ajuda."
+  shoesEnd: "Fechamos juntos. Agora é só bater os pés!"
+  bagTry: "O livro vai primeiro."
+  bagEnd: "Zíííp! Meu livro está guardadinho."
+  teethTry: "Escova, escova… Tem uma bolha na minha antena?"
+  teethEnd: "Poc! Meu sorriso ficou brilhando."
+  clothesTry: "Opa! Minha camiseta cobriu meus olhos."
+  clothesEnd: "Achei as mangas! Olha eu aqui."
+  breakfastTry: "Vou começar com uma mordidinha. Croc!"
+  breakfastEnd: "Um gole de água. Posso ir com calma."
+  tidyTry: "Lá vai a bola. Um brinquedo de cada vez."
+  tidyEnd: "Meu foguete pousou do ladinho dela!"
   restOffer: "Uma pausa ou um passinho?"
   readStep: "Ler este passo em voz alta"
   title: "Meu dia"
