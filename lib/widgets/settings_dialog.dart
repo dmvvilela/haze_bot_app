@@ -7,6 +7,7 @@ import '../i18n/strings.g.dart';
 import '../models/robot_config.dart';
 import '../services/haze_brain.dart';
 import 'feedback_settings.dart';
+import 'adult.dart';
 
 class SettingsDialog extends StatelessWidget {
   const SettingsDialog({super.key});
@@ -117,6 +118,11 @@ class SettingsDialog extends StatelessWidget {
                         context.read<RobotFaceCubit>().toggleSound(),
                   ),
                   const FeedbackSettings(),
+                  TextButton.icon(
+                    icon: const Icon(Icons.privacy_tip_outlined),
+                    label: Text(t.planner.privacy),
+                    onPressed: () => openAdultLink(context, privacyUrl),
+                  ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     secondary: const Icon(Icons.bedtime_off_outlined),
@@ -313,7 +319,11 @@ class SettingsDialog extends StatelessWidget {
         state.brainStatus == BrainStatus.unavailable) {
       actions.add(
         FilledButton.tonalIcon(
-          onPressed: cubit.grantAiConsent,
+          onPressed: () async {
+            if (await askAdult(context) && context.mounted) {
+              await cubit.grantAiConsent();
+            }
+          },
           icon: Icon(
             state.brainStatus == BrainStatus.unavailable
                 ? Icons.refresh

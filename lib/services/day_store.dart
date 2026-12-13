@@ -30,10 +30,7 @@ class DayStore {
       for (final task in DayTask.values) task.name,
       for (final card in cards.cards) card.id,
     };
-    var updated = plan.forDay(now);
-    if (!updated.steps.every(valid.contains)) {
-      updated = updated.plan(updated.steps.where(valid.contains));
-    }
+    final updated = plan.forDay(now).keepCards(valid);
     if (updated != plan) await save(updated);
   }
 

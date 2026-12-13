@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'adult_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:haze_bot_app/cubits/robot_face_cubit.dart';
 import 'package:haze_bot_app/i18n/strings.g.dart';
@@ -140,6 +141,7 @@ void main() {
       for (final leave in [false, true]) {
         await tester.longPress(find.byIcon(Icons.lock_outline_rounded));
         await settle(tester);
+        if (leave) await solveGate(tester);
         await tap(tester, find.text(leave ? t.family.exit : t.family.stay));
         expect(robot.inKidsMode, !leave);
       }
@@ -184,6 +186,7 @@ void main() {
       await settle(tester);
       await tester.longPress(find.byIcon(Icons.lock_outline_rounded));
       await settle(tester);
+      await solveGate(tester);
       await tap(tester, find.text(t.family.exit));
       expect(wake, isEmpty);
       await tester.pumpWidget(const SizedBox());

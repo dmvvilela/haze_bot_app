@@ -437,3 +437,48 @@ plus:
   free_detail: O rosto original, cores personalizadas, vozes, conversas, jogos e laboratórios continuam sendo seus.
   restore_detail: Restaure com a mesma conta Apple ou Google usada na compra. As compras não são transferidas entre lojas.
   keep_classic: Manter Clássico · Grátis
+
+planner:
+  name: Haze Family
+  title: Planejador semanal
+  headline: Cada dia tem seu ritmo
+  pitch: "Monte rotinas para dias de aula, fins de semana ou qualquer outro dia. Meu dia escolhe a rotina certa automaticamente a cada manhã."
+  sample: "Uma semana com o Haze"
+  school: Dias de aula
+  weekend: Fim de semana
+  defaultPlan: Rotina de sempre
+  normal: "Uma rotina diária, cartões pessoais, histórias e o Ursinho são grátis. Os visuais do Haze Plus são uma compra separada."
+  saved: "As rotinas ficam neste aparelho. Se você cancelar a assinatura, poderá continuar usando as rotinas salvas manualmente."
+  renewal: "A renovação é automática pelo preço exibido até o cancelamento. Gerencie ou cancele na conta da loja antes da renovação. Sem teste grátis."
+  monthly: Mensal
+  annual: Anual
+  perMonth: "$price por mês"
+  perYear: "$price por ano"
+  subscribe: "Assinar · $price"
+  manage: Gerenciar assinatura
+  active: O planejador semanal está ativo.
+  plan: Planejar a semana
+  unavailable: "Não foi possível carregar os preços. Tente de novo ou restaure uma compra."
+  restored: Sua assinatura do Haze Family foi restaurada.
+  absent: Nenhuma assinatura ativa do Haze Family nesta conta da loja.
+  pending: Aguardando a confirmação da assinatura pela loja.
+  days: [Segunda, Terça, Quarta, Quinta, Sexta, Sábado, Domingo]
+  useDefault: Usar rotina de sempre
+  hint: "Toque em um dia para mudar as figuras. Se a rotina de hoje já começou, ela continua como estava."
+  manual: "Escolha uma rotina salva para usar todos os dias. A troca automática precisa do Haze Family."
+  use: Usar como rotina de sempre
+  reused: A rotina de sempre foi atualizada.
+  terms: Termos de uso
+  privacy: Política de privacidade
+  linkError: Não foi possível abrir o link.
+  gate: Para adultos
+  question: "Peça a um adulto para resolver $a × $b."
+  answer: Resposta
+  confirm: Continuar
+  incorrect: Tente novamente com um adulto.
+  report: Denunciar uma resposta
+  reportDetail: "Envie ao desenvolvedor apenas o motivo escolhido. A mensagem, a resposta do Haze e os dados pessoais ficam neste aparelho."
+  reasons: [Sugestão perigosa, Linguagem inadequada, Resposta indelicada, Outra preocupação]
+  send: Enviar denúncia
+  sent: "Agradecemos. Recebemos sua denúncia."
+  sendError: "A denúncia não foi enviada. Confira a conexão e tente novamente."

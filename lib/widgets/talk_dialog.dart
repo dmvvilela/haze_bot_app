@@ -1,3 +1,4 @@
+import 'adult.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -16,7 +17,10 @@ String thinkingStatus(RobotFaceState state) => switch (state.brainStatus) {
 };
 
 /// Home and Lab both allow familiar messages before asking about a download.
-void sendToHaze(BuildContext context, TextEditingController controller) {
+Future<void> sendToHaze(
+  BuildContext context,
+  TextEditingController controller,
+) async {
   final text = controller.text.trim();
   final cubit = context.read<RobotFaceCubit>();
   if (text.isEmpty || cubit.state.isLoadingAI) return;
@@ -27,9 +31,10 @@ void sendToHaze(BuildContext context, TextEditingController controller) {
     cubit.talkToHaze(text);
   }
 
-  if (cubit.state.aiConsent == AiConsent.unknown &&
-      HazeTurn.interpret(text, cubit.state.config.language).localReply ==
-          null) {
+  final openChat =
+      HazeTurn.interpret(text, cubit.state.config.language).localReply == null;
+  if (openChat && (!await askAdult(context) || !context.mounted)) return;
+  if (openChat && cubit.state.aiConsent == AiConsent.unknown) {
     showDialog(
       context: context,
       barrierDismissible: false,

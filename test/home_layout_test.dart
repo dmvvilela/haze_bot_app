@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'adult_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:haze_bot_app/cubits/robot_face_cubit.dart';
 import 'package:haze_bot_app/i18n/strings.g.dart';
@@ -78,6 +79,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(robot.state.aiConsent, AiConsent.unknown);
+    await solveGate(tester);
+    await tester.tap(find.text(t.planner.confirm));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
     await tester.tap(find.text('Not now'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 350));

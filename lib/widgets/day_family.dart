@@ -1,9 +1,18 @@
 part of 'my_day.dart';
 
-enum _FamilyAction { plan, week }
+enum _FamilyAction { plan, week, family }
 
 class _DayEditor extends StatefulWidget {
-  const _DayEditor({required this.store, required this.language});
+  const _DayEditor({
+    required this.store,
+    required this.language,
+    this.initial,
+    this.weekday,
+    this.readOnly = false,
+  });
+  final List<String>? initial;
+  final int? weekday;
+  final bool readOnly;
   final DayStore store;
   final String language;
 
@@ -12,7 +21,7 @@ class _DayEditor extends StatefulWidget {
 }
 
 class _DayEditorState extends State<_DayEditor> {
-  late final _order = [...widget.store.plan.steps];
+  late final _order = [...widget.initial ?? widget.store.plan.usual];
 
   Future<void> _newCard() async {
     final card = await Navigator.push<BoardCard>(
@@ -36,7 +45,13 @@ class _DayEditorState extends State<_DayEditor> {
     final theme = Theme.of(context);
     final tasks = _steps(widget.store);
     return Scaffold(
-      appBar: AppBar(title: Text(copy.edit)),
+      appBar: AppBar(
+        title: Text(
+          widget.weekday == null
+              ? copy.edit
+              : t.planner.days[widget.weekday! - 1],
+        ),
+      ),
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
@@ -48,23 +63,41 @@ class _DayEditorState extends State<_DayEditor> {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
                     children: [
-                      Text(copy.instructions, style: theme.textTheme.bodyLarge),
-                      const SizedBox(height: 16),
-                      for (final item in tasks.values) ...[
-                        _PlanRow(
-                          step: item,
-                          position: _order.indexOf(item.id),
-                          toggle: () => setState(() {
-                            if (!_order.remove(item.id)) _order.add(item.id);
-                          }),
+                      if (!widget.readOnly)
+                        Text(
+                          copy.instructions,
+                          style: theme.textTheme.bodyLarge,
                         ),
-                        const SizedBox(height: 8),
-                      ],
-                      OutlinedButton.icon(
-                        onPressed: _newCard,
-                        icon: const Icon(Icons.add_photo_alternate_outlined),
-                        label: Text(copy.photo),
-                      ),
+                      if (widget.weekday != null && !widget.readOnly)
+                        TextButton(
+                          onPressed: () => Navigator.pop(context, <String>[]),
+                          child: Text(t.planner.useDefault),
+                        ),
+                      const SizedBox(height: 16),
+                      if (widget.readOnly)
+                        for (final id in _order)
+                          if (tasks[id] case final task?)
+                            ListTile(
+                              leading: task.draw(48),
+                              title: Text(task.label),
+                            ),
+                      if (!widget.readOnly)
+                        for (final item in tasks.values) ...[
+                          _PlanRow(
+                            step: item,
+                            position: _order.indexOf(item.id),
+                            toggle: () => setState(() {
+                              if (!_order.remove(item.id)) _order.add(item.id);
+                            }),
+                          ),
+                          const SizedBox(height: 8),
+                        ],
+                      if (!widget.readOnly)
+                        OutlinedButton.icon(
+                          onPressed: _newCard,
+                          icon: const Icon(Icons.add_photo_alternate_outlined),
+                          label: Text(copy.photo),
+                        ),
                     ],
                   ),
                 ),
@@ -74,7 +107,9 @@ class _DayEditorState extends State<_DayEditor> {
                     width: double.infinity,
                     child: FilledButton.icon(
                       icon: const Icon(Icons.check_rounded),
-                      label: Text(copy.savePlan),
+                      label: Text(
+                        widget.readOnly ? t.planner.use : copy.savePlan,
+                      ),
                       onPressed: _order.isEmpty
                           ? null
                           : () => Navigator.pop(context, _order),

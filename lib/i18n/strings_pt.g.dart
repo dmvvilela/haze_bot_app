@@ -53,6 +53,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$day$pt day = _Translations$day$pt._(_root);
 	@override late final _Translations$home$pt home = _Translations$home$pt._(_root);
 	@override late final _Translations$plus$pt plus = _Translations$plus$pt._(_root);
+	@override late final _Translations$planner$pt planner = _Translations$planner$pt._(_root);
 }
 
 // Path: app
@@ -550,6 +551,71 @@ class _Translations$plus$pt extends Translations$plus$en {
 	@override String get free_detail => 'O rosto original, cores personalizadas, vozes, conversas, jogos e laboratórios continuam sendo seus.';
 	@override String get restore_detail => 'Restaure com a mesma conta Apple ou Google usada na compra. As compras não são transferidas entre lojas.';
 	@override String get keep_classic => 'Manter Clássico · Grátis';
+}
+
+// Path: planner
+class _Translations$planner$pt extends Translations$planner$en {
+	_Translations$planner$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Haze Family';
+	@override String get title => 'Planejador semanal';
+	@override String get headline => 'Cada dia tem seu ritmo';
+	@override String get pitch => 'Monte rotinas para dias de aula, fins de semana ou qualquer outro dia. Meu dia escolhe a rotina certa automaticamente a cada manhã.';
+	@override String get sample => 'Uma semana com o Haze';
+	@override String get school => 'Dias de aula';
+	@override String get weekend => 'Fim de semana';
+	@override String get defaultPlan => 'Rotina de sempre';
+	@override String get normal => 'Uma rotina diária, cartões pessoais, histórias e o Ursinho são grátis. Os visuais do Haze Plus são uma compra separada.';
+	@override String get saved => 'As rotinas ficam neste aparelho. Se você cancelar a assinatura, poderá continuar usando as rotinas salvas manualmente.';
+	@override String get renewal => 'A renovação é automática pelo preço exibido até o cancelamento. Gerencie ou cancele na conta da loja antes da renovação. Sem teste grátis.';
+	@override String get monthly => 'Mensal';
+	@override String get annual => 'Anual';
+	@override String perMonth({required Object price}) => '${price} por mês';
+	@override String perYear({required Object price}) => '${price} por ano';
+	@override String subscribe({required Object price}) => 'Assinar · ${price}';
+	@override String get manage => 'Gerenciar assinatura';
+	@override String get active => 'O planejador semanal está ativo.';
+	@override String get plan => 'Planejar a semana';
+	@override String get unavailable => 'Não foi possível carregar os preços. Tente de novo ou restaure uma compra.';
+	@override String get restored => 'Sua assinatura do Haze Family foi restaurada.';
+	@override String get absent => 'Nenhuma assinatura ativa do Haze Family nesta conta da loja.';
+	@override String get pending => 'Aguardando a confirmação da assinatura pela loja.';
+	@override List<String> get days => [
+		'Segunda',
+		'Terça',
+		'Quarta',
+		'Quinta',
+		'Sexta',
+		'Sábado',
+		'Domingo',
+	];
+	@override String get useDefault => 'Usar rotina de sempre';
+	@override String get hint => 'Toque em um dia para mudar as figuras. Se a rotina de hoje já começou, ela continua como estava.';
+	@override String get manual => 'Escolha uma rotina salva para usar todos os dias. A troca automática precisa do Haze Family.';
+	@override String get use => 'Usar como rotina de sempre';
+	@override String get reused => 'A rotina de sempre foi atualizada.';
+	@override String get terms => 'Termos de uso';
+	@override String get privacy => 'Política de privacidade';
+	@override String get linkError => 'Não foi possível abrir o link.';
+	@override String get gate => 'Para adultos';
+	@override String question({required Object a, required Object b}) => 'Peça a um adulto para resolver ${a} × ${b}.';
+	@override String get answer => 'Resposta';
+	@override String get confirm => 'Continuar';
+	@override String get incorrect => 'Tente novamente com um adulto.';
+	@override String get report => 'Denunciar uma resposta';
+	@override String get reportDetail => 'Envie ao desenvolvedor apenas o motivo escolhido. A mensagem, a resposta do Haze e os dados pessoais ficam neste aparelho.';
+	@override List<String> get reasons => [
+		'Sugestão perigosa',
+		'Linguagem inadequada',
+		'Resposta indelicada',
+		'Outra preocupação',
+	];
+	@override String get send => 'Enviar denúncia';
+	@override String get sent => 'Agradecemos. Recebemos sua denúncia.';
+	@override String get sendError => 'A denúncia não foi enviada. Confira a conexão e tente novamente.';
 }
 
 // Path: lab.references
@@ -1147,6 +1213,58 @@ extension on TranslationsPt {
 			'plus.free_detail' => 'O rosto original, cores personalizadas, vozes, conversas, jogos e laboratórios continuam sendo seus.',
 			'plus.restore_detail' => 'Restaure com a mesma conta Apple ou Google usada na compra. As compras não são transferidas entre lojas.',
 			'plus.keep_classic' => 'Manter Clássico · Grátis',
+			'planner.name' => 'Haze Family',
+			'planner.title' => 'Planejador semanal',
+			'planner.headline' => 'Cada dia tem seu ritmo',
+			'planner.pitch' => 'Monte rotinas para dias de aula, fins de semana ou qualquer outro dia. Meu dia escolhe a rotina certa automaticamente a cada manhã.',
+			'planner.sample' => 'Uma semana com o Haze',
+			'planner.school' => 'Dias de aula',
+			'planner.weekend' => 'Fim de semana',
+			'planner.defaultPlan' => 'Rotina de sempre',
+			'planner.normal' => 'Uma rotina diária, cartões pessoais, histórias e o Ursinho são grátis. Os visuais do Haze Plus são uma compra separada.',
+			'planner.saved' => 'As rotinas ficam neste aparelho. Se você cancelar a assinatura, poderá continuar usando as rotinas salvas manualmente.',
+			'planner.renewal' => 'A renovação é automática pelo preço exibido até o cancelamento. Gerencie ou cancele na conta da loja antes da renovação. Sem teste grátis.',
+			'planner.monthly' => 'Mensal',
+			'planner.annual' => 'Anual',
+			'planner.perMonth' => ({required Object price}) => '${price} por mês',
+			'planner.perYear' => ({required Object price}) => '${price} por ano',
+			'planner.subscribe' => ({required Object price}) => 'Assinar · ${price}',
+			'planner.manage' => 'Gerenciar assinatura',
+			'planner.active' => 'O planejador semanal está ativo.',
+			'planner.plan' => 'Planejar a semana',
+			'planner.unavailable' => 'Não foi possível carregar os preços. Tente de novo ou restaure uma compra.',
+			'planner.restored' => 'Sua assinatura do Haze Family foi restaurada.',
+			'planner.absent' => 'Nenhuma assinatura ativa do Haze Family nesta conta da loja.',
+			'planner.pending' => 'Aguardando a confirmação da assinatura pela loja.',
+			'planner.days.0' => 'Segunda',
+			'planner.days.1' => 'Terça',
+			'planner.days.2' => 'Quarta',
+			'planner.days.3' => 'Quinta',
+			'planner.days.4' => 'Sexta',
+			'planner.days.5' => 'Sábado',
+			'planner.days.6' => 'Domingo',
+			'planner.useDefault' => 'Usar rotina de sempre',
+			'planner.hint' => 'Toque em um dia para mudar as figuras. Se a rotina de hoje já começou, ela continua como estava.',
+			'planner.manual' => 'Escolha uma rotina salva para usar todos os dias. A troca automática precisa do Haze Family.',
+			'planner.use' => 'Usar como rotina de sempre',
+			'planner.reused' => 'A rotina de sempre foi atualizada.',
+			'planner.terms' => 'Termos de uso',
+			'planner.privacy' => 'Política de privacidade',
+			'planner.linkError' => 'Não foi possível abrir o link.',
+			'planner.gate' => 'Para adultos',
+			'planner.question' => ({required Object a, required Object b}) => 'Peça a um adulto para resolver ${a} × ${b}.',
+			'planner.answer' => 'Resposta',
+			'planner.confirm' => 'Continuar',
+			'planner.incorrect' => 'Tente novamente com um adulto.',
+			'planner.report' => 'Denunciar uma resposta',
+			'planner.reportDetail' => 'Envie ao desenvolvedor apenas o motivo escolhido. A mensagem, a resposta do Haze e os dados pessoais ficam neste aparelho.',
+			'planner.reasons.0' => 'Sugestão perigosa',
+			'planner.reasons.1' => 'Linguagem inadequada',
+			'planner.reasons.2' => 'Resposta indelicada',
+			'planner.reasons.3' => 'Outra preocupação',
+			'planner.send' => 'Enviar denúncia',
+			'planner.sent' => 'Agradecemos. Recebemos sua denúncia.',
+			'planner.sendError' => 'A denúncia não foi enviada. Confira a conexão e tente novamente.',
 			_ => null,
 		};
 	}

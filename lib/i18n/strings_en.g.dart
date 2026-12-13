@@ -55,6 +55,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$day$en day = Translations$day$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$plus$en plus = Translations$plus$en.internal(_root);
+	late final Translations$planner$en planner = Translations$planner$en.internal(_root);
 }
 
 // Path: app
@@ -1215,6 +1216,155 @@ class Translations$plus$en {
 	String get keep_classic => 'Keep Classic · Free';
 }
 
+// Path: planner
+class Translations$planner$en {
+	Translations$planner$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Haze Family'
+	String get name => 'Haze Family';
+
+	/// en: 'Weekly planner'
+	String get title => 'Weekly planner';
+
+	/// en: 'A different rhythm for each day'
+	String get headline => 'A different rhythm for each day';
+
+	/// en: 'Set up school mornings, weekends or any day in between. My day picks the right routine automatically each morning.'
+	String get pitch => 'Set up school mornings, weekends or any day in between. My day picks the right routine automatically each morning.';
+
+	/// en: 'A week with Haze'
+	String get sample => 'A week with Haze';
+
+	/// en: 'School days'
+	String get school => 'School days';
+
+	/// en: 'Weekends'
+	String get weekend => 'Weekends';
+
+	/// en: 'Everyday routine'
+	String get defaultPlan => 'Everyday routine';
+
+	/// en: 'One daily routine, personal cards, stories and Teddy are free. Haze Plus looks are a separate purchase.'
+	String get normal => 'One daily routine, personal cards, stories and Teddy are free. Haze Plus looks are a separate purchase.';
+
+	/// en: 'Saved routines stay on this device. If you stop subscribing, you can still use them manually.'
+	String get saved => 'Saved routines stay on this device. If you stop subscribing, you can still use them manually.';
+
+	/// en: 'Renews automatically at the displayed price until canceled. Manage or cancel in your store account before renewal. No free trial.'
+	String get renewal => 'Renews automatically at the displayed price until canceled. Manage or cancel in your store account before renewal. No free trial.';
+
+	/// en: 'Monthly'
+	String get monthly => 'Monthly';
+
+	/// en: 'Annual'
+	String get annual => 'Annual';
+
+	/// en: '$price per month'
+	String perMonth({required Object price}) => '${price} per month';
+
+	/// en: '$price per year'
+	String perYear({required Object price}) => '${price} per year';
+
+	/// en: 'Subscribe · $price'
+	String subscribe({required Object price}) => 'Subscribe · ${price}';
+
+	/// en: 'Manage subscription'
+	String get manage => 'Manage subscription';
+
+	/// en: 'Your weekly planner is active.'
+	String get active => 'Your weekly planner is active.';
+
+	/// en: 'Plan the week'
+	String get plan => 'Plan the week';
+
+	/// en: 'We couldn't load subscription prices. Try again or restore a purchase.'
+	String get unavailable => 'We couldn\'t load subscription prices. Try again or restore a purchase.';
+
+	/// en: 'Your Family subscription is restored.'
+	String get restored => 'Your Family subscription is restored.';
+
+	/// en: 'No active Family subscription found on this store account.'
+	String get absent => 'No active Family subscription found on this store account.';
+
+	/// en: 'Waiting for the store to confirm your subscription.'
+	String get pending => 'Waiting for the store to confirm your subscription.';
+
+	List<String> get days => [
+		'Monday',
+		'Tuesday',
+		'Wednesday',
+		'Thursday',
+		'Friday',
+		'Saturday',
+		'Sunday',
+	];
+
+	/// en: 'Follow everyday routine'
+	String get useDefault => 'Follow everyday routine';
+
+	/// en: 'Choose a day to change its pictures. A routine already in progress stays the same for today.'
+	String get hint => 'Choose a day to change its pictures. A routine already in progress stays the same for today.';
+
+	/// en: 'Choose a saved routine to make it your everyday routine. Automatic changes need Haze Family.'
+	String get manual => 'Choose a saved routine to make it your everyday routine. Automatic changes need Haze Family.';
+
+	/// en: 'Use as everyday routine'
+	String get use => 'Use as everyday routine';
+
+	/// en: 'Your everyday routine has been updated.'
+	String get reused => 'Your everyday routine has been updated.';
+
+	/// en: 'Terms of use'
+	String get terms => 'Terms of use';
+
+	/// en: 'Privacy policy'
+	String get privacy => 'Privacy policy';
+
+	/// en: 'We couldn't open this link.'
+	String get linkError => 'We couldn\'t open this link.';
+
+	/// en: 'For grown-ups'
+	String get gate => 'For grown-ups';
+
+	/// en: 'Ask a grown-up to solve $a × $b.'
+	String question({required Object a, required Object b}) => 'Ask a grown-up to solve ${a} × ${b}.';
+
+	/// en: 'Answer'
+	String get answer => 'Answer';
+
+	/// en: 'Continue'
+	String get confirm => 'Continue';
+
+	/// en: 'Please try again with a grown-up.'
+	String get incorrect => 'Please try again with a grown-up.';
+
+	/// en: 'Report a reply'
+	String get report => 'Report a reply';
+
+	/// en: 'Send the developer only the reason you choose. Your message, Haze’s reply and personal details stay on this device.'
+	String get reportDetail => 'Send the developer only the reason you choose. Your message, Haze’s reply and personal details stay on this device.';
+
+	List<String> get reasons => [
+		'Unsafe suggestion',
+		'Inappropriate language',
+		'Unkind response',
+		'Other concern',
+	];
+
+	/// en: 'Send report'
+	String get send => 'Send report';
+
+	/// en: 'Thanks. Your report was received.'
+	String get sent => 'Thanks. Your report was received.';
+
+	/// en: 'Report not sent. Check your connection and try again.'
+	String get sendError => 'Report not sent. Check your connection and try again.';
+}
+
 // Path: lab.references
 class Translations$lab$references$en {
 	Translations$lab$references$en.internal(this._root);
@@ -1903,6 +2053,58 @@ extension on Translations {
 			'plus.free_detail' => 'The original face, custom colors, voices, conversations, games, and labs are all still yours.',
 			'plus.restore_detail' => 'Restore with the same Apple or Google account you used to buy. Purchases do not transfer between stores.',
 			'plus.keep_classic' => 'Keep Classic · Free',
+			'planner.name' => 'Haze Family',
+			'planner.title' => 'Weekly planner',
+			'planner.headline' => 'A different rhythm for each day',
+			'planner.pitch' => 'Set up school mornings, weekends or any day in between. My day picks the right routine automatically each morning.',
+			'planner.sample' => 'A week with Haze',
+			'planner.school' => 'School days',
+			'planner.weekend' => 'Weekends',
+			'planner.defaultPlan' => 'Everyday routine',
+			'planner.normal' => 'One daily routine, personal cards, stories and Teddy are free. Haze Plus looks are a separate purchase.',
+			'planner.saved' => 'Saved routines stay on this device. If you stop subscribing, you can still use them manually.',
+			'planner.renewal' => 'Renews automatically at the displayed price until canceled. Manage or cancel in your store account before renewal. No free trial.',
+			'planner.monthly' => 'Monthly',
+			'planner.annual' => 'Annual',
+			'planner.perMonth' => ({required Object price}) => '${price} per month',
+			'planner.perYear' => ({required Object price}) => '${price} per year',
+			'planner.subscribe' => ({required Object price}) => 'Subscribe · ${price}',
+			'planner.manage' => 'Manage subscription',
+			'planner.active' => 'Your weekly planner is active.',
+			'planner.plan' => 'Plan the week',
+			'planner.unavailable' => 'We couldn\'t load subscription prices. Try again or restore a purchase.',
+			'planner.restored' => 'Your Family subscription is restored.',
+			'planner.absent' => 'No active Family subscription found on this store account.',
+			'planner.pending' => 'Waiting for the store to confirm your subscription.',
+			'planner.days.0' => 'Monday',
+			'planner.days.1' => 'Tuesday',
+			'planner.days.2' => 'Wednesday',
+			'planner.days.3' => 'Thursday',
+			'planner.days.4' => 'Friday',
+			'planner.days.5' => 'Saturday',
+			'planner.days.6' => 'Sunday',
+			'planner.useDefault' => 'Follow everyday routine',
+			'planner.hint' => 'Choose a day to change its pictures. A routine already in progress stays the same for today.',
+			'planner.manual' => 'Choose a saved routine to make it your everyday routine. Automatic changes need Haze Family.',
+			'planner.use' => 'Use as everyday routine',
+			'planner.reused' => 'Your everyday routine has been updated.',
+			'planner.terms' => 'Terms of use',
+			'planner.privacy' => 'Privacy policy',
+			'planner.linkError' => 'We couldn\'t open this link.',
+			'planner.gate' => 'For grown-ups',
+			'planner.question' => ({required Object a, required Object b}) => 'Ask a grown-up to solve ${a} × ${b}.',
+			'planner.answer' => 'Answer',
+			'planner.confirm' => 'Continue',
+			'planner.incorrect' => 'Please try again with a grown-up.',
+			'planner.report' => 'Report a reply',
+			'planner.reportDetail' => 'Send the developer only the reason you choose. Your message, Haze’s reply and personal details stay on this device.',
+			'planner.reasons.0' => 'Unsafe suggestion',
+			'planner.reasons.1' => 'Inappropriate language',
+			'planner.reasons.2' => 'Unkind response',
+			'planner.reasons.3' => 'Other concern',
+			'planner.send' => 'Send report',
+			'planner.sent' => 'Thanks. Your report was received.',
+			'planner.sendError' => 'Report not sent. Check your connection and try again.',
 			_ => null,
 		};
 	}

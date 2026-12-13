@@ -1,8 +1,8 @@
 # Privacy Policy for Haze
 
-**Effective date: October 31, 2026**
+**Effective date: December 13, 2026**
 
-Haze is an expressive companion app. You can use it without creating a Haze account. Existing features remain free; Haze Plus is an optional one-time purchase of new face styles and accessories.
+Haze is an expressive companion app. You can use it without creating a Haze account. Cards, an everyday routine, check-ins, stories and Teddy are free. Haze Plus is an optional one-time purchase of face styles and accessories. Haze Family is a separate optional subscription for automatic weekly planning.
 
 ## Settings and conversations
 
@@ -20,6 +20,12 @@ The app keeps your routine and today's progress in the same private local storag
 
 You can skip a check-in. To keep a feeling or what helped, choose **Save for our week**, review the note and confirm. Anyone using Haze on this device can see it in **My day → Family → Our week**. There is one note per day. You can replace today's note or delete any note using its trash button. Haze keeps today and the previous six calendar days. It removes older notes when My Day next opens or refreshes. Haze does not upload these notes or send them to AI chat.
 
+Haze Family saves weekday plans only on this device, in the same private storage excluded from backups. Plans are not synced or sent to the billing provider. If access ends, automatic scheduling stops. Saved plans stay available for manual reuse. Deleting the app can erase these plans.
+
+## Reporting a reply
+
+You can report a concern about an AI reply. When you choose a reason and tap **Send report**, Haze sends only the selected category to danvilela.com. The report excludes your message, the reply, account identifiers, photos, notes and audio. We use these signals to review reply safety. Reports of the same category on the same UTC day share one private record with the date and category, set to expire after 30 days. Our hosting provider [Vercel](https://vercel.com/legal/privacy-policy) processes ordinary connection data such as your IP address to operate and protect this service.
+
 ## Stories with Haze
 
 Story choices stay on screen for the current story. Haze does not save them, add them to My Day or send them to AI chat. If you tap **Read aloud**, your device’s speech service reads the story text and choices.
@@ -30,7 +36,7 @@ Voice mimicry uses the microphone only with your permission. Captured audio is u
 
 ## Purchases
 
-When billing is enabled, Haze uses Apple or Google to process payments and RevenueCat to validate purchases, restore access, and report purchase performance. RevenueCat processes an automatically generated app user identifier, purchase history and receipts, entitlement status, and app/device information required by its purchase SDK. We do not send it your name, email address, chat text, or voice recordings.
+For Haze Plus and Haze Family, Haze uses Apple or Google to process payments and RevenueCat to validate purchases, restore access, and report purchase performance. RevenueCat processes an automatically generated app user identifier, purchase history and receipts, entitlement status, and app/device information required by its purchase SDK. We do not send it your name, email address, chat text, or voice recordings.
 
 Haze does not receive or store your payment card details. Your store account manages payments. Restore purchases using the same Apple or Google account that made the purchase. Purchase records may be retained as needed to provide restoration, prevent fraud, and meet applicable obligations.
 
@@ -44,7 +50,7 @@ For questions or requests concerning purchase-related data, contact us through t
 
 ## Children
 
-Store parental controls and purchase approvals apply to purchases. Haze Plus is optional; the existing app remains available without purchasing it.
+Store parental controls and purchase approvals apply to purchases. Kids mode hides purchases and open-ended AI chat. An adult question helps prevent accidental access to these features and leaving Kids mode. It does not verify age or replace supervision or device controls.
 
 ## Changes
 
@@ -54,9 +60,9 @@ We will update this page when our data practices change.
 
 # Política de Privacidade do Haze
 
-**Vigência: 31 de outubro de 2026**
+**Vigência: 13 de dezembro de 2026**
 
-Haze é um aplicativo de companhia expressiva. Você pode usá-lo sem criar uma conta no Haze. Os recursos existentes continuam grátis; Haze Plus é uma compra única e opcional de novos rostos e acessórios.
+Haze é um aplicativo de companhia expressiva. Você pode usá-lo sem criar uma conta no Haze. Cartões, rotina diária, registro de sentimentos, histórias e o ursinho são gratuitos. O Haze Plus é uma compra única e opcional de rostos e acessórios. O Haze Family é uma assinatura opcional e separada para o planejamento semanal automático.
 
 ## Configurações e conversas
 
@@ -74,6 +80,12 @@ O aplicativo guarda sua rotina e o progresso de hoje no mesmo espaço privado do
 
 Você pode pular a pergunta sobre como se sente. Para guardar um sentimento ou o que ajudou, toque em **Guardar na semana**, confira a anotação e confirme. Qualquer pessoa que usar o Haze neste aparelho poderá ver a anotação em **Meu dia → Família → Nossa semana**. Há uma anotação por dia. Você pode substituir a de hoje ou apagar qualquer uma pelo botão da lixeira. O Haze mantém o dia atual e os seis dias anteriores. As anotações mais antigas são apagadas na próxima vez que Meu dia for aberto ou atualizado. O Haze não envia essas anotações para servidores nem para a conversa com a IA.
 
+O Haze Family guarda os planos de cada dia da semana apenas neste aparelho, no mesmo espaço privado excluído dos backups. Os planos não são sincronizados nem enviados ao serviço de compras. Se o acesso terminar, a seleção automática para e você pode reutilizar manualmente os planos salvos. Desinstalar o aplicativo pode apagar esses planos.
+
+## Denúncia de uma resposta
+
+Você pode denunciar uma resposta da IA. Ao escolher um motivo e confirmar o envio, o Haze envia apenas a categoria selecionada para danvilela.com. A denúncia não inclui sua mensagem, a resposta, identificadores de conta, fotos, anotações ou áudio. Usamos esses sinais para avaliar a segurança das respostas. Denúncias da mesma categoria no mesmo dia em UTC compartilham um único registro privado com data e categoria, configurado para expirar após 30 dias. A [Vercel](https://vercel.com/legal/privacy-policy), que hospeda o serviço, processa dados comuns de conexão, como seu endereço IP, para operar e proteger o serviço.
+
 ## Histórias com o Haze
 
 As escolhas da história só valem enquanto ela está aberta. O Haze não guarda essas escolhas, não as inclui em Meu dia e não as envia para a conversa com a IA. Se você tocar em **Ouvir**, o serviço de voz do aparelho lê o texto e as opções da história.
@@ -84,7 +96,7 @@ A imitação de voz usa o microfone somente com sua permissão. O áudio captura
 
 ## Compras
 
-Quando as compras estão habilitadas, o Haze usa Apple ou Google para processar pagamentos e RevenueCat para validar compras, restaurar acesso e acompanhar o desempenho das compras. A RevenueCat processa um identificador de usuário gerado automaticamente, histórico e comprovantes de compras, estado de acesso e informações do aplicativo/dispositivo necessárias ao seu SDK de compras. Não enviamos seu nome, e-mail, conversas ou gravações de voz.
+Para o Haze Plus e o Haze Family, o Haze usa Apple ou Google para processar pagamentos e RevenueCat para validar compras, restaurar acesso e acompanhar o desempenho das compras. A RevenueCat processa um identificador de usuário gerado automaticamente, histórico e comprovantes de compras, estado de acesso e informações do aplicativo/dispositivo necessárias ao seu SDK de compras. Não enviamos seu nome, e-mail, conversas ou gravações de voz.
 
 O Haze não recebe nem armazena os dados do seu cartão. Sua conta da loja gerencia os pagamentos. Restaure as compras com a mesma conta Apple ou Google usada na compra. Registros de compras podem ser mantidos conforme necessário para restaurar acesso, prevenir fraude e atender às obrigações aplicáveis.
 
@@ -98,7 +110,7 @@ Para dúvidas ou solicitações sobre dados de compras, entre em contato pelo [r
 
 ## Crianças
 
-Os controles parentais e as aprovações de compra da loja se aplicam. O Haze Plus é opcional; o aplicativo existente continua disponível sem a compra.
+Os controles parentais e as aprovações de compra da loja se aplicam. O modo infantil oculta compras e a conversa livre com IA. Uma pergunta para adultos ajuda a evitar o acesso acidental a esses recursos e a saída do modo infantil. Ela não verifica a idade nem substitui a supervisão ou os controles do aparelho.
 
 ## Alterações
 

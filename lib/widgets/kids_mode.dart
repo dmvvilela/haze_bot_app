@@ -13,6 +13,7 @@ import '../models/feeling_story.dart';
 import '../models/robot_config.dart';
 import '../theme/haze_theme.dart';
 import 'board_picture.dart';
+import 'adult.dart';
 import 'communication_board.dart';
 import 'day_scene.dart';
 import 'feedback_settings.dart';
@@ -126,23 +127,9 @@ class KidsHome extends StatelessWidget {
   const KidsHome({super.key});
 
   Future<void> _leave(BuildContext context) async {
-    final exit = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(t.family.leave),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(t.family.stay),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(t.family.exit),
-          ),
-        ],
-      ),
-    );
-    if (exit == true && context.mounted) Navigator.pop(context);
+    if (await askAdult(context, leaving: true) && context.mounted) {
+      Navigator.pop(context);
+    }
   }
 
   @override

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'family_access.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
@@ -25,6 +26,7 @@ class RevenueCatPlusStore implements HazePlusStore {
   static const entitlementId = 'haze_plus';
   static const productId = 'haze_plus_lifetime';
   final _changes = StreamController<bool>.broadcast();
+  FamilyAccess? family;
   bool _ready = false;
   bool _disposed = false;
   StoreProduct? _product;
@@ -43,7 +45,9 @@ class RevenueCatPlusStore implements HazePlusStore {
   }
 
   void _updated(CustomerInfo info) {
-    if (!_disposed) _changes.add(hasPlus(info));
+    if (_disposed) return;
+    family?.update(FamilyGrant.fromInfo(info));
+    _changes.add(hasPlus(info));
   }
 
   @override
@@ -71,6 +75,7 @@ class RevenueCatPlusStore implements HazePlusStore {
     );
     if (_disposed) return;
     _ready = true;
+    family?.ready = true;
     Purchases.addCustomerInfoUpdateListener(_updated);
   }
 
@@ -82,7 +87,9 @@ class RevenueCatPlusStore implements HazePlusStore {
   Future<bool> ownsPlus({bool refresh = false}) async {
     _requireReady();
     if (refresh) await Purchases.invalidateCustomerInfoCache();
-    return hasPlus(await Purchases.getCustomerInfo());
+    final info = await Purchases.getCustomerInfo();
+    family?.update(FamilyGrant.fromInfo(info));
+    return hasPlus(info);
   }
 
   @override
@@ -127,7 +134,9 @@ class RevenueCatPlusStore implements HazePlusStore {
   @override
   Future<bool> restore() async {
     _requireReady();
-    return hasPlus(await Purchases.restorePurchases());
+    final info = await Purchases.restorePurchases();
+    family?.update(FamilyGrant.fromInfo(info));
+    return hasPlus(info);
   }
 
   @override

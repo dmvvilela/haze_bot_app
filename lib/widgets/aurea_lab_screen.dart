@@ -1,3 +1,4 @@
+import 'adult.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -56,6 +57,7 @@ class _AureaLabScreenState extends State<AureaLabScreen>
   static final _projectUrl = Uri.parse('https://aureasystem.com');
 
   Future<void> _openProject() async {
+    if (!await askAdult(context) || !mounted) return;
     try {
       if (await launchUrl(_projectUrl, mode: LaunchMode.externalApplication)) {
         return;

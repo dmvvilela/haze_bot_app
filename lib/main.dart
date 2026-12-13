@@ -15,6 +15,8 @@ import 'widgets/robot_face_widget.dart';
 import 'widgets/color_picker_dialog.dart';
 import 'widgets/communication_board.dart';
 import 'widgets/my_day.dart';
+import 'widgets/adult.dart';
+import 'widgets/report_reply.dart';
 import 'widgets/kids_mode.dart';
 import 'widgets/settings_dialog.dart';
 import 'widgets/haze_plus_screen.dart';
@@ -64,7 +66,7 @@ class HazeBotApp extends StatelessWidget {
   }
 }
 
-enum _MenuAction { lab, say, colors, theme, settings, plus }
+enum _MenuAction { lab, say, colors, theme, settings, plus, family, report }
 
 PopupMenuItem<_MenuAction> _menuItem(
   _MenuAction action,
@@ -320,18 +322,24 @@ class RobotFaceScreen extends StatelessWidget {
   ) => PopupMenuButton<_MenuAction>(
     tooltip: t.home.more,
     icon: const Icon(Icons.more_vert),
-    onSelected: (action) {
+    onSelected: (action) async {
       final cubit = context.read<RobotFaceCubit>();
       switch (action) {
         case _MenuAction.lab:
           _showLab(context);
+        case _MenuAction.report:
+          await reportReply(context);
+        case _MenuAction.family:
+          await openFamilySettings(context);
         case _MenuAction.say:
+          if (!await askAdult(context) || !context.mounted) return;
           _withAiConsent(context, cubit.getAIResponse);
         case _MenuAction.colors:
           _showColorPicker(context);
         case _MenuAction.theme:
           cubit.toggleTheme();
         case _MenuAction.plus:
+          if (!await askAdult(context) || !context.mounted) return;
           Navigator.of(context).push(
             MaterialPageRoute(
               builder: (_) => Theme(
@@ -348,6 +356,11 @@ class RobotFaceScreen extends StatelessWidget {
       _menuItem(_MenuAction.say, Icons.smart_toy, t.home.say),
       _menuItem(_MenuAction.lab, Icons.science_outlined, t.lab.title),
       const PopupMenuDivider(),
+      _menuItem(
+        _MenuAction.family,
+        Icons.calendar_month_outlined,
+        t.planner.name,
+      ),
       _menuItem(_MenuAction.plus, Icons.auto_awesome_outlined, t.plus.title),
       _menuItem(_MenuAction.colors, Icons.palette_outlined, t.home.colors),
       _menuItem(
@@ -357,6 +370,7 @@ class RobotFaceScreen extends StatelessWidget {
             : Icons.dark_mode_outlined,
         state.config.isDarkTheme ? t.home.light : t.home.dark,
       ),
+      _menuItem(_MenuAction.report, Icons.flag_outlined, t.planner.report),
       _menuItem(_MenuAction.settings, Icons.settings_outlined, t.ui.settings),
     ],
   );
@@ -413,7 +427,12 @@ class RobotFaceScreen extends StatelessWidget {
             spacing: 4,
             children: [
               TextButton.icon(
-                onPressed: cubit.toggleMimic,
+                onPressed: () async {
+                  if (state.mimicStatus == MimicStatus.listening ||
+                      await askAdult(context)) {
+                    if (context.mounted) await cubit.toggleMimic();
+                  }
+                },
                 icon: Icon(
                   state.mimicStatus == MimicStatus.listening
                       ? Icons.stop_circle_outlined

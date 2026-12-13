@@ -2,6 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../test/adult_helper.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -108,6 +109,7 @@ void main() {
     await back();
     await tester.longPress(find.text(t.family.adults));
     await settle();
+    await solveGate(tester);
     await tap(find.text(t.family.exit));
     expect(await WakelockPlus.enabled, isFalse);
     expect(find.text(t.family.kids), findsOneWidget);

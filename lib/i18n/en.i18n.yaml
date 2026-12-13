@@ -437,3 +437,48 @@ plus:
   free_detail: The original face, custom colors, voices, conversations, games, and labs are all still yours.
   restore_detail: Restore with the same Apple or Google account you used to buy. Purchases do not transfer between stores.
   keep_classic: Keep Classic · Free
+
+planner:
+  name: Haze Family
+  title: Weekly planner
+  headline: A different rhythm for each day
+  pitch: "Set up school mornings, weekends or any day in between. My day picks the right routine automatically each morning."
+  sample: "A week with Haze"
+  school: School days
+  weekend: Weekends
+  defaultPlan: Everyday routine
+  normal: "One daily routine, personal cards, stories and Teddy are free. Haze Plus looks are a separate purchase."
+  saved: "Saved routines stay on this device. If you stop subscribing, you can still use them manually."
+  renewal: "Renews automatically at the displayed price until canceled. Manage or cancel in your store account before renewal. No free trial."
+  monthly: Monthly
+  annual: Annual
+  perMonth: "$price per month"
+  perYear: "$price per year"
+  subscribe: "Subscribe · $price"
+  manage: Manage subscription
+  active: Your weekly planner is active.
+  plan: Plan the week
+  unavailable: "We couldn't load subscription prices. Try again or restore a purchase."
+  restored: Your Family subscription is restored.
+  absent: No active Family subscription found on this store account.
+  pending: Waiting for the store to confirm your subscription.
+  days: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+  useDefault: Follow everyday routine
+  hint: "Choose a day to change its pictures. A routine already in progress stays the same for today."
+  manual: "Choose a saved routine to make it your everyday routine. Automatic changes need Haze Family."
+  use: Use as everyday routine
+  reused: Your everyday routine has been updated.
+  terms: Terms of use
+  privacy: Privacy policy
+  linkError: We couldn't open this link.
+  gate: For grown-ups
+  question: "Ask a grown-up to solve $a × $b."
+  answer: Answer
+  confirm: Continue
+  incorrect: Please try again with a grown-up.
+  report: Report a reply
+  reportDetail: "Send the developer only the reason you choose. Your message, Haze’s reply and personal details stay on this device."
+  reasons: [Unsafe suggestion, Inappropriate language, Unkind response, Other concern]
+  send: Send report
+  sent: "Thanks. Your report was received."
+  sendError: "Report not sent. Check your connection and try again."

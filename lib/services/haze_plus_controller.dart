@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/haze_look.dart';
 import 'haze_plus_store.dart';
+import 'family_access.dart';
 
 enum PlusMessage {
   unavailable,
@@ -28,8 +29,13 @@ class HazePlusController extends ChangeNotifier with WidgetsBindingObserver {
   PlusOffer? offer;
   PlusMessage? message;
 
-  HazePlusController({HazePlusStore? store})
-    : _store = store ?? RevenueCatPlusStore();
+  final FamilyAccess family;
+
+  HazePlusController({HazePlusStore? store, FamilyAccess? family})
+    : _store = store ?? RevenueCatPlusStore(),
+      family = family ?? FamilyAccess() {
+    if (_store is RevenueCatPlusStore) _store.family = this.family;
+  }
 
   bool get ownsPlus => _owned;
   bool get busy => _busy;
@@ -190,6 +196,7 @@ class HazePlusController extends ChangeNotifier with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _subscription?.cancel();
     _store.dispose();
+    family.dispose();
     super.dispose();
   }
 }

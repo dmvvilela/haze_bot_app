@@ -11,6 +11,9 @@ import '../models/board_card.dart';
 import '../models/board_word.dart';
 import '../models/day_plan.dart';
 import '../services/day_store.dart';
+import '../services/family_access.dart';
+import 'family_screen.dart';
+import 'adult.dart';
 import '../services/haze_brain.dart';
 import '../services/sound_service.dart';
 import '../theme/haze_theme.dart';
@@ -22,7 +25,49 @@ import 'day_scene.dart';
 import 'haze_face.dart';
 
 part 'day_family.dart';
+part 'weekly_planner.dart';
 part 'day_tiles.dart';
+
+Future<void> openFamilySettings(BuildContext context, {DayStore? store}) async {
+  final robot = context.read<RobotFaceCubit>();
+  if (robot.inKidsMode || !await askAdult(context) || !context.mounted) return;
+  robot.enterBoard();
+  try {
+    final data = store ?? await DayStore.open();
+    if (!context.mounted) return;
+    final nav = Navigator.of(context);
+    final theme = Theme.of(context);
+    final plan = await nav.push<bool>(
+      MaterialPageRoute(
+        builder: (_) => Theme(
+          data: theme,
+          child: FamilyScreen(
+            plus: robot.plus,
+            hasSavedPlans: data.plan.schedule.isNotEmpty,
+          ),
+        ),
+      ),
+    );
+    if (plan == true && context.mounted) {
+      await nav.push<void>(
+        MaterialPageRoute(
+          builder: (_) => Theme(
+            data: theme,
+            child: _Planner(
+              store: data,
+              access: robot.plus.family,
+              language: robot.state.config.language,
+            ),
+          ),
+        ),
+      );
+    }
+  } catch (_) {
+    if (context.mounted) _error(context);
+  } finally {
+    robot.leaveBoard();
+  }
+}
 
 Future<void> openMyDay(BuildContext context) async {
   FocusScope.of(context).unfocus();
@@ -58,6 +103,18 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
   bool _loading = true;
   bool _saving = false;
   Timer? _midnight;
+  late final FamilyAccess _family;
+  bool _inFamily = false;
+  void _accessChanged() {
+    if (mounted &&
+        !_inFamily &&
+        _store != null &&
+        !_saving &&
+        !_loading &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      _refresh();
+    }
+  }
 
   // These choices live only on this screen. Nothing about the check-in
   // enters the daily progress record, the conversation or the assistant.
@@ -74,12 +131,15 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    _family = context.read<RobotFaceCubit>().plus.family
+      ..addListener(_accessChanged);
     WidgetsBinding.instance.addObserver(this);
     _open();
   }
 
   @override
   void dispose() {
+    _family.removeListener(_accessChanged);
     _midnight?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -89,6 +149,9 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     setState(() => _loading = true);
     try {
       _store = await widget.openStore();
+      if (!mounted) return;
+      final chosen = _plan.selectDay(_family.subscribed);
+      if (chosen != _plan) await _store!.save(chosen);
       if (mounted) {
         _pictures = _steps(_store!);
         _schedule();
@@ -153,11 +216,13 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
       await store.refresh(DateTime.now());
       if (!mounted) return;
       _pictures = _steps(store);
+      final chosen = store.plan.selectDay(_family.subscribed);
       if (previous != store.plan.date) {
+        if (chosen != store.plan) await store.save(chosen);
         _clearMoment();
         return;
       }
-      final updated = edit(store.plan);
+      final updated = edit(chosen).selectDay(_family.subscribed);
       if (updated != store.plan) await store.save(updated);
       if (mounted) after?.call();
     } catch (_) {
@@ -345,13 +410,29 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
                       child: Text(t.day.edit),
                     ),
                     PopupMenuItem(
+                      value: _FamilyAction.family,
+                      child: Text(t.planner.name),
+                    ),
+                    PopupMenuItem(
                       value: _FamilyAction.week,
                       child: Text(t.day.week),
                     ),
                   ],
-                  onSelected: (value) => value == _FamilyAction.plan
-                      ? _editPlan(context)
-                      : _week(context),
+                  onSelected: (value) async {
+                    if (value == _FamilyAction.family) {
+                      _inFamily = true;
+                      try {
+                        await openFamilySettings(context, store: _store);
+                      } finally {
+                        _inFamily = false;
+                      }
+                      if (mounted) await _refresh();
+                    } else if (value == _FamilyAction.plan) {
+                      await _editPlan(context);
+                    } else {
+                      await _week(context);
+                    }
+                  },
                 ),
             ],
           ),

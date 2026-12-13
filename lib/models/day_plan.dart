@@ -42,18 +42,24 @@ class DayPlan {
   DayPlan._({
     required this.date,
     required this.steps,
+    List<String>? usual,
+    this.schedule = const {},
     this.done = const [],
     this.current,
     this.started = false,
     this.paused = false,
     this.notes = const {},
-  });
+  }) : usual = usual ?? steps;
 
   factory DayPlan.initial(DateTime now) =>
       DayPlan._(date: dayKey(now), steps: const ['shoes', 'bag']);
 
   final DateTime date;
   final List<String> steps;
+
+  /// The free everyday plan is separate from today's selection.
+  final List<String> usual;
+  final Map<int, List<String>> schedule;
   final List<String> done;
   final String? current;
   final bool started;
@@ -73,7 +79,12 @@ class DayPlan {
   DayPlan forDay(DateTime now) {
     final today = dayKey(now);
     if (today == date) return this;
-    return DayPlan._(date: today, steps: steps, notes: _week(notes, today));
+    return DayPlan._(
+      date: today,
+      steps: usual,
+      schedule: schedule,
+      notes: _week(notes, today),
+    );
   }
 
   static Map<DateTime, DayNote> _week(
@@ -89,10 +100,62 @@ class DayPlan {
   );
 
   DayPlan plan(Iterable<String> ids) {
-    final order = ids.toSet();
+    final next = List<String>.unmodifiable(ids.toSet());
+    return _withSteps(next, baseline: next);
+  }
+
+  /// A renewal, refund or delayed receipt must never reset a child's progress.
+  DayPlan selectDay(bool enabled) {
+    if (started) return this;
+    final selected = enabled ? schedule[date.weekday] ?? usual : usual;
+    if (steps.length == selected.length &&
+        !steps.asMap().entries.any((e) => e.value != selected[e.key])) {
+      return this;
+    }
+    return _withSteps(selected);
+  }
+
+  DayPlan scheduleDays(Iterable<int> weekdays, Iterable<String> ids) {
+    final next = Map.of(schedule);
+    final order = List<String>.unmodifiable(ids.toSet());
+    for (final day in weekdays) {
+      if (day < 1 || day > 7) throw const FormatException('Invalid weekday');
+      if (order.isEmpty) {
+        next.remove(day);
+      } else {
+        next[day] = order;
+      }
+    }
+    return _withSteps(steps, week: Map.unmodifiable(next));
+  }
+
+  DayPlan keepCards(Set<String> valid) {
+    if (steps.every(valid.contains) &&
+        usual.every(valid.contains) &&
+        schedule.values.every((row) => row.every(valid.contains))) {
+      return this;
+    }
+    List<String> clean(List<String> row) =>
+        List.unmodifiable(row.where(valid.contains));
+    final week = schedule.map((day, row) => MapEntry(day, clean(row)))
+      ..removeWhere((_, row) => row.isEmpty);
+    return _withSteps(
+      clean(steps),
+      baseline: clean(usual),
+      week: Map.unmodifiable(week),
+    );
+  }
+
+  DayPlan _withSteps(
+    List<String> order, {
+    List<String>? baseline,
+    Map<int, List<String>>? week,
+  }) {
     return DayPlan._(
       date: date,
-      steps: List.unmodifiable(order),
+      steps: order,
+      usual: baseline ?? usual,
+      schedule: week ?? schedule,
       done: List.unmodifiable(done.where(order.contains)),
       current: order.contains(current) ? current : null,
       started: started,
@@ -108,6 +171,8 @@ class DayPlan {
   }) => DayPlan._(
     date: date,
     steps: steps,
+    usual: usual,
+    schedule: schedule,
     done: completed ?? done,
     current: task,
     started: true,
@@ -142,6 +207,8 @@ class DayPlan {
     return DayPlan._(
       date: date,
       steps: steps,
+      usual: usual,
+      schedule: schedule,
       done: done,
       current: current,
       started: started,
@@ -153,6 +220,8 @@ class DayPlan {
   Map<String, dynamic> toJson() => {
     'date': date.toIso8601String(),
     'steps': steps,
+    'usual': usual,
+    'schedule': {for (final e in schedule.entries) e.key.toString(): e.value},
     'done': done,
     'current': current,
     'started': started,
@@ -165,9 +234,23 @@ class DayPlan {
   factory DayPlan.fromJson(Map<String, dynamic> data) {
     final date = DateTime.parse(data['date']);
     final steps = List<String>.unmodifiable(data['steps']);
+    final usual = List<String>.unmodifiable(data['usual'] ?? steps);
+    final schedule = <int, List<String>>{};
+    for (final e in (data['schedule'] as Map<String, dynamic>? ?? {}).entries) {
+      final day = int.parse(e.key);
+      final row = List<String>.unmodifiable(e.value);
+      if (day < 1 ||
+          day > 7 ||
+          row.isEmpty ||
+          row.toSet().length != row.length) {
+        throw const FormatException('Invalid weekly plan');
+      }
+      schedule[day] = row;
+    }
     final done = List<String>.unmodifiable(data['done']);
     final current = data['current'] as String?;
-    if (steps.toSet().length != steps.length ||
+    if (usual.toSet().length != usual.length ||
+        steps.toSet().length != steps.length ||
         done.toSet().length != done.length ||
         !done.every(steps.contains) ||
         current != null &&
@@ -179,6 +262,8 @@ class DayPlan {
       steps: steps,
       done: done,
       current: current,
+      usual: usual,
+      schedule: Map.unmodifiable(schedule),
       started: data['started'] as bool,
       paused: data['paused'] as bool,
       notes: _week({

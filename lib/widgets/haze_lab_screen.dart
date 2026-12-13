@@ -1,3 +1,4 @@
+import 'report_reply.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -103,6 +104,12 @@ class _HazeLabScreenState extends State<HazeLabScreen> {
                       ),
                     ),
               actions: [
+                if (cubit.state.aiMessage.isNotEmpty)
+                  IconButton(
+                    tooltip: t.planner.report,
+                    icon: const Icon(Icons.flag_outlined),
+                    onPressed: () => reportReply(context),
+                  ),
                 if (_free)
                   IconButton(
                     icon: Icon(
