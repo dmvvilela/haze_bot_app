@@ -1,0 +1,34 @@
+{
+  "build": "3.0.0 (8)",
+  "device": "iPhone 16 Pro Max",
+  "distribution": "TestFlight internal",
+  "installedOverBuild": 7,
+  "product": "haze_family_monthly",
+  "storePriceMonthlyBRL": "14.90",
+  "storePriceAnnualBRL": "119.90",
+  "purchaseConfirmedAtUTC": "2026-12-13T06:13:19+00:00",
+  "noChargeNoticeSeen": true,
+  "revenueCat": {
+    "environment": "sandbox",
+    "store": "app_store",
+    "status": "active",
+    "product_id": "prodb6994a5e8e",
+    "gives_access": true
+  },
+  "entitlement": "haze_family",
+  "checks": {
+    "purchaseUnlocked": true,
+    "weeklyPlannerOpened": true,
+    "explicitRestore": "Your Family subscription is restored.",
+    "activeAfterProcessRestart": true,
+    "appDataCleared": false,
+    "cleanInstallRestoreTested": false
+  },
+  "localEvidence": [
+    "build/haze-family-proof/apple-offer.png",
+    "build/haze-family-proof/apple-active.png",
+    "build/haze-family-proof/apple-restored.png",
+    "build/haze-family-proof/apple-relaunched.png",
+    "build/haze-family-proof/apple-planner.png"
+  ]
+}
