@@ -1,0 +1,42 @@
+{
+  "verifiedOn": "2026-12-13",
+  "entitlement": "haze_family",
+  "revenueCatProject": "d9d7200f",
+  "revenueCatEntitlement": "entl17b48270bb",
+  "revenueCatProducts": {
+    "haze_family_monthly": "prodb6994a5e8e",
+    "haze_family:monthly": "prodc688d1123a",
+    "haze_family:annual": "proddaf37ab990",
+    "haze_family_annual": "prode8ee0dbaa8"
+  },
+  "apple": {
+    "appId": "6747320369",
+    "subscriptionGroup": "22698607",
+    "monthly": "6846630728",
+    "annual": "6846630733",
+    "territoriesPerPeriod": 175,
+    "state": "READY_TO_SUBMIT"
+  },
+  "google": {
+    "package": "com.d2vsolutions.haze_bot_app",
+    "product": "haze_family",
+    "basePlans": [
+      "monthly",
+      "annual"
+    ],
+    "regionsPerPeriod": 174,
+    "state": "ACTIVE"
+  },
+  "prices": {
+    "monthly": {
+      "USD": "3.99",
+      "BRL": "14.90"
+    },
+    "annual": {
+      "USD": "29.99",
+      "BRL": "119.90"
+    }
+  },
+  "freeTrial": false,
+  "separateLifetimeProduct": "haze_plus_lifetime"
+}

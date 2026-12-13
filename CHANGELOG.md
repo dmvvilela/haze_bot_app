@@ -5,6 +5,17 @@ All notable changes to Haze Bot are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - Private testing
+
+- Build picture routines, add personal communication cards and save optional check-ins locally.
+- Explore illustrated stories, Teddy, quiet play and a tablet-friendly Kids mode.
+- Haze Family adds automatic weekday plans. Previously saved plans stay available manually if a subscription ends.
+- Adult questions protect purchases, open-ended chat and leaving Kids mode. A report sends only a chosen concern category.
+
+## [2.3.0] - 2026-11-01
+
+- Added Haze Plus as an optional lifetime purchase for face styles and accessories.
+
 ## [2.2.0] - 2026-09-28
 
 ### Added

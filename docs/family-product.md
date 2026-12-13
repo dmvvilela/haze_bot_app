@@ -19,8 +19,8 @@ They can still use their personal cards, ask for help and finish steps.
 The card and routine editors, family notes, scoring, chat and store stay
 out of this menu. Haze skips timer chimes during the handoff.
 
-Hold the lock button on the four-picture menu and confirm to return to Haze.
-This helps with accidental exits. Anyone can do it. For device-level
+Hold the lock button on the four-picture menu and answer the adult question to return to Haze.
+The question helps prevent accidental exits. It cannot verify age. For device-level
 restrictions, set up [Guided Access](https://support.apple.com/en-ie/111795)
 and start it while Haze is open. Restarting Haze starts a regular session.
 
@@ -175,24 +175,31 @@ reminders and ask the child whether they had a say and want to use Haze
 again. Fewer reminders alone cannot establish success. A child doing a
 familiar routine without opening the app can be a win.
 
-## Why a parent would subscribe
+## Haze Family weekly planner
 
-Subscriptions should fund ongoing help as family life changes. Test a
-parent-only offer for adapting routines across school days, weekends, and
-new situations, with fresh picture sets and optional shared reviews.
-Keep communication, asking for help, and a complete first routine usable
-for free. Preserve access to family-created words, pictures, and routines
-if a subscription ends.
+Open **More → Haze Family** on Home or **My day → Family → Haze Family**.
+Answer the adult question to see the monthly and annual plans, restore
+purchases, manage subscriptions or open the planner.
 
-The proposed family subscription is separate from the existing
-[Haze Plus cosmetics purchase](haze-plus-setup.md). There is no subscription
-migration in My Day. Pricing, billing periods, and the paid feature mix are open.
-Keep offers out of the child's experience, especially during a difficult moment.
+One everyday routine, all personal communication cards, check-ins, notes,
+stories, Teddy and Kids mode stay free. [Haze Plus](haze-plus-setup.md)
+remains a separate one-time purchase for looks.
+
+With Family, choose **Plan the week**, select a weekday, then tap pictures in
+the order you want. Use **Follow everyday routine** to remove an override.
+My day selects the matching plan by local calendar day. Once the child has
+started, a purchase, renewal or expiration cannot replace today's steps.
+Saved plans stay on this device. If Family ends, open the weekly planner,
+choose a saved day and select **Use as everyday routine** to reuse it for free.
+Restoring access does not transfer plans between devices.
+
+The planner has no streaks, missed-task alerts, automatic reports or rewards
+for compliance. Keep offers out of the child's experience, especially during
+a difficult moment.
 
 ## Parent-facing copy to test
 
-Use these drafts once the routine experience is available. Test them with
-families before making claims about results.
+Test these drafts with families before making claims about results.
 
 | | English | Português do Brasil |
 | --- | --- | --- |

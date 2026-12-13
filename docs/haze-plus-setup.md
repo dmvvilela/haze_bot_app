@@ -8,6 +8,20 @@ rig. Preview does not change the saved look. Ownership is obtained from
 RevenueCat's verified customer information; SharedPreferences stores only the
 selected cosmetic IDs.
 
+## Haze Family in version 3.0
+
+The weekly planner uses a separate `haze_family` entitlement. See
+[Family plans](family-product.md#haze-family-weekly-planner) and
+[store identifiers and prices](../release/products/haze-family/catalog.json).
+Both products use the same RevenueCat configuration and customer updates.
+Plus requires a permanent lifetime product. Family requires a matching
+subscription with an active period and an unexpired end date. The app reads
+localized prices from the store. No free trial is configured.
+
+When building releases, provide the existing public RevenueCat keys using
+`--dart-define-from-file=release/haze-plus-public.json`. Run Flutter's normal
+release dependency resolution to exclude test-only native plugins.
+
 ## Billing identities
 
 | Item | Value |
