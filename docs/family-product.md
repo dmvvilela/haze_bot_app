@@ -15,6 +15,26 @@ hear the step by tapping its speaker, change steps, or pause and come back.
 Help opens the [communication board](../lib/widgets/communication_board.dart)
 with a request ready to show. **Say it** is always voluntary.
 
+### Do it with Haze
+
+Choose **Put on shoes → Show me**. Haze tries one shoe, gets stuck on
+the strap and shows the same Help picture the child can use. **Then what?**
+shows what happens with a little help. Each tap plays one short action
+and waits. Tap the speaker to hear the current line. The child can open
+Help at any time to show or speak their own request.
+
+In Portuguese, try **Calçar os tênis → Me mostra → E depois?**.
+All six built-in pictures have demonstrations. Personal cards keep the
+family's picture and words. Gentle motion and the device's reduced motion
+setting turn the actions into still pictures.
+
+The child can replay a demonstration or skip it entirely. Only **I did it!**
+marks their step complete. **Break** gives Haze his teddy bear and keeps
+the child's place. Resuming returns to the step with the demonstration
+ready to start again. Watching Haze never adds a note to **Our week**.
+
+### Plan together
+
 Open the family icon and choose **Plan together**. Tap pictures in the
 order you want. The numbers show that order. Tap a selected picture to
 remove it, then tap again to put it last. You can pick from six built-in

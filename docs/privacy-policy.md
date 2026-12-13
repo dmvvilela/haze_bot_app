@@ -16,7 +16,7 @@ To remove a card, open **Board → My cards**, tap the pencil, select the card a
 
 ## My Day
 
-The app keeps your routine and today's progress in the same private local storage as your cards. A routine uses the card you chose without making a second copy of its photo. The speaker button reads a step through your device’s speech service.
+The app keeps your routine and today's progress in the same private local storage as your cards. A routine uses the card you chose without making a second copy of its photo. The speaker button reads the step or Haze’s current line through your device’s speech service. Watching or replaying a demonstration is not recorded as progress.
 
 You can skip a check-in. To keep a feeling or what helped, choose **Save for our week**, review the note and confirm. Anyone using Haze on this device can see it in **My day → Family → Our week**. There is one note per day. You can replace today's note or delete any note using its trash button. Haze keeps today and the previous six calendar days. It removes older notes when My Day next opens or refreshes. Haze does not upload these notes or send them to AI chat.
 
@@ -70,7 +70,7 @@ Para remover um cartão, abra **Prancha → Meus cartões**, toque no lápis, es
 
 ## Meu dia
 
-O aplicativo guarda sua rotina e o progresso de hoje no mesmo espaço privado dos cartões, no aparelho. A rotina usa o cartão escolhido sem criar outra cópia da foto. O botão de alto-falante lê um passo usando o serviço de voz do aparelho.
+O aplicativo guarda sua rotina e o progresso de hoje no mesmo espaço privado dos cartões, no aparelho. A rotina usa o cartão escolhido sem criar outra cópia da foto. O botão de alto-falante lê o passo ou a fala atual do Haze usando o serviço de voz do aparelho. Ver ou repetir uma demonstração não conta como progresso na rotina.
 
 Você pode pular a pergunta sobre como se sente. Para guardar um sentimento ou o que ajudou, toque em **Guardar na semana**, confira a anotação e confirme. Qualquer pessoa que usar o Haze neste aparelho poderá ver a anotação em **Meu dia → Família → Nossa semana**. Há uma anotação por dia. Você pode substituir a de hoje ou apagar qualquer uma pelo botão da lixeira. O Haze mantém o dia atual e os seis dias anteriores. As anotações mais antigas são apagadas na próxima vez que Meu dia for aberto ou atualizado. O Haze não envia essas anotações para servidores nem para a conversa com a IA.
 

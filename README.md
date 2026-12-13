@@ -22,6 +22,15 @@ A cute robot face app inspired by LOOI with expressive emotions, customizable co
 
 ## ✨ Features
 
+### Do it with Haze
+
+In **My day**, choose **Put on shoes → Show me**. Haze tries the first
+shoe and asks for help with a tricky strap. Tap **Then what?** to see
+what happens, or take a break together. The child decides when to mark
+a step complete.
+
+[See all six demonstrations](test/goldens/routine_scenes.png) · [Set up a routine](docs/family-product.md#plan-together)
+
 ### Stories with Haze
 
 Choose **Play** and tap a picture. Help Haze put a feeling into words,
