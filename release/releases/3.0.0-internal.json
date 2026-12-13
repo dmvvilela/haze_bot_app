@@ -62,7 +62,11 @@
       "haze_family_monthly"
     ],
     "introductoryOffers": 0,
-    "sandboxTransactionVerified": false
+    "sandboxTransactionVerified": true,
+    "physicalTestResults": {
+      "appleMonthly": "../products/haze-family/apple-sandbox.json",
+      "googleAnnual": "../products/haze-family/android-sandbox.json"
+    }
   },
   "web": {
     "commit": "ae71de8",
@@ -81,7 +85,7 @@
     "publicStoreMetadataUploaded": false
   },
   "beforePublicRelease": [
-    "Exercise sandbox purchase, approval, renewal, expiration and restore for both plans in each store. Recheck lifetime restoration independently.",
+    "Remaining coverage includes Apple annual, Play monthly, pending purchases, renewals, expiration, clean installs and separate lifetime restoration on iOS build 8.",
     "Reconcile store privacy and audience declarations with the new family features and category-only reporting.",
     "Include both Apple subscriptions with an approved future app submission. No public review or rollout requested for this build."
   ]

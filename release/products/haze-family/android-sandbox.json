@@ -1,0 +1,36 @@
+{
+  "build": "3.0.0 (8)",
+  "device": "Motorola Edge 40 Neo",
+  "distribution": "Google Play internal",
+  "installedOverBuild": 7,
+  "product": "haze_family:annual",
+  "storePriceMonthlyBRL": "14.90",
+  "storePriceAnnualBRL": "119.90",
+  "purchaseConfirmedAtUTC": "2026-12-13T06:16:10.798000+00:00",
+  "noChargeNoticeSeen": true,
+  "revenueCat": {
+    "environment": "sandbox",
+    "store": "play_store",
+    "status": "active",
+    "product_id": "proddaf37ab990",
+    "gives_access": true
+  },
+  "entitlement": "haze_family",
+  "checks": {
+    "purchaseUnlocked": true,
+    "weeklyPlannerOpened": true,
+    "explicitRestore": "Your Family subscription is restored.",
+    "activeAfterProcessRestart": true,
+    "appDataCleared": false,
+    "cleanInstallRestoreTested": false,
+    "separateLifetimePlusRestore": "Your Haze Plus purchase has been restored."
+  },
+  "localEvidence": [
+    "build/haze-family-proof/android-offer.png",
+    "build/haze-family-proof/android-active.png",
+    "build/haze-family-proof/android-restored.png",
+    "build/haze-family-proof/android-relaunched.png",
+    "build/haze-family-proof/android-planner.png",
+    "build/haze-family-proof/android-lifetime.png"
+  ]
+}
