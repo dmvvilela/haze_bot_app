@@ -1,0 +1,110 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+
+import '../cubits/robot_face_cubit.dart';
+import '../models/board_word.dart';
+import '../models/day_plan.dart';
+import '../models/haze_look.dart';
+import '../models/robot_config.dart';
+import 'board_picture.dart';
+import 'haze_body.dart';
+
+part 'day_art.dart';
+
+/// Each tap moves Haze to one new pose. The child's progress lives in DayPlan
+/// and is independent of this short demonstration.
+enum DemoBeat { ready, trying, finish }
+
+class DayScene extends StatelessWidget {
+  const DayScene({
+    super.key,
+    required this.task,
+    required this.face,
+    required this.look,
+    this.beat = DemoBeat.ready,
+  });
+
+  /// A break is its own quiet scene regardless of the current task.
+  final DayTask? task;
+  final RobotFaceState face;
+  final HazeLook look;
+  final DemoBeat beat;
+
+  RobotExpression get _expression => switch ((task, beat)) {
+    (null, _) => RobotExpression.sleepy,
+    (_, DemoBeat.ready) => RobotExpression.happy,
+    (DayTask.shoes, DemoBeat.trying) => RobotExpression.confused,
+    (DayTask.teeth || DayTask.clothes, DemoBeat.trying) =>
+      RobotExpression.surprised,
+    (DayTask.breakfast, DemoBeat.trying) => RobotExpression.happy,
+    (_, DemoBeat.trying) => RobotExpression.excited,
+    (DayTask.teeth || DayTask.bag, _) => RobotExpression.winking,
+    _ => RobotExpression.happy,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final still =
+        face.config.gentleMotion || MediaQuery.disableAnimationsOf(context);
+    final target = beat.index.toDouble();
+    final acting = face.copyWith(
+      config: face.config.copyWith(expression: _expression),
+      reaction: beat == DemoBeat.ready ? face.reaction : null,
+    );
+    final origin = task == null ? const Offset(85, -4) : const Offset(15, 0);
+    return TweenAnimationBuilder<double>(
+      key: ValueKey((task, still)),
+      tween: Tween(begin: target, end: target),
+      duration: still || beat == DemoBeat.ready
+          ? Duration.zero
+          : const Duration(milliseconds: 1700),
+      builder: (_, frame, _) => HazeStage(
+        face: acting,
+        look: look,
+        origin: origin,
+        painter: _DayPainter(task, frame, origin),
+        foreground: _DayPainter(task, frame, origin, front: true),
+      ),
+    );
+  }
+}
+
+class _DayPainter extends CustomPainter {
+  const _DayPainter(this.task, this.frame, this.origin, {this.front = false});
+  final DayTask? task;
+  final double frame;
+  final Offset origin;
+  final bool front;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final art = _RoutineArt(canvas, frame);
+    if (!front) art.room(task);
+    art.at(origin.dx, origin.dy, 0, () {
+      switch (task) {
+        case DayTask.shoes:
+          art.shoes(front);
+        case DayTask.teeth:
+          art.teeth(front);
+        case DayTask.bag:
+          art.bag(front);
+        case DayTask.clothes:
+          art.clothes(front);
+        case DayTask.breakfast:
+          art.breakfast(front);
+        case DayTask.tidy:
+          art.tidy(front);
+        case null:
+          art.rest(front);
+      }
+    });
+  }
+
+  @override
+  bool shouldRepaint(_DayPainter oldDelegate) =>
+      oldDelegate.task != task ||
+      oldDelegate.frame != frame ||
+      oldDelegate.origin != origin ||
+      oldDelegate.front != front;
+}
