@@ -68,6 +68,7 @@
       "googleAnnual": "../products/haze-family/android-sandbox.json"
     }
   },
+  "storePrivacy": "../products/haze-family/privacy.json",
   "web": {
     "commit": "ae71de8",
     "privacy": "https://danvilela.com/haze/privacy-policy",
@@ -82,11 +83,12 @@
     "simulator": "English and Brazilian Portuguese setup, simulated price and grant, weekday save, handoff, Teddy, board, My day and stories on iPhone and iPad.",
     "android": "Release splits installed locally on Pixel 8 emulator. Checked adult prompt, unavailable billing, Kids mode, Teddy, board, check-in and stories. No Play billing account.",
     "screenshots": 34,
-    "publicStoreMetadataUploaded": false
+    "publicMarketingCopyOrScreenshotsUploaded": false
   },
   "beforePublicRelease": [
     "Remaining coverage includes Apple annual, Play monthly, pending purchases, renewals, expiration, clean installs and separate lifetime restoration on iOS build 8.",
-    "Reconcile store privacy and audience declarations with the new family features and category-only reporting.",
+    "Verify the new Apple label on the public storefronts and confirm Google Play approval of Data safety.",
+    "Review audience and age declarations for the family features.",
     "Include both Apple subscriptions with an approved future app submission. No public review or rollout requested for this build."
   ]
 }

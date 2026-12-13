@@ -9,6 +9,13 @@ are staged locally. Build 8 uses the separate [Family product catalog](products/
 The Apple product review screenshots are in that directory.
 See [Family setup](../docs/family-product.md) for the free and paid features.
 
+The [build 8 record](releases/3.0.0-internal.json) links to the physical
+[iPhone monthly](products/haze-family/apple-sandbox.json) and
+[Android annual](products/haze-family/android-sandbox.json) sandbox checks.
+Both used upgrades from build 7 with local data intact. The
+[privacy record](products/haze-family/privacy.json) covers what each store
+discloses and how to distinguish the optional report from purchase history.
+
 ## Previous public screenshot campaign
 
 The refreshed Aurea campaign is in [marketing/aurea](marketing/aurea/README.md):

@@ -1,0 +1,52 @@
+{
+  "verifiedOn": "2026-12-13",
+  "build": "3.0.0 (8)",
+  "policy": "https://danvilela.com/haze/privacy-policy",
+  "scope": "Privacy declarations only. Build 8 remains in private testing.",
+  "apple": {
+    "appStoreConnect": "Published",
+    "verification": "After reloading App Privacy, the product preview showed two data types under Data Not Linked to You.",
+    "tracking": false,
+    "unlinked": {
+      "Purchase History": ["App Functionality", "Analytics"],
+      "Other User Content": ["App Functionality"]
+    },
+    "publicStorefronts": "The initial US and Brazil web checks still showed only purchase history."
+  },
+  "google": {
+    "playConsole": "Changes in review",
+    "verification": "Publishing overview showed a single submitted change under App content, Data safety.",
+    "managedPublishing": false,
+    "encryptedInTransit": true,
+    "shared": false,
+    "collected": {
+      "Purchase history": {
+        "optional": false,
+        "ephemeral": false,
+        "purposes": ["App functionality", "Analytics"]
+      },
+      "App activity / Other actions": {
+        "optional": true,
+        "ephemeral": false,
+        "purposes": ["App functionality"]
+      }
+    }
+  },
+  "basis": {
+    "purchases": "RevenueCat uses anonymous app user IDs for purchase validation, recovery and reporting. Haze disables automatic device identifier collection.",
+    "reports": "Only Send report submits a preset reason via HTTPS. Apple treats this as user content. Play includes dialog choices under Other actions.",
+    "payload": {
+      "field": "reason",
+      "allowedValues": ["unsafe", "language", "unkind", "other"]
+    },
+    "retention": "Reports with the same reason and UTC date share one private record set to expire after 30 days.",
+    "localData": "The request excludes messages, replies, photos, audio, notes, plans and account identifiers.",
+    "iosManifestCheck": "The archived background_downloader SDK declares photos or videos. Haze uses it to download model files. Card photos stay in private device storage and are never uploaded."
+  },
+  "references": [
+    "https://developer.apple.com/app-store/app-privacy-details/",
+    "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en",
+    "https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy",
+    "https://www.revenuecat.com/docs/platform-resources/google-platform-resources/google-plays-data-safety"
+  ]
+}
