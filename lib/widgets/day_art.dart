@@ -174,24 +174,9 @@ class _RoutineArt extends HazeBody {
       oval(x, 167, 17, 12, white);
       oval(x, 169, 11, 7, teal);
     }
-    at(95, 144, 0, () {
-      final fur = const Color(0xffdf9062);
-      for (final x in [-18.0, 18.0]) {
-        dot(x, -12, 10, fur);
-        dot(x, -12, 6, peach);
-      }
-      oval(0, 0, 25, 21, fur);
-      oval(0, 7, 12, 8, cream);
-      dot(0, 4, 3, ink);
-      for (final x in [-10.0, 10.0]) {
-        stroke(
-          Path()
-            ..moveTo(x - 4, -3)
-            ..quadraticBezierTo(x, 1, x + 4, -3),
-          ink,
-          2,
-        );
-      }
+    at(95, 149, -.06, () {
+      c.scale(.44);
+      teddy(1);
     });
     for (final x in [69.0, 121.0]) {
       oval(x, 148, 11, 9, white);

@@ -71,6 +71,11 @@ class _TeddyScreenState extends State<TeddyScreen> {
         body: SafeArea(
           child: LayoutBuilder(
             builder: (context, size) {
+              final tablet = size.maxWidth >= 700 && size.maxHeight >= 540;
+              final labelStyle = TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: tablet ? 20 : 16,
+              );
               final wide =
                   size.maxWidth >= 720 && size.maxWidth > size.maxHeight;
               final image = _quiet
@@ -108,15 +113,15 @@ class _TeddyScreenState extends State<TeddyScreen> {
                           ? copy.hello
                           : copy.close,
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
                   const SizedBox(height: 26),
                   FilledButton.icon(
                     style: FilledButton.styleFrom(
                       enableFeedback: false,
+                      textStyle: labelStyle,
                       padding: const EdgeInsets.all(18),
                     ),
                     onPressed: _hug,
@@ -127,6 +132,7 @@ class _TeddyScreenState extends State<TeddyScreen> {
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
                       enableFeedback: false,
+                      textStyle: labelStyle,
                       padding: const EdgeInsets.all(18),
                     ),
                     onPressed: _quiet ? () => Navigator.pop(context) : _rest,

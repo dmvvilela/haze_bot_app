@@ -44,6 +44,7 @@ class TeddyScene extends StatelessWidget {
           ),
           look: look,
           painter: _TeddyArt(t, origin),
+          foreground: _Bear(t),
         );
       },
     );
@@ -92,10 +93,25 @@ class _TeddyArt extends CustomPainter {
         rightTurn: .43 * t,
       );
     });
-    final x = 263 - 41 * t;
+  }
+
+  @override
+  bool shouldRepaint(_TeddyArt oldDelegate) => oldDelegate.t != t;
+}
+
+// Keep the ears, mitten and heart in front of the live face as Teddy leans in.
+class _Bear extends CustomPainter {
+  const _Bear(this.t);
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final a = HazeBody(canvas);
+    final lift = math.sin(t * math.pi);
+    final x = 263 - 37 * t;
     a.oval(x, 175, 64, 8, shade);
     a.at(x, 117 - 8 * lift, -.15 * t, () {
-      a.bear(t);
+      a.teddy(t);
     });
     if (t > 0) {
       // Haze's mitten wraps around the bear.
@@ -111,18 +127,18 @@ class _TeddyArt extends CustomPainter {
       ]) {
         a.at(cx, cy + 21 * (1 - t), .14, () {
           canvas.scale(t * k);
-          a.heart();
+          a._heart();
         });
       }
     }
   }
 
   @override
-  bool shouldRepaint(_TeddyArt oldDelegate) => oldDelegate.t != t;
+  bool shouldRepaint(_Bear oldDelegate) => oldDelegate.t != t;
 }
 
-extension _Teddy on HazeBody {
-  void heart() {
+extension TeddyDrawing on HazeBody {
+  void _heart() {
     final path = Path()
       ..moveTo(0, 13)
       ..cubicTo(-26, -3, -10, -19, 0, -8)
@@ -132,7 +148,7 @@ extension _Teddy on HazeBody {
     oval(-6, -5, 3, 2, white);
   }
 
-  void bear(double t) {
+  void teddy(double t) {
     const fur = Color(0xffe99c57);
     const warm = Color(0xffffbd74);
     const shadow = Color(0xffaa583e);
@@ -149,14 +165,16 @@ extension _Teddy on HazeBody {
     oval(0, 28, 26, 30, patch);
     at(0, 33, .1, () {
       c.scale(.76);
-      heart();
+      _heart();
     });
     for (final s in [-1.0, 1.0]) {
       at(s * 34, 45, s * .27, () {
         oval(0, 1, 20, 21, shadow);
         oval(0, -1, 20, 20, warm);
         oval(0, 3, 10, 8, peach);
-        for (final x in [-7.0, 0.0, 7.0]) dot(x, -7 + x.abs() * .35, 3, peach);
+        for (final x in [-7.0, 0.0, 7.0]) {
+          dot(x, -7 + x.abs() * .35, 3, peach);
+        }
       });
     }
     box(-35, 8, 70, 13, 6, seaGreen);
@@ -172,8 +190,9 @@ extension _Teddy on HazeBody {
     oval(0, -26, 57, 48, shadow);
     oval(0, -28, 56, 47, fur);
     oval(0, -30, 54, 43, warm);
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 4; i++) {
       line(-3, -70 + i * 6, 3, -69 + i * 6, shadow, 1.4);
+    }
     for (final s in [-1.0, 1.0]) {
       final x = 24 * s;
       if (t < .55) {

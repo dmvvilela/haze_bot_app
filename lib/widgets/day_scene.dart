@@ -9,6 +9,7 @@ import '../models/haze_look.dart';
 import '../models/robot_config.dart';
 import 'board_picture.dart';
 import 'haze_body.dart';
+import 'teddy_art.dart';
 
 part 'day_art.dart';
 
