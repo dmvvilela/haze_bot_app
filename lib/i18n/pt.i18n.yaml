@@ -154,6 +154,13 @@ lab:
 ui:
   choose_colors: Escolher Cores
   settings: Configurações
+  appIcon: Ícone do app
+  appIconHint: Escolha como o Haze aparece na tela de início.
+  appIconAndroidHint: O ícone na tela inicial muda quando você sai do Haze.
+  mintIcon: Menta
+  midnightIcon: Meia-noite
+  iconError: Não foi possível atualizar o ícone. Tente de novo.
+  iconRetry: Tentar de novo
   eye_color: Cor dos Olhos
   mouth_color: Cor da Boca
   done: Pronto

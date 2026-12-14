@@ -154,6 +154,13 @@ lab:
 ui:
   choose_colors: Choose Colors
   settings: Settings
+  appIcon: App icon
+  appIconHint: Choose how Haze looks on your home screen.
+  appIconAndroidHint: Your home screen icon changes when you leave Haze.
+  mintIcon: Mint
+  midnightIcon: Midnight
+  iconError: Couldn't update the app icon. Please try again.
+  iconRetry: Try again
   eye_color: Eye Color
   mouth_color: Mouth Color
   done: Done

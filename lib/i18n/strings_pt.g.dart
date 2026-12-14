@@ -212,6 +212,13 @@ class _Translations$ui$pt extends Translations$ui$en {
 	// Translations
 	@override String get choose_colors => 'Escolher Cores';
 	@override String get settings => 'Configurações';
+	@override String get appIcon => 'Ícone do app';
+	@override String get appIconHint => 'Escolha como o Haze aparece na tela de início.';
+	@override String get appIconAndroidHint => 'O ícone na tela inicial muda quando você sai do Haze.';
+	@override String get mintIcon => 'Menta';
+	@override String get midnightIcon => 'Meia-noite';
+	@override String get iconError => 'Não foi possível atualizar o ícone. Tente de novo.';
+	@override String get iconRetry => 'Tentar de novo';
 	@override String get eye_color => 'Cor dos Olhos';
 	@override String get mouth_color => 'Cor da Boca';
 	@override String get done => 'Pronto';
@@ -938,6 +945,13 @@ extension on TranslationsPt {
 			'lab.chemicals.gaba.tag' => 'o cobertor da calma',
 			'ui.choose_colors' => 'Escolher Cores',
 			'ui.settings' => 'Configurações',
+			'ui.appIcon' => 'Ícone do app',
+			'ui.appIconHint' => 'Escolha como o Haze aparece na tela de início.',
+			'ui.appIconAndroidHint' => 'O ícone na tela inicial muda quando você sai do Haze.',
+			'ui.mintIcon' => 'Menta',
+			'ui.midnightIcon' => 'Meia-noite',
+			'ui.iconError' => 'Não foi possível atualizar o ícone. Tente de novo.',
+			'ui.iconRetry' => 'Tentar de novo',
 			'ui.eye_color' => 'Cor dos Olhos',
 			'ui.mouth_color' => 'Cor da Boca',
 			'ui.done' => 'Pronto',

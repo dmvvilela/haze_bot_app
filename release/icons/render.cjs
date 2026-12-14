@@ -1,5 +1,5 @@
 // Build the approved artwork once, then derive the mobile launchers from it.
-// See README.md for setup. Midnight stays here until an icon picker ships.
+// See README.md for setup and iOS primary icon generation.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -14,19 +14,26 @@ async function render() {
   const background = /<rect id="background"[^>]+\/>/;
   assert.match(source, background);
   await sharp(Buffer.from(source)).removeAlpha().png().toFile(mint);
+  const midnight = path.join(__dirname, 'midnight.png');
   await sharp(Buffer.from(source.replace('url(#mint)', 'url(#midnight)')))
-    .removeAlpha().png().toFile(path.join(__dirname, 'midnight.png'));
+    .removeAlpha().png().toFile(midnight);
+  fs.copyFileSync(midnight, path.resolve(__dirname,
+    '../../ios/Runner/Assets.xcassets/Midnight.appiconset/Midnight.png'));
   await sharp(mint).resize(512).ensureAlpha().png().toFile(path.join(__dirname, 'google-play.png'));
 
   // Launchers mask the central 72 dp of a 108 dp adaptive layer.
   const face = Buffer.from(source.replace(background, ''));
   // Only the legacy resources have their own outer shape.
   const legacy = new Map();
-  for (const [suffix, radius] of [['', 78], ['_round', 170]]) {
-    const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"
-      viewBox="0 0 340 340"><rect width="340" height="340" rx="${radius}"/></svg>`);
-    legacy.set(suffix, await sharp(mint).ensureAlpha()
-      .composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer());
+  for (const [suffix, file] of [['', mint], ['_midnight', midnight]]) {
+    const preview = path.resolve(__dirname, '../../assets/images', path.basename(file, '.png') + '.webp');
+    await sharp(file).resize(192).webp({ lossless: true }).toFile(preview);
+    for (const [shape, radius] of [['', 78], ['_round', 170]]) {
+      const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"
+        viewBox="0 0 340 340"><rect width="340" height="340" rx="${radius}"/></svg>`);
+      legacy.set(suffix + shape, await sharp(file).ensureAlpha()
+        .composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer());
+    }
   }
 
   for (const [name, scale] of Object.entries(densities)) {

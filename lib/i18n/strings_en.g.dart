@@ -371,6 +371,27 @@ class Translations$ui$en {
 	/// en: 'Settings'
 	String get settings => 'Settings';
 
+	/// en: 'App icon'
+	String get appIcon => 'App icon';
+
+	/// en: 'Choose how Haze looks on your home screen.'
+	String get appIconHint => 'Choose how Haze looks on your home screen.';
+
+	/// en: 'Your home screen icon changes when you leave Haze.'
+	String get appIconAndroidHint => 'Your home screen icon changes when you leave Haze.';
+
+	/// en: 'Mint'
+	String get mintIcon => 'Mint';
+
+	/// en: 'Midnight'
+	String get midnightIcon => 'Midnight';
+
+	/// en: 'Couldn't update the app icon. Please try again.'
+	String get iconError => 'Couldn\'t update the app icon. Please try again.';
+
+	/// en: 'Try again'
+	String get iconRetry => 'Try again';
+
 	/// en: 'Eye Color'
 	String get eye_color => 'Eye Color';
 
@@ -1778,6 +1799,13 @@ extension on Translations {
 			'lab.chemicals.gaba.tag' => 'the calm blanket',
 			'ui.choose_colors' => 'Choose Colors',
 			'ui.settings' => 'Settings',
+			'ui.appIcon' => 'App icon',
+			'ui.appIconHint' => 'Choose how Haze looks on your home screen.',
+			'ui.appIconAndroidHint' => 'Your home screen icon changes when you leave Haze.',
+			'ui.mintIcon' => 'Mint',
+			'ui.midnightIcon' => 'Midnight',
+			'ui.iconError' => 'Couldn\'t update the app icon. Please try again.',
+			'ui.iconRetry' => 'Try again',
 			'ui.eye_color' => 'Eye Color',
 			'ui.mouth_color' => 'Mouth Color',
 			'ui.done' => 'Done',

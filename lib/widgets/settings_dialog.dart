@@ -6,8 +6,9 @@ import '../cubits/robot_face_cubit.dart';
 import '../i18n/strings.g.dart';
 import '../models/robot_config.dart';
 import '../services/haze_brain.dart';
-import 'feedback_settings.dart';
 import 'adult.dart';
+import 'app_icon_picker.dart';
+import 'feedback_settings.dart';
 
 class SettingsDialog extends StatelessWidget {
   const SettingsDialog({super.key});
@@ -29,6 +30,7 @@ class SettingsDialog extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const AppIconPicker(),
                   _SectionHeader(
                     icon: Icons.auto_awesome,
                     title: 'AI Brain',

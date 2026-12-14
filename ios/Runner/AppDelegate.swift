@@ -17,6 +17,40 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let appIcon = FlutterMethodChannel(
+      name: "haze/app_icon", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    appIcon.setMethodCallHandler { call, result in
+      let app = UIApplication.shared
+      guard app.supportsAlternateIcons else {
+        result(nil)
+        return
+      }
+      switch call.method {
+      case "current":
+        result(app.alternateIconName ?? "Mint")
+      case "select":
+        guard let icon = call.arguments as? String, ["Mint", "Midnight"].contains(icon) else {
+          result(FlutterError(code: "invalid_icon", message: "Unknown icon", details: nil))
+          return
+        }
+        let name = icon == "Mint" ? nil : icon
+        guard name != app.alternateIconName else {
+          result(icon)
+          return
+        }
+        app.setAlternateIconName(name) { error in
+          DispatchQueue.main.async {
+            if let error {
+              result(FlutterError(code: "app_icon", message: error.localizedDescription, details: nil))
+            } else {
+              result(app.alternateIconName ?? "Mint")
+            }
+          }
+        }
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
     let feedback = FlutterMethodChannel(
       name: "haze/feedback", binaryMessenger: engineBridge.applicationRegistrar.messenger())
     feedback.setMethodCallHandler { call, result in
