@@ -1,7 +1,7 @@
-# flutter pub run icons_launcher:create
+# See release/icons/README.md for the source artwork and Android layers.
 
 icons_launcher:
-  image_path: 'assets/images/logo_crop.png'
+  image_path: 'release/icons/mint.png'
   platforms:
     android:
       enable: false

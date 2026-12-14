@@ -2,7 +2,7 @@
 
 A cute robot face app inspired by LOOI with expressive emotions, customizable colors, and speech capabilities! Built with Flutter using modern state management patterns.
 
-<img src="assets/images/logo.png" width="150" alt="HazeBot Logo"/>
+<img src="release/icons/mint.png" width="150" alt="Haze on a mint background"/>
 
 [My Day, stories and family routines](docs/family-product.md)
 
