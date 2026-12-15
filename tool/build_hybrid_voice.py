@@ -7,7 +7,6 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-
 from audition_hybrid_voice import RATE, ROOT, character
 
 PACKS = ROOT / "assets/voices/hybrid"
@@ -28,19 +27,47 @@ def master(path):
 def encode(path, samples):
     subprocess.run(
         [
-            "ffmpeg", "-loglevel", "error", "-y", "-f", "f32le",
-            "-ar", str(RATE), "-ac", "1", "-i", "pipe:0",
-            "-map_metadata", "-1", "-c:a", "libmp3lame", "-b:a", "64k", str(path),
+            "ffmpeg",
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "f32le",
+            "-ar",
+            str(RATE),
+            "-ac",
+            "1",
+            "-i",
+            "pipe:0",
+            "-map_metadata",
+            "-1",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "64k",
+            str(path),
         ],
         input=samples.astype("<f4").tobytes(),
         check=True,
     )
     # Check that each packaged file decodes. Store the mouth animation in
     # 30 ms windows so the app never has to decode a second copy to PCM.
-    pcm = np.frombuffer(subprocess.check_output([
-        "ffmpeg", "-loglevel", "error", "-xerror", "-i", str(path),
-        "-f", "f32le", "pipe:1",
-    ]), dtype="<f4")
+    pcm = np.frombuffer(
+        subprocess.check_output(
+            [
+                "ffmpeg",
+                "-loglevel",
+                "error",
+                "-xerror",
+                "-i",
+                str(path),
+                "-f",
+                "f32le",
+                "pipe:1",
+            ]
+        ),
+        dtype="<f4",
+    )
     if abs(len(pcm) - len(samples)) > WINDOW or np.max(abs(pcm)) < 0.1:
         raise ValueError(f"Check encoded speech in {path}")
     frames = np.pad(pcm, (0, -len(pcm) % WINDOW)).reshape(-1, WINDOW)

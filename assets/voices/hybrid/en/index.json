@@ -106,7 +106,7 @@
   "pingo_invite": {
     "text": "A little nudge! Pingo rolls the ball toward Haze.",
     "prompt": "Roll it. Wait. I need a break.",
-    "levels": "AF2jaCEkLDqEmYRqgZOANUNIZtnv/7OQVxQRESArTVJIGwQBAQECAgEBAQEBAAAAAAAAAQAFETFthK6lWUxbQDouJB0kTGppYVk6FgwGNFsfCQtZcXtycEoYBCUMECw7TDUlEhQXHERUW04xIxgLEhUUDgMBAAAAAAAAAAAAAAAAAAABARBDq8rMyaWJioR/QwYDAAQIS6DFuG1WPg8IMhAEAQAAAAAAAAAAAIO5lId8m7tajSYYDki4ysayqVwyBQIfFwsCAAAA"
+    "levels": "AF2jaCEkLDqEmYRqgZOANUNIZtnv/7OQVxQRESArTVJIGwQBAQECAgEBAQEBAAAAAAAAAQAFETFthK6lWUxbQDouJB0kTGppYVk6FgwGNFsfCQtZcXtycEoYBCUMECw7TDUlEhQXHERUW04xIxgLEhUUDgMBAAAAAAAAAAAAAAAAAAAAAAkdTJWWyLqKhGNRKxcWBgEWEQIBABCLsL6CTyQPARUHAQAAAAAHPWeJvaCGk1AUbhYJCTpjalA8KB4PAgoRDgUBAAA="
   },
   "pingo_toss": {
     "text": "Back to Haze! Pingo nudges the ball back and bows again.",
@@ -169,7 +169,7 @@
   },
   "reply_laugh": {
     "text": "Hee hee! My cheeks are glowing.",
-    "levels": "AAMNYqzd7//uaE+O7eHL1Oj178SUlImKRxoHAQEBAAAAAAAAAAMfGxYGDEI2L3xxERQsJiw/FwgLKEdnfYuSbFs7JBoXEw4UBwEAAAA="
+    "levels": "AAgcOPf8qUUeEA8PEym2//ORYzUUFA4FAQAAAAAAAAAAATZVWCUJRF5mT5dYDjxZWkyfbB8WWK2nzrPCuJVNMCcfGAwNAgAAAA=="
   },
   "reply_tired": {
     "text": "Let’s rest for a little while.",
