@@ -1,0 +1,234 @@
+{
+  "end_bridge": {
+    "text": "Two blocks here, one across… My little car fits under the bridge!",
+    "levels": "ABMyHniUjSgSGUFRlLq+tVkKDBsfIyMUNEc7LSofFQoKBgEAAAAAAAIUOoeSb2laDg0WGkp2lZCutIVcIxUgGiAcHRYEAQAAAAAAAAAAAAAAAAAAAAAMK3KphMSRbDYmkJ9VmHQrCBEoKCt43//oxcOBUhoFAgEEVXJNBgYRJzhbq4hTTXl7J12EIBcQQovIo5aZrL87DwwgOD4oCQEAAAA="
+  },
+  "end_rest": {
+    "text": "I’ll leave the blocks here. My cushion is soft. I can build later.",
+    "levels": "ABZHWmNWPTFCPkKDoaGsjS0aFRueniIMCCAjbqzd/+rPVQkSJzA1IhonUXh9w39bQy4dERQLAQECAgIBAQEAAAAAAAAKTH59YxoFGCE+hIxMQz05WHN7cEMjKysuLS4oPVZ8oI5vVDkmDQcJDQMUIA0DAQAAAAs6c49QByZqpbWeLy1zjKWNlE4mQTp4iqaCo4pMrW9jSEYeFRIGAQAAAA=="
+  },
+  "end_earmuffs": {
+    "text": "With my earmuffs on, I can hear a softer beat. Tap, tap, tap.",
+    "levels": "AAc0HwkPSX1+dlcUCSd6mKzcnoWNmJBGDBwiJjJtanFtfHV3YUYRAgEAAAAAAAAAAx0zHgIVQ2xKGxJJnuSxg4NNJSksKS83g663ZREHARlZfiQPFHVeSzMoBBYoEAIBAQAAAAAAAAAAAABmla/czhAJBAA1XIDJ/08JBAIBWG2v5/z6sG4KBAgQEAQBAAA="
+  },
+  "end_meadow": {
+    "text": "I found a quiet spot by the flowers. I can hear the leaves.",
+    "levels": "AAIEBQQCAQAJFSwlDQUEEl6KjH9vSnUzBQsyHxESO5306J6Bc4IfBSApPi4GBZHk78hYDAYVaWhZIFoWCg8aX7D/4vevflpZRikhFy4tOSUFAgICAgIBAQAAAAAAAAAAAAQSKiwVAilBSywkRqDekCeLjFlSkZZqbVpoaSwLEzA0MCMJAQEAAA=="
+  },
+  "end_close": {
+    "text": "I stay still. The butterfly lands on my hand. Its feet tickle!",
+    "levels": "AAUUMDMpNyYgA1fIp2puPzYuJxIEN67RpZaLb1Y3HREQCgIEBAMCAQEAAAAAAAABJ6k5EwQ20f+fs6xwEggJJn2zrnhbSmlwfIx9Y007bpx2eIifj21CKys7VXWOh39yYlJQOw8QBQEAAAAAAkZ5FxQ0MxQGBBDy1q2AQgcCAQAjS0VmuqcVFDqKimYtHxwRCQMAAAA="
+  },
+  "end_space": {
+    "text": "I take a step back. From here I can see it sipping from a flower.",
+    "levels": "AAQiNzcUAjcsX3s8BjhFJ0M6OTE7Ch9308XAKwYCBAwCi7jnysmaVSoNAiYRCQEAAAAAAAAAAAAAAAAAAAZhcIU/NFyhxO3buqRvGQVulWkdBCZBdYUzJSMrLi5YYl+smSEGCx0nLTEuW4VgBwMpkmM5HiMWEAMBAQAAAQIEZZ6AcqhuFAkJIHLq+Or/64ZFSj4yHg8LAwEAAA=="
+  },
+  "blocks_opening": {
+    "text": "I put the last block on top. Wobble, wobble… My tower fell!",
+    "prompt": "How might Haze feel? Sad. Angry. Both. Not sure.",
+    "levels": "AAQSHB8EAQc5SgsDDUsyMzRVhIaGViMhIAgBDjlofpSKOAkWLVVOUSYmFCZAZ2huYUERAwELBQEAAAAAAAAABiWM4fv/rA1GdJVDNRgLBQEAAAAJQcnS8NwpCDB8eDQdCgQBAAAAAAAXboxYLA04NVV+msVXjJV6FgcFBIGNkLy7lGpFJyQTCwYBAAAAAAAAAAAAAAAAAAAAAAYcLkxXYmxYWS0YIjxwYEY3IBoRAxUmHRoOCAcGAgAAAAAAAAAAAAAAAAYPFh0sXGJ/m5xqIy4EIkhXWmRPGENpajwQGGmHiKtUNQ4HBwYFBgMCNFRdY1U/BwMlMjk0MZ+af3hSMx4RCwcDAAAA"
+  },
+  "blocks_sad": {
+    "text": "I feel sad. I wanted to show my tower to a friend.",
+    "prompt": "What could Haze try? Build a bridge. Take a break.",
+    "levels": "AAUSGBQGBQxMo4ddLDE5OTE4Ulx8kqGSfWNLHhMSBQIDBAQDAwIBAQAAAAABED93V12f5uqFpkAeOndQVk5RZeG+oYSQtJdwFBM9LUJQne/Yz9qwpEkLOT9Fk6uDPgwLDBF6vMGvlHJjVSkbEBAPAgAAAAAAAAAAAAAAAAAAAAAILIz/uRMHDkisQklDZciNcWM8LBkaLzFnsNXk5bBgNRcQCwYBAQMDBAMCAgEBAQAAAAAAAETS0t+fO0bRLBgJJoTCsZtkJAsnNkBAHAMBAQEAAAAAAAAyYnizhA4zfSUNLVtTOS8aAwEbDwQBAAA="
+  },
+  "blocks_angry": {
+    "text": "My hands feel tight. I’m angry. I worked so hard on that tower!",
+    "prompt": "What could Haze try? Build a bridge. Take a break.",
+    "levels": "AA5QcntbQigtQGKInoNmcDUlIQwGMbCWm0EJCy0gMU6Ad19IHgwCJxMFAQAAAAAAAAAAAAIrboV7QilKdJSxtKGuUyo3V0tDKRkREAsCAAAAAAAAFEV3Z13k6VAKBCUxMTE6V4+IZFlbLzBFufb/6uTeLnibhXOWfn5kNwYCKzk2U6LGysCceWxPNSYTDQMBAAAAAAAAAAAAAAAAAAAAASV28vEfCAIwpXJORlu9q3htQS4hES44TLLV8ePSckcaEQ0IAgEDAwQDAgICAQEAAAAAAAAixuHss1I/xXEcDiBpzba2bDgNHjpCRCwGAgEBAQAAAAAAJU6Lm7QSJHxGDyhXXkUzIQYBFhgGAQAAAA=="
+  },
+  "blocks_both": {
+    "text": "I’m sad it fell and angry I have to start over. I can feel both.",
+    "prompt": "What could Haze try? Build a bridge. Take a break.",
+    "levels": "AAYWKDdIRyIoKSMuS21yhXpSRYBLBgMDBAQEG1x3fntgUFBaVV5PBQMcVFRlaHhlXBQWMUdWUlxUXV9NLh8gMllhGgUBFiEhIx8jCCpUbY6IYCgPJEBsh14WFCUkHBMQDgUBAQEBAQAAAAAABhhBUyUESoCfUxIGBVN+VWlqVisaD376uMfSxqEsGBELBggHCAcCAAAAAAAAAAAAAAAAAAAAAAgriv+uFAYPR6pASEBjxoZuYTosGBsuLmWs0d3eq2A0FxALBgEBAgMDAwICAQEBAAAAAAAARMzS2Zk7RMwqGAkmg7urmmEiCyc0Pj4bBAEBAQAAAAAAADFjeK+ADTJ8Iw0uWVE4LRoDARsPBAEAAA=="
+  },
+  "blocks_unsure": {
+    "text": "I don’t know yet. I can take my time and look at the blocks.",
+    "prompt": "What could Haze try? Build a bridge. Take a break.",
+    "levels": "AAQVJycOH2BRZ0cXAwsxMiYyO1SVelIzJkE8OU5lOgYfKhEDAQIDAwQDAgICAQEBAAAAAAAAAACyulgXMn59IjM9dowaCAw5cXqGmp6IfCIGMiYwQ0ZKWmNhZoN3Xm52cWo+vfNZCxpIHwMCR0AaDRE8aHWWs6SKPxsJAQchKiUnJBgIAQAAAAAAAAAAAAAAAAAAAAAUO8H/dxAEJGKjQURLgcpxeUY4JxAgNCyHwdjf4olSJBQOCgQBAgMDAwMCAgEBAAAAAAAAAHnc2MWFOGi/IhISOaW6sIFSDwowOUA4EgIBAQEAAAAAAAA2enjDRAlYahgRQltMNSYRAgEeCgIAAAA="
+  },
+  "drum_opening": {
+    "text": "Boom, boom! A drum starts up right beside me. It’s so loud!",
+    "prompt": "How might Haze feel? Scared. Excited. Both. Not sure.",
+    "levels": "ACeUv86psr2ucjYXCQgclKvXysS4u4dMUFsbDgIBAQEBAQAAAAMgXUIZNzdjvruYgog7MigbHXWQf0UIHi9ne08HAwcJDRhcgYBLDwQBAD9CMCIpN3OBdmlwHRE1NxgZEQ0JAwECAgICAQEJSRAHJC41OlO1x3ZgPESfzbjPwJ1wYkEkGQgLBwEAAAAAAAAAAAAAAAAAAAAADhYsXV1UWZaEXTkRGiU2boNbXTgnJhcIBkhLNScYEgoJCAEAAAABDhkhHAIbpa2ZgGE6JBQGDAoBAAAAAARgchAVMyksM5OTj5iaKzgkCgkJBgEAAAACCxLk+b3ZrDkbBwYKBQldl9zCaQsRMD1IQG3/2IxvPy0VEw0BAAAA"
+  },
+  "drum_scared": {
+    "text": "I feel scared. The first boom made me jump.",
+    "prompt": "What could Haze try? Cover my ears. Find a quiet spot.",
+    "levels": "AAQQFwwFBg4yNiopJSQrHw0kTltXU1BHOiIWCAoHAQECAQEAAAAAAAAAAAAAAAAlRgkGBAeO6vLJQTcRGwcNDVG2xsW/r3d1iYqGfXx3SB5igXpVFwkVLkBKSYN5XUcsFg8GDQsHAQAAAAAAAAAAAAAAAAAAAAACA4+fIwYdhbA7Rk5PXrWDckg0OBYQMSo7mOrc3sTDkVI2JhQPAwIEBQYFBAMCAgEBAAAAAAAAAAE/ZY5kI3yajaj0yqObfYOGjJN8wmleMyoXKisqIgsBAAAAAQRKybWhmIimDRQcO9b/sIZ2WA0UIScMBqrr2e2thzoNFgwCAAAA"
+  },
+  "drum_excited": {
+    "text": "I’m excited! My feet want to dance. My ears want less noise.",
+    "prompt": "What could Haze try? Cover my ears. Find a quiet spot.",
+    "levels": "ABAuQF5xhTsGGCkgICMgGBgnmJyzkYZgUYdQQQoGEgwGAQECAgIBAQAAAAAAH16UfDwMBg2UdzAHC2iiZywHMigfCQIAAAAvQEZwjH9tUikFBBIdIRsRAgEAKG6JXCENJFpUYGtBLBw4iKp+KAkKJGyKazEnJxSGsXQdGiAnKCU1VkYrHxEPGBcWFQYBAAAAAAAAAAAAAAAAAAAAAAIPqIUYBSGem0FCT05utHh0OzczCxsyJEq15dvdwbmDTjElEw0BAwUFBgQEAwICAQAAAAAAAAAAG0hqmEUqjZGbsfe/oJd6g4iUkH28bFEzJhksKSodBgEAAAACB4G9s5yUqIIKHBdX5f+WhHRMChUjJggRzOLh26h2LgwVCAEAAAA="
+  },
+  "drum_both": {
+    "text": "I’m excited about the music and a bit scared of the big booms.",
+    "prompt": "What could Haze try? Cover my ears. Find a quiet spot.",
+    "levels": "AAIDBAQDAgcfP2ZzclcPCzs1MikrLCkvRjA6ZGpfJ0BoQxxvJR2OrW4VBAVXaYd+eGOChG4xJicyNQcHFAUBAAAAABY3U0RqYhsGAQAAaI+AOwcCFiwwMzc/Pg8COXbJ7sCYkIM4Pk4bDwgkhS8SBwIAJIqUd0UmJiIaCwMPavWwsLi/kXRBIA8PDhokJiQcBgEAAAAAAAAAAAAAAAAAAAAAAhG4fxYFJKyZRUNXS3a8e3c8OjQKHjIkU8Dw4OTJvo1IMiYTDQEDBQYGBQQDAgIBAAAAAAAAAAAcS26gOi6UlaG6/8OomoCIjZiQgcZuVDInGywrLR4GAQAAAAIHi8W5n5mvhQsdGF73/Z2LdEwKFyUmBxbf4+7bsXkvCxYHAQAAAA=="
+  },
+  "drum_unsure": {
+    "text": "I’m not sure how I feel. I do know I want a softer sound.",
+    "prompt": "What could Haze try? Cover my ears. Find a quiet spot.",
+    "levels": "AAIRI0FYboqTn4AtCiQuMTRdh5dPJTEvO4uhkHRsdFc2GQsGBghsZlaGYjsgGg4JAQAAAAAAAAAAAAAADDJ/sz4cOJPNv8fT8+O1t6uSi4uXfmhOO1uVoJBaTjkbKSswLU28p5lIFAkEFkpSMyQoLiZhZFtSOTYoHRMUEw0RCwIAAAAAAAAAAAAAAAAAAAAAAgJ0tj8HHG/GNklOTlqxlXRXMjohBzIuNIjt6OPWxKNbPCwXEQQCBAYGBQQDAwIBAQAAAAAAAAAAO2eDfCRvpImt+NyopIl/kYuhgsB9aDksGCguLCcQAgEAAAEEMs6/paF7wxYRHzHN/8mIhGUWEhwsFAKD/t34uZVKEhQPAwEAAA=="
+  },
+  "wings_opening": {
+    "text": "A butterfly just flew over the flowers. Now it’s coming my way!",
+    "prompt": "How might Haze feel? Happy. Scared. Both. Not sure.",
+    "levels": "AB8sIggCAAAAJJ2aqlWCWisSCQgKJ0FCQzMtKRwHLEFJNSIODAsEAwQNJDddZmpjUnGVpo4fJ09bFi0iBwQGDzVlbHZ3eE46Nh4QEA8OGBoZGRMIAQAAAAAAAAAAATlQhYyquLi5b2CPNAcKGCAnLgUCGCg+ZKyDO2aCd46cl7T/sZSQVyY7meDf1s/Qm3NnUTolFgwJAgAAAAAAAAAAAAAAAAAAAAAEHz1IZnCEh3djQxUXJzhOjmBiYzEnHggEKltDNyAWDg4PBwEAAAAAAAACIVe43L5UCA1MKRYIBAEAAAAFEyMeF2h/tZp5SiYjEgkHAQAAAAAAAJXk7KRyKhkNBgUFAwEADDpZrNDTYQkVJjU7Qmx6jKLGWCcgEAYBAAA="
+  },
+  "wings_happy": {
+    "text": "I’m happy. I love watching those colorful wings.",
+    "prompt": "What could Haze try? Look closely. Give it space.",
+    "levels": "AAMGBgYEBQ87bWJlX0M3KisvOFJ0go0JBBpRMiEaEhEIAQIDBAUFBAMBDj6EjX04NzlBOkGY7//5miweITdOtt/kqi0KKjVZfpCUgGhZNiUkCAEgHy9rsHaZuHoeCQcXWlg2JSZpoop8XTAbHRkUHionKhYEAQAAAAAAAAAAAAAAAAAAAAEEYX0TBBk9Vyw1KzRJZH1zNSorBiosH0thZ3eLmoiGORgLCQUBAAAAAAAAACpG9akPBgAbJRMzi71zZFQ4Mi8WHkcwNiIQCwYBAAAAAAAAAAAAAAAAAByrhhdVZyYFGiUuJwUBAE95bWhuPB4fJSQkGxYIAQAAAA=="
+  },
+  "wings_scared": {
+    "text": "I’m a little scared. I’ve never been this close to a butterfly.",
+    "prompt": "What could Haze try? Look closely. Give it space.",
+    "levels": "AAIFCAgHBgQDAQAABRUqRneny9OZa1g+PUQ7m9BJCANHQ0Y9Ky4tKDQqBAEoQ0h0j21USj8yKAgRFRQBTHFwYR0VFEpwZp3HxDEacZFBHhYKNvn/k55ue4s7LT4RAgEZFhmKptiHMTc6KwQTPkiOioNgJRIKAjry9qyBl3InDwoIDjWAnpuIg3FWRzcsGRISEQYBAAAAAAAAAAAAAAAAAAAAAQROnT4GGC5zJEcyOkxqio9WMjkMJjgrRHNyhp6yqpZlIBILCAIAAAAAAAAAIk709SEIAgAvIieK0atybEQ+OCYYUDk9MhkNCgIAAAAAAAAAAAAAAAAAF56+M095SQgZKTE4CgIBQIeDd4NTMh4sKCwhHQ4CAQAA"
+  },
+  "wings_both": {
+    "text": "I’m happy to see it and a little scared it might touch me.",
+    "prompt": "What could Haze try? Look closely. Give it space.",
+    "levels": "AAIEBwYGBQMCAAANo7mtmm9oTEA/QkdotsgkBwJveWYWPF80MTMwMzU8XHeAfqCaYi0IEQEFT3qWholcJwQQaHhxUS6Bq0Vmf31FMC0yOjpAQUlYQQUYepqjq7PK7dmBNoRtDwdHZ7baoGkvBAEAAAZJLTxfhRoGNEwtdZ2aeVIuIRgUERMOAwEAAAAAAAAAAAAAAAAAAAACGnFyBwMdUUY2NC06UGqAaS4sJQovLiBcZWx7lJiSdCoXCgkEAQAAAAAAAAU3g/91DQQAICUTUJW6a2NMNjQqECxFNjEbDgsFAQAAAAAAAAAAAAAAAABKtGkfZV4PBh0pMSADAQphf2NrZDMZJCIlIxwTBQEAAA=="
+  },
+  "wings_unsure": {
+    "text": "I don’t have a word for it yet. My tummy feels fluttery too.",
+    "prompt": "What could Haze try? Look closely. Give it space.",
+    "levels": "AAISJSk8FAcnapyhdTAXHSs5YZdAHXCCXywpbsf/2XsnEgkLFHFvTxQIH05aTjgYBQsqHQgBAAAAAAAAAAAAAAAAAAAEBQUEAgEAADuGyK0xCVRDpeFdmq+ERQoEBDNz0bR4Ly8yKBoKBgcJFC50qNRMg8WqenhyVhENNz86jqaIdtlQOBkMDwkBAAAAAAAAAAAAAAAAAAAAAAQ3lFQHDyZtJkIyM0ddf4deLzQXGjUtN2lsfpCnpJlkJBMKCAMAAAAAAAAAGEnQ9jYKAwArIBx2sbdqa0Q+NCkTREA5LxcOCgIAAAAAAAAAAAAAAAAAE3u9SzhzUwoPJi41EgIBLnqBbXpZMR0rJCshHRACAQAA"
+  },
+  "pingo_meeting": {
+    "text": "Pingo bows by the ball. Front paws down, bottom up. Maybe he wants to play?",
+    "prompt": "Roll it. Watch. I need a break.",
+    "levels": "AAsZOFdudWNJa4BJFg1oi5SOeHNCGw4GSJWMSyJbMBAOX4q6sra6sZRXKRULDAEDBAQEAwICAQEBAAAAAQQIDh2PwtebJgcCACExg9HZsYZJKiMVBEWXmY2iq6awumdFMxwXFgwBAAAAesu80PZ1mY5dX4K43On/mRYFBRARBgEBAQEAAAAAAAAAAAAAABpEVW8zOWJGKDVxl1F0l5SBLhcfCiVVEwMMGVZ5l4uJlGFfUioQAgEAAAAAAAAAAAAAAAAAAAAFFVKTkIhtKiAnEAYBEgkBAAAAAAAAAAAAEnOsrrqaSgsJJTAxJwwDBj9WbH2FfVB1jRUSSI+4n5MyCAIdGQsCAAAA"
+  },
+  "pingo_invite": {
+    "text": "A little nudge! Pingo rolls the ball toward Haze.",
+    "prompt": "Roll it. Wait. I need a break.",
+    "levels": "AF2jaCEkLDqEmYRqgZOANUNIZtnv/7OQVxQRESArTVJIGwQBAQECAgEBAQEBAAAAAAAAAQAFETFthK6lWUxbQDouJB0kTGppYVk6FgwGNFsfCQtZcXtycEoYBCUMECw7TDUlEhQXHERUW04xIxgLEhUUDgMBAAAAAAAAAAAAAAAAAAABARBDq8rMyaWJioR/QwYDAAQIS6DFuG1WPg8IMhAEAQAAAAAAAAAAAIO5lId8m7tajSYYDki4ysayqVwyBQIfFwsCAAAA"
+  },
+  "pingo_toss": {
+    "text": "Back to Haze! Pingo nudges the ball back and bows again.",
+    "prompt": "Roll again. Wait. I need a break.",
+    "levels": "AAIAAAF4nbuYFgUCOn6nUmtrapucntLPmIBlRj0VEyIiIiYjHgkBAgICAgEAAAAAAAAAAAAACidrlnB8ijKKqHaAdoqPgXR/iVcbME5iQyYWCh5eGgsmeZ6vt8GrHhMFZZWvlIdXCQYlV2qOdRMEb7nUzL63iopVICFdWRQRV3d5dWQ9IBANDAoRCwMAAAAAAAAAAAAAAAAAAAAAAQgyntj6/m5q42wfD1qDdo2OjnBnQx4TBQEBAQEAAAAAAB+N5+ltUiUMGA4CAQAAAAACHJqxurSrrF+mcykmjf/QzIdkEAMcEgUBAAA="
+  },
+  "pingo_turn": {
+    "text": "Pingo turns away. The ball is still. Maybe Pingo needs a break.",
+    "prompt": "Give him space. Sit quietly. I need a break.",
+    "levels": "ABEdW4uakDGhvK5XDyM+MTRYYmVZNTI3Yk49Tz0wHhYREgwDAwQFBAQCAQEAAAEBI5YnFAYEi83T7fn/0Fx9mWE6MSsqLikqJQM2jYF7TyEYEBIPBAECAgEBAQAAAAAAAAAHTn6en4k4F42SSwsDBzJbl6OvhCu7u6h9eJGBbzYTKj+GQBoLARpJdYpbOCkSAgEnGwcBAAAAAAAAAAAAAAAAAAAAABFNZ1ElHFSGfWFPJSMiIyEjIxkDAQBOb2NjRSkKGB0cGhofHRMDAQAAAAELEyEwT0UKAg4UFVqWn5V5TREDDiAlFg4IAwEAAAAAAABNeo2Qhop+N5BJGAogidCjn4Y1HAMTFxcLAgAAAA=="
+  },
+  "pingo_pause": {
+    "text": "You asked for a break. Haze stops. You can stay here as long as you like.",
+    "prompt": "I’m ready. All done.",
+    "levels": "AAwscUobF06Oyf+6US4xFRIKCSSLmIeSSxQFASJHs3NiOBkMARgaDgcBAAAAAgAAAAAAAAAAAAAAAAUZUYtZZF0xNTQwPB4DquvokF0hEBEEAQ8ZISUiKCAGAQECAgIBAQEAAAAAAAAAAjVcYAodeHpzTB8mKSseAm5viIliUTYhNFJHSUE6OR0lHiRPeZOWh3eRl0w2K0hoXzVvmKZ5RBoPCgETEAUBAAAAAAAAAAAAAAAAAAAAADWcxrKhgq2gjm5m0bqxmVNXPBoTExERCQQCAAAAQ6PX2+W9q40oJBQ5z8HNxpl7PxoXGBYSCgMBAAA="
+  },
+  "pingo_theirTurn": {
+    "text": "You’re ready. Is Pingo? He looks away from the ball.",
+    "prompt": "Give him space. Sit quietly. All done.",
+    "levels": "AAgSOm6op0pBebykjFc8NSATDgwFAQMDAwICAQEAAAAACSEaIA8BChc/f4qBcj2GoLGtynVGDgIBAAAAAAAAAAAAAAAAAAAAAAAKNmk1OX1UGCoyRnWDNUCBu3qadRAKOKu1y7fQKhRw2v/ezpRzSiIWDhAPBgEAAAAAAAAAAAAAAAAAAAAAHnZ8KlatrtSYREMtBQKf9M9yPhgOJyUlIiYTAwEBAAAAAAAAAg4mMDV+TQkDAB4eQKzLm2RGNhgCHz04JxUPBwEAAAAAABtRj+LnyjEkSrfYvI1RQxURCAMAAAA="
+  },
+  "pingo_room": {
+    "text": "A little more room. Haze moves back. Pingo settles in the shade.",
+    "prompt": "All done. Play again.",
+    "levels": "AAIDBAUFBgNjeGkwMVmWSm+qob2wq4a5pnRTLTVXV0UnIxofGhMNAwEAAQEAAAAAAAAABRItSpRyXmdNKyAcWG13iZpyJCMeGw0KJHGgq6BmIxUFARoXCwIBAQEBAQEBAAAAAAAACRlEcX2QbytznZRyMCAfHSIkS2pqK2dnVy4lPWpfdm1bMC84MDU3X1teeHJOPBUKDwcCAAAAAAAAAAAAAAAAAAAAABoyP0hvk7mJMR0VMs7P/8SOZywWDhEMDgYBAAAAAAEAAAAWE0OWknFwmI8nGD6lenFeUDATEQ8LCgUBAAA="
+  },
+  "pingo_still": {
+    "text": "A quiet moment. Haze stays still. Pingo rests under the tree.",
+    "prompt": "All done. Play again.",
+    "levels": "AAkTDAEQDQwRQXB7fnNtWWcWBCtbZYaIiZF0W14nFxMLJBUEAgMDBAMCAgEBAAAFGStDiK2CeVs1Li4uHARZgYF5UDQxNDMiAy59pZeDak0rHBQTDAEDAwMCAQEAAAAAAAAAHonNtNabXrGegXJKIRhVo5dQQSAMISs9gH1yWHtyIChaEw5HQSwrbX1mV0pBIxwPBgEAAAAAAAAAAAAAAAAAAAAAETNARGyOu48xHxQzx8//ypFnMBYPEQwOBwEAAAAAAQAAABUTPpSYcHmWkiYYOZ+EbmJVMhMRDwwKBQEAAAA="
+  },
+  "pingo_end": {
+    "text": "All done. The ball can wait.",
+    "prompt": "Play again.",
+    "levels": "ADuw4vDK12sjH0Gm6+nu2ZhoQigVFBMPBAEAAAAAA2S0Jxbc//fw8scYBy89lKGckYGzpq/YmU4SByMgDgIBAAAAAAAAAAAAAAAAAAAAAgQDAgEBAAAAAAAAAAAACA4LEW664d2wqZvmojodIlhnUkI8LCUYGBcWHxkIAQAAAA=="
+  },
+  "reply_hello": {
+    "text": "Hi! I’m happy to see you.",
+    "levels": "AAUgaNX/8ePSpnFEJRcTCQEAAAAAAAAEH0Via1RDSkVtq6gPBWaDRB96QigjJCphdnV1c2V4VjcfFg0JBQEAAAA="
+  },
+  "reply_thanks": {
+    "text": "You’re welcome! I’m glad I could help.",
+    "levels": "AAMMGHjg+daUbUglHii2irn//cJJDAMheo5/bkMjHhgTDwIBAAAAAAAAAAAAAAEWOEVxZzcTAzE8WpTA3PTPUbqsmhgUUYA3MTFAU7b534g6HQMBBgsJAgAAAA=="
+  },
+  "reply_hug": {
+    "text": "One soft robot hug for you.",
+    "levels": "AAQWMJK53+P3fUdMTkZYzvDouxoKDBIicPTy8+08hv/n0G8mNEZZpbeBKRUJCwkcb5CMh2pKQkJENTgqGxIHAQAA"
+  },
+  "reply_love": {
+    "text": "That makes my little robot heart glow!",
+    "levels": "AAQFJ01hYB0DEz1YYFUtFCIfD0t1cWVVOzQwLWzBk3ewl2AvIhoUG0WTqLD4kxUskKOlaREOGRcba7erZiMEAQgHFkNJR4Kj0//14czHhjghGhIOEAoDAAAA"
+  },
+  "reply_proud": {
+    "text": "You did it! Let’s celebrate.",
+    "levels": "AAMGAQUZOY7w3b9VLwszfufm2n2luYYrBi8MAgMDAgIBAQ1AoY8RDisuN0RU2eSAff9PFxGLllo/NBgMATcZBQEAAA=="
+  },
+  "reply_happy": {
+    "text": "I’m smiling with you!",
+    "levels": "AAcgPGGFqK6adpqdQTw3LTs4Nn2mmuPo3v/jp5+vmqCUdKiso7C3oR8HDR1Ji6/P6ZJjUTQdFAsCAQEA"
+  },
+  "reply_laugh": {
+    "text": "Hee hee! My cheeks are glowing.",
+    "levels": "AAMNYqzd7//uaE+O7eHL1Oj178SUlImKRxoHAQEBAAAAAAAAAAMfGxYGDEI2L3xxERQsJiw/FwgLKEdnfYuSbFs7JBoXEw4UBwEAAAA="
+  },
+  "reply_tired": {
+    "text": "Let’s rest for a little while.",
+    "levels": "AAMEBgYGBAMCAQAAAAAAAAAAAi5ieCkNLkAfGECGoJlkPS4KFxUIEn6Wgm9FNUR7fV2Gd0ogM4vD3Oz/nWpNQTMsGA4XFAUBAAA="
+  },
+  "reply_sad": {
+    "text": "I’m here. You can tell me about it if you want.",
+    "levels": "AAQuRUpJSEVFJRcMDRAVQniRmf+ce1QmDxUXCAIAAAAAAAAAAAAAAAAAAAAAAAAAAAACLIVHBitxmqVTPis3VIq80OLh8bjLiiEsse68lDo4Fx9EikwLDyWftWxilZ+WnYZpNxYRBSYcBwEAAAA="
+  },
+  "reply_scared": {
+    "text": "I’m here. We can go slowly.",
+    "levels": "AAUUKkRYYjgjJ26zrv20hlZBIBgHAQIDAgIBAAAAAABEp7keJFusrE2pznc2LD1ALziZ0uj/619IQjcxHREHAgAAAA=="
+  },
+  "reply_angry": {
+    "text": "It’s okay to feel angry. Want a pause?",
+    "levels": "ACGkWgcePSwRQeX/bREELidIiaO1cDBNVxsJCVSoqIJUXVRqfY2Yp2UrQ0M7LB0UCwMBAgIBAAAAAAAAE0WE79CapUcJBBkoKFqJsdXe1cJORDg/LQ8CAQAA"
+  },
+  "reply_company": {
+    "text": "Of course. I’ll sit here with you.",
+    "levels": "AAUOFgoGARspKkePpIxiNBgeKygpJSUKAgEBAQEAAAAAAAAAAABZXWk8KDk4OUJpgVQ9MkSM0/+4TH6JPgkNMFqcmZmZ3GQwGBANCAEAAAA="
+  },
+  "face_happy": {
+    "text": "I am so happy!",
+    "levels": "AQIIESJCVmVucWGDZT0xPjpBRkFKUL/HxaVtgmpdgJXi//KTDgUsn5VuShgREQoCAAAA"
+  },
+  "face_surprised": {
+    "text": "Oh wow! That surprised me!",
+    "levels": "ACWElZh7VS4jSpnm6vrj3c9gJRgMAgUFBAECacKKDRQwO1V4IQQDDx1utuD/tK23dksXKUd5k31AOigaDwYBAAA="
+  },
+  "face_sleepy": {
+    "text": "I am feeling sleepy...",
+    "levels": "ACU1V12FjrHl+Lenu9lVEQsJCgpaXJChpMbC0Musa0JST09TPiRE3Nb/8j8IK5mEc3p3ThYDAQEA"
+  },
+  "face_excited": {
+    "text": "This is so exciting!",
+    "levels": "AAM0e31KMD9Gh31FPD5FPUJGRkx6w+TPdpDaWlsPA1dKQUc/R5ur/+O+cHVBkY98YDYfFhUTEBYMAgAAAA=="
+  },
+  "face_confused": {
+    "text": "Hmm, I am confused...",
+    "levels": "AgMEBhspQpjWdmtAJiIUExALAwAAAAAOd9X/15yImZtvGSBUko88Cgg5hLWo8ollPiYYJTcjCR0HAQAA"
+  },
+  "face_love": {
+    "text": "I love you!",
+    "levels": "AQIDBAQDAgIBAQEBAAAoW4BtiDc5Pm+/6v+aDQswgp6wk6rHUj0gGAwGAQAAAA=="
+  },
+  "face_angry": {
+    "text": "I am not happy about this!",
+    "levels": "AAIGESAsN0VQT0JXa3mDk6Omn10HBRswKCMkLDA9btf/yRMGLHlvpKRPGTF4hGlHDQMBDFFeOiYPHiMnKRwKAgAAAA=="
+  },
+  "face_winking": {
+    "text": "Wink wink!",
+    "levels": "AAIDBgcGBgIaMVSCn+T/p4cmEiM7VGGZl+7s3NTUzH0YJzEmBgIBAAA="
+  },
+  "face_sad": {
+    "text": "I feel a little sad...",
+    "levels": "AAQtTkQpDAYDAgx9hIZ3s6KokoBtVlI5hv+eQpPvrls4QkA1QkuUudnHs8PD0IY2QiYDAgEAAA=="
+  },
+  "face_scared": {
+    "text": "Eek! That is scary!",
+    "levels": "ABIjfcnM183JtqQyBwIAKCYXBgEAAAAAMKHZuWCUcE0yKycuIQIQW6nG08LY/7msrLFdNBUTDQQAAAA="
+  }
+}

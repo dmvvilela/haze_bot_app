@@ -38,23 +38,6 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
         language,
       );
   String get _question => opening ? t.stories.feel : t.stories.tryWhat;
-  String _label(StoryFeeling feeling) => switch (feeling) {
-    StoryFeeling.both => t.stories.both,
-    StoryFeeling.unsure => t.day.unsure,
-    _ => feeling.picture!.text(language).label,
-  };
-
-  String get _narration => [
-    _line,
-    if (_action == null) ...[
-      _question,
-      if (opening)
-        for (final feeling in story.feelings.keys) '${_label(feeling)}.'
-      else
-        for (final choice in story.actions) '${choice.label.text(language)}.',
-    ],
-  ].join(' ');
-
   @override
   void initState() {
     super.initState();
@@ -154,7 +137,13 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                     ? _rest(context)
                     : _page(context, wide ? null : scene);
                 final controls = StoryControls(
-                  narration: _resting ? null : _narration,
+                  narration: _resting
+                      ? null
+                      : story.readAloud(
+                          language,
+                          feeling: _feeling,
+                          action: _action,
+                        ),
                   end: _action != null && !_resting,
                 );
                 return Align(
@@ -282,7 +271,7 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
             _Pair([
               for (final f in pictureFeelings)
                 _Choice(
-                  label: _label(f),
+                  label: f.label(language),
                   tint: f.picture!.tint,
                   onTap: () => _change(feeling: f),
                   picture: CardArt(picture: f.picture!, size: pictureSize),
@@ -292,7 +281,7 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
             _Pair([
               for (final f in [StoryFeeling.both, StoryFeeling.unsure])
                 _Choice(
-                  label: _label(f),
+                  label: f.label(language),
                   onTap: () => _change(feeling: f),
                   horizontal: !large,
                   picture: f == StoryFeeling.both

@@ -119,6 +119,8 @@ flutter:
     - assets/images/
     - assets/pingo/
     - assets/sounds/
+    - assets/voices/hybrid/en/
+    - assets/voices/hybrid/pt/
     - assets/voices/haze/compact_wit/
     - assets/voices/haze/compact_wit/pt/
     - assets/voices/haze/warm_circuit/

@@ -1,0 +1,234 @@
+{
+  "end_bridge": {
+    "text": "Dois blocos aqui, um por cima… Meu carrinho passa por baixo da ponte!",
+    "levels": "AAMHM4mph5MuIRgQDAkIGChPb62kOQcDE0IVDy1cPy4EAQEGECIpKSkrKBwMAwEIFSkxMS4fDAQCAAAAFC8zHw4ODAsMCwwNDyUzLCssHxUUOVFXX05JJA4EAQAAAAAAAAAAAAAAAAAAAgklOE1oLg0CEU+hipM8MTc2IiIuPg0EAUG2trsWCy6TTAgDFE9+WkESCkjl0v/7q1wnHh8mKAeI09EaCQMABzA8Pz08Tj8pEwcBDhQcIywgDAQBAAA="
+  },
+  "end_rest": {
+    "text": "Vou deixar os blocos aqui. Minha almofada é macia. Posso montar depois.",
+    "levels": "AAMHCRZgdHh0EAtgg287GRcZHjBWUmI0UzYrFxAOCQcUKBtqhJiJemkUBAQYMTQcER2BuEsMAwAFCyUwNC4zIQwCAAAAAAAAAAAAAAcPEyEfGxQVKUJWY1MgGSQ4LgsDAwIfkISewebeh04MD4+Bd3RhLwcCFSdBTUUVSGtwbxcSEA0MFhwdHy1IPhsOAgAAAAAAAAAAAAAAAABKpc3myf9eFRERLD4VFkBuV0YtGwMfmXOFXiwPLDgoBAECNoSjp4BucEEZCgkGAgAAAA=="
+  },
+  "end_earmuffs": {
+    "text": "Com meu abafador, o som fica mais baixinho. Tum, tum, tum.",
+    "levels": "AAY7TkcaGDY/UmqzpX8WRLqcbAwEBW+Xkn4WDgszt7vZ9f+MNj45HhUSEA8SOoZyVToZCQQnPBQFSYx0FRVqaHtsIxgRH8CgvFAjGRseHBgpKigiHx8kLigmEwcBAAAAAAAAAAAAAAAAAAAAAEFvaF5RUUApGRMJAQAAAAA6Ti0tLQ0EAABRZFdIQD89NCUVDQUBAAA="
+  },
+  "end_meadow": {
+    "text": "Achei um cantinho tranquilo perto das flores. Dá pra ouvir as folhas.",
+    "levels": "AAYnWGRfMBYYGBgZLHFgLScoIBUNAwo2ZTASBwYJDh4ZHSEkHAUBARciP0QvHQ0EAQQjOTg7Ni4rLjEoBQEAJYFuaXEwGQQBDCsYC2JUaXETEQsGAgIQG1uHiYSkjGxBIyMxOScMDQoIBQIAAAAAAAAAAAAAAAAAAAAAAAAAAAMICkOQlL3/8tFiDQQtQZWWyHlDEgoWMS8sSHqKdDUSDQsJAwIHNG6OutK7KCFoaXFXQzUXCwwIBwMCAAAAAAAAABEGAQAAAA=="
+  },
+  "end_close": {
+    "text": "Fico bem quietinho. A borboleta pousa na minha mão. Faz cócegas!",
+    "levels": "AQIkIwsCCSMxDwsJeHZaOCcOAwxGoapeCwMCCBAVGCAlIyQfHiUzNiwbCwEAAAAAAAAAAAAAAAAMNG0rHFDsnldSHw1OlmxLLGR1ckAFA2WIJgUCADietpBhMBIsm1IbWGoyGCMfJkVlbyIfJWxngHdnTDUsFgUBAAAAAAAAAAECAgICKitjZWBTFxUWFRACAQASrOxllf//RBYREhhNPx8NIKTP+tA6FhQTDwsFAQAAAA=="
+  },
+  "end_space": {
+    "text": "Dou um passo para trás. Daqui vejo a borboleta tomando néctar na flor.",
+    "levels": "AAMKDnS9pLK0VkUkGRQCAQBjsa7HsIk3FQ0NDTIoCwEDiaVceINqCAMSPW9+lJiGTTwbDRAODAgEAQAAAAAAAAAAAAADBwqdzqhKCAMAECNAREI8MhcOCGG48P9rLiwmK32jsLEaFQ9TlYE4NCwaMKFuXUs3n9bZ62wNBEzQehAEABxnh08ZHSl0bXODViEUL0FBLRYYFhtOUWpwd2sJBAkBAAN6aWJCLh8vYXZsDwUDAwkhW3+IlHhYKw4DAQAAAA=="
+  },
+  "blocks_opening": {
+    "text": "Coloquei o último bloco lá em cima. Balançou, balançou… A torre caiu!",
+    "prompt": "Como será que o Haze se sente? Triste. Raiva. Os dois. Não sei.",
+    "levels": "AAYvPD43PjQ2FgIBBzZoTmFNJz9KNiYiJiooDQIHDhQSGSYgCwkWI15ne4toMAQIDTQrNlU7LSUpFwsMDQwNGSMmJSMjGRUmPkAqDgYBAAAAAAAAAAECA0xdi3E0dZVNIxUMDw4KDjFz3feTKAhAnLh8IkR9aEIaDxARERA2UXu30/b/zr6ELgUCAAAAAAAAAAAAAAAAAAAAQaqDDgQAACxw15onNz8GAgAUbpOTnDo0Nz5RbmxaSh8IAQAAAAAAAAAAAAAAAAAAAAAGRGx5NxEiKyQRDQw4VEIkanqBaScEAwYaNDkgFBUiRGBtLyUVDw4VGg8MCQwZFQwNCgowKiokGhEGBg0ODAwGAQAAAAAAAAAAAAALKBsuMTMzQBwUEw8HBQ8SEBMJBAEAAAAAAAAAAAIIESJheqnBtK5bcF8YDAcSQTAXCQIAAAAAAAAaGyQxIRcQDQcFBTdzeIORpMm8nz8jGxEIDA0PDAoFAgAAAAAAAwYKRFpINiYQDw4OCxVHMywfDAIAAAA="
+  },
+  "blocks_sad": {
+    "text": "Estou triste. Queria mostrar minha torre a um amigo.",
+    "prompt": "O que o Haze pode tentar? Fazer uma ponte. Fazer uma pausa.",
+    "levels": "AAoZHxgQCAEdVVc6NQ0DAQAAIBQ6PkhOSUouEg8NBwEHEhYpOyYVBgIAAAAAAAAAAAAAAAAAAAUcQ6CVGiYkJHV2WxwSIVRoi0IZEAQDLF6cpUYyIBgkJ0ZQPwoCAAA7iaiuyP9pOjU4L2FcXjYcGjRSYT8TFBYiISUqLiYNCRQ4VkIlFgkCAQAAAAAAAAAAAAAAAAAAAAsdQRIDDjNhS11cYEk8UJqLMS41HhU3LgcDC4XAqX0UIC8SBBdFSkkuEwYBOoiSoHwjFAQBAAAAAAAAAAAAAAAAAQNUkYNlGxIsa7CMQTEbQLTX1hIHACBzdnNmRDUOERsZGhIHAgAAAAAAAAAAAAAAAAEFnrG6IBktaKMfNisUUMfyzBMGABPD6/jcxmhOGA8MFhEDAQAA"
+  },
+  "blocks_angry": {
+    "text": "Minhas mãos estão apertadas. Estou com raiva. Deu tanto trabalho!",
+    "prompt": "O que o Haze pode tentar? Fazer uma ponte. Fazer uma pausa.",
+    "levels": "AAULECAcHipHVEoYEw4MEx9cSUU4ODUmEhMnLxkPCAEZWEgrR255BwQKNjAmDgYBHGV+hIuPOw5PQDQrFgoJBwMBAAAAAAAAAAAAAAAAAAAHGx8WDQcBHFBoVTcIAgs0Oj5CMCIkLn/l7a6qmxMJGEU/FgYBAAAAAAAAAAAAAAACBQYeOlNBRCAFAQAAHmFveWQRBQocCQIHNaeno1sODIqlyef/t4EtI1lIIRIGAgAAAAAAAAAAAAAAAAAAAAAEFjwVBQcbWEVSUVdGN0F6ki4mMxwTJTUIAwRYs4qOFBopGwUGO0BFMRQHASNviIt8MRQHAQAAAAAAAAAAAAAAAAACL4RybBoQHlGRljQzFxyTv9YUBwIMWW9mYEI3EQ0YFhcSCAMBAAAAAAAAAAAAAAABAn6SvCMVH0yVOC4sEjaf09QTBwEAgt3V0rpwTR0PDBIRBQEAAA=="
+  },
+  "blocks_both": {
+    "text": "Estou triste porque caiu e com raiva de ter que recomeçar. Sinto as duas coisas.",
+    "prompt": "O que o Haze pode tentar? Fazer uma ponte. Fazer uma pausa.",
+    "levels": "AAYaQFAnHgkBLX2whWM+CwIAAzgyUVRWYl0jFgoCDRJLWDUPAgIBAQEAAAAAADZ1mmQfBAEsVUxNIgUBBR//0tfekos9NkNTWWh4cmZ2ZVVlVAwDAUaKdlBHOy4jJ0CuzM3Hw4pQFA6mzawXDixDFwcBACY/UyAFDBw7PDlKiy8GAhZSgBQaRUxFHBAQEkFxf253RB8LAgAAAAAAAAAAAAAAAAAAAAAAAAQJDA4SGTQzKRoJATnOo55sJRsPFkE/XL3kMBoUBwELMHG4lpa/rzQYFzFLQy8SEQ0IAgAAAAAAAAAAAAAAAAAAAAABFz0hCAEWXE9WXGFPPEF+pzYpOSAXIz0MBAJSxJanFxsrIAcBPkVMOhYJARpyk5aUOBcKAQAAAAAAAAAAAAAAAAACJo5+gB8SHFKXsTY8GB2Xx/giCAMHVnxya00/Fg0aGRgWCgMBAAAAAAAAAAAAAAABAnml0UAYIE6eVTEzFDOj5fYdCgIAdPHs686FWCMSDREVBgEAAA=="
+  },
+  "blocks_unsure": {
+    "text": "Ainda não sei. Posso olhar para os blocos com calma.",
+    "prompt": "O que o Haze pode tentar? Fazer uma ponte. Fazer uma pausa.",
+    "levels": "AAola6RvSTEiGxVAcptTGD9EOSYjEA4NCwoRUF1bVWptUC4aDAIBAAAAAAAAAAAAAAAAAAAAABdcZ4twaRsREA4ONmSCXEsfHGpjyeDnvxUGARIqOj0iGBENDBUvbpShu8RnCgQCKTo4Gx4bBwUyUDg2HQ8CAQwxj7Hc0//oybBhLh4hS15YSy8eEgcCAAAAAAAAAAAAAAAAAAAAAAobRBQEDiZnTmBgZE8/T5afMy44IBYzNwgDBnfNp5cWIDAZBglISk41FgcBMoeWoo4tFwYBAAAAAAAAAAAAAAAAAQJFmYpyHRIpZbChQDgcLLLh6RUHARhxf3huSDwREBsbGxMIAwEAAAAAAAAAAAAAAAEEnLTOIxkrYK8uODAVScP65RQHAAGz//vt0XpWHRAOFhIEAQAA"
+  },
+  "drum_opening": {
+    "text": "Tum, tum! Um tambor começou a tocar bem do meu lado. Que som alto!",
+    "prompt": "Como será que o Haze se sente? Medo. Animação. Os dois. Não sei.",
+    "levels": "AAhEMjY9QishFwcBAAAVPj46QEZOSi8ZFRUPCAEAAAAAAAAAAAAAAAoNEBEKAgAEUkQxIRALCSZofI93KxYDAiMzDA8jJygPCwgJHSVmmZNJBgMhMjgVAwEPWWiIYzYlCQgHCG5mKyEYEgcoLBoKGiU2REA8NDqBqrnDu4dLDhM/NhkHAQAAAAACBBcySCoUFBMQDyBLXUhQNxoYNnilqs7Y77+MWy0FAgAVLSMGAQAAAAAAAAAAAAAAAAAAAAAajcddEhwuJQ8NDRc7ZEIucoV/aigFBAoiPFAjIiw+WW1RICMTCwsVDgoKDBkVCwsKLltFJRkQAg0VFAUBAAAAAAAAAAAAAQYLGi46VXaSiCkOBiAeEwgCAAAAAAAAAB0uJQwUFQ4fZ25xLA8MDQwMCyw9Q09PUSsYCgMBAAAAAAAACxMXEA4ODg0FBiR8jKK91+L/8KV/bzYbFQkLCAkHBQIBAAAAAAAAAAIHGTE8JyMaDBAPDwwNJCksODkpDwIAAAA="
+  },
+  "drum_scared": {
+    "text": "Estou com medo. Levei um susto com a primeira batida.",
+    "prompt": "O que o Haze pode tentar? Proteger os ouvidos. Ir para um lugar calmo.",
+    "levels": "AAQYMEgkHRwNAwldZ2lbTRUDCDyHUFc/EhQqOkFKQ1N/4OU6EA0XkYBTPCcVBwIAAAAAAAARHVbLwrMYDQoYqrlRLCsmHx8gGxcbFhQTFh4fISomICYJAxopEQMGHjRaY3JXCAMOIjIuHhwdL1Jhb3pXm6s0DA1v/uRsDQQAAgkPGBocHiIvJgkIF2ByVCkNAQAAAAAAAAAAAAAAAAAAAAALHTgQAg0xVENTU1Q/NkmLdyspLRsSMyYGAg95ppxmEx0qDwMZPENAKRAFATp3go5sHhIEAQAAAAAAAAAAAAAAAAAeQHtqNAYCDV9KSDAWDxIUNXl8YlIrYGNMHxERK3tob0QfEAsICRsiJCcpDwcUHx4XDAoKBwMBAAAAAAAAAAAAFic2RUQ5DAIBAGGOrJtVZFs0JCIfJkNGLBALHGrKqq4sGQgBAAANT4Wixv+yZD8UFBkeFgkDAQAA"
+  },
+  "drum_excited": {
+    "text": "Estou animado! Meus pés querem dançar. Meus ouvidos querem menos barulho.",
+    "prompt": "O que o Haze pode tentar? Proteger os ouvidos. Ir para um lugar calmo.",
+    "levels": "AAkVM0kiGhUWCQEAOGOBeWRtw+q4LhUnODUVEktylKGkqNO8SRERPFxcTy0aDAUBAAAAAAAAAAAAAAAAAAAAAAAABxUqU1VkWx8lGhACABNqTVZmVS4gIRICCmFslF1GMBQRDAlDTSkZERAUFhMTTYiUmauMLBIGAQAAAAAAAAAAAAAAAAAAETt0mIZXHyAbnp6IRhoLCBElKCoNBxsmFhIGAQlMU040Oh8WFBU2PDASJSwRDQoOXsiwo09VRCcpMiUeIEAwEQcCAAAAAAAAAAAAAAAAAAAAAAoZOxEDDChZRFVSWUE3RYWFLCkwHBMvLAYDCW+ulngUHSoTBA8+Q0MsEgYBMHSJj3EnEgUBAAAAAAAAAAAAAAAAABc3fW4/BgIJX05MNhYQEhQyc4RjWyddZ1EkEhEie2pwTSISDAkIGCIkKCwQBxMgHhkNCwoIAwEAAAAAAAAAAAAVJTZESDwVAgEAX46spV1fYDgmIiAjQ0czEQsVaMqttzAeCgEAAApKgqfA/8lqRhQVFyAXDAMBAAA="
+  },
+  "drum_both": {
+    "text": "Estou animado com a música e com um pouco de medo do barulhão.",
+    "prompt": "O que o Haze pode tentar? Proteger os ouvidos. Ir para um lugar calmo.",
+    "levels": "AAgYIBgSEAcBACp0bnJpeIA+FBcaHhAPEBJFX3upt6qfUhQLGkM2DQMBAx8rKDRJRzYPEBIaKiMmKy40IxIPHi4GAQAQRIJrUBMCAQEAAAAAAAAIDxsnBgEGNUc6PTYyFwoEAQABUtj/3phECwMHRjgOCQ4vPhwSFBMpRVlynKQZCiEwHQgiLi0JBm/Ka3UxJysxKSooUk5FUVVSSjUjGRELAwEAAAAAAAAAAAAAAAAAAAAADyYeBwEMOzw6QUQ4LStTeC0dKBkQFS0JAwEshW19ExEdGgcBJjI0LREIAQhLZGlpMxAJAQAAAAAAAAAAAAAAAAAEIlBcRQcCAS5JNzcWDQ0OFUZoVEsmOk9HKhMMEUtXVkolDgsHBgsZHBwkFAcHFxgWDQgIBwQBAAAAAAAAAAAACxckMTcwIQMBACddg4VfNVk5HxwYGSo2MxILB0N7lYtbHAsDAAAGH1JzjqzDWEYXEBAWFgwEAQAAAA=="
+  },
+  "drum_unsure": {
+    "text": "Não sei bem o que sinto. Só sei que quero um som mais baixinho.",
+    "prompt": "O que o Haze pode tentar? Proteger os ouvidos. Ir para um lugar calmo.",
+    "levels": "AAMIGjQ2NisWDQsPJjMoIQoJRD0vJS0zKgwCAQouOhsTDA4LDBIaGRsYEAgBByVHMyQSBQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQkNEnP/wKplGhcRDw4aUYtWMikJAgoiKw4CAQMePZFYV3I9OSonJikZDw8NIlM1LhgWWlNmRCETDKmBaIsoICwrHBkYHB0aFRQXJCwpHxIKAgEAAAAAAAAAAAAAAAAAAAAIFTIOAgohSzpIREw3LzpwcCUiKRcPJyYFAghclIBmEBkkEAQMNDg4JRAFAShgcXlfIBAEAQAAAAAAAAAAAAAAAAAULWhcNQUCCE9BQC4TDQ8RKmFuVEwhTldEHg8OHGhZX0EdDwoHBxUdHiIlDgYQGxoVCwkIBwMBAAAAAAAAAAAAER8uOT0zEgIBAE53kYxPUVMwIB0bHTg8Kw4JEVeqkpsrGQgBAAAJPW2LoteoWjsRERQbEwoDAQAA"
+  },
+  "wings_opening": {
+    "text": "Uma borboleta passou voando pelas flores. Agora vem na minha direção!",
+    "prompt": "Como será que o Haze se sente? Feliz. Medo. Os dois. Não sei.",
+    "levels": "AAUgKyQWFURibxsNCGN7ZCspFgo6elRLTVRli4NgDAM+WEAHAgt1jHApEAsLCgktYWpIMxILChYyMDBTj11eXlstEh8wDAQBHjVGVzEHAwICAgENU4B4FAsHBAIFIy9ykZ29yLu0rjQcGhshJCQTCgYHBgUCAAAAAAAAAABfoYkSDmTjl2vNoxsQMB4aEj9VWSgMDQ8SFhIUIDEhCg9QPjM9ODgcDw4MDz1SW19ndFAtJR4OBAEAAAAAAAAAAAAAAAAAAAABPv/FMRU5QBsXFjSbfW3GymgOCCY6Rms1SKbTy0o1HRotLBMQDyk+HxQVEiqPaltGNjgjCSIrJSUnDwMAAAAAAAAAAAAAAAAAAAABAgQFK4CrliIbKi44Px8OEw4LBwIAAAAAAAAAAAAAAAAAAAcNNFVdh9PUIBEOMSgXCgIAAAAAAAAAATdDMR8UEka9uHhhPxcRDQgDAAAAAAAAAAAAAAAFCzg9MB8VDhAREhkhn6S+gSoGAgAAAA=="
+  },
+  "wings_happy": {
+    "text": "Estou feliz. Adoro ver essas asas coloridas.",
+    "prompt": "O que o Haze pode tentar? Olhar de perto. Dar espaço.",
+    "levels": "AAYaMyIQAwUzPkknBgMCJywoHyMgJyUzMTIuHBELCQYDAAAAAAAAAAAAAAAAAAAYOT4SBhlNdYNcQU8/GA0HSYmRa1xNTB4LDCdSVzQUDg4gc5XP//+zQRcaT2AmEhAHAQg5VEYuSVVPTRcnKCs3PSYJCFRFNSANCwwIAwEAAAAAAAAAAAAAAAAAAAAADSU4EAIOPldKWFxUQjpUnHAtLi0aFTofBgEaj66tVBUgLA4DIkJIQiYQBAFJgoeZYxwQAwEAAAAAAAAAAAAAAAAHInatPy4xhaCgTzkpDAobHQcBAAA7Oj06P1ImEAcFAAAEEw8OCgUBAAAAAAAAAgMIWbLn7/OJNSsoGhIQDAIAAB5wkaSVWRsODQsJBAIAAAA="
+  },
+  "wings_scared": {
+    "text": "Estou com um pouco de medo. Nunca vi uma borboleta tão de perto.",
+    "prompt": "O que o Haze pode tentar? Olhar de perto. Dar espaço.",
+    "levels": "AAsULT8fGBQNAgAfT4d3TSAJARU0Ly0iEAoFAQQ7jbnHuUwZBAEPLiYMCxtDOxgSERMwQ0pgco6NhlQSCilbPjMmEggGAwEAAAAAAAAAAAAAAAAAAAAFERkhPj4/QkUrIhkDARV7y//LNBEKChcpKCokFhdIcHcsDgs1iKk/MCcRE12aaVEiOG57fRUEBllRQwcCEFZMKSMXDBI6LAkCAAAyRj1DRU4qGAoBAAABAgAAAAAAAAAAAAAAAAAAAAAADSY0DwIOPlVJVV1QQTdZnGQrLisZFjsbBgEcjqqrRRYhKg0DJkBGQCUPAwFLf4mRXxsQAwEAAAAAAAAAAAAAAAAHI3apOS00g56aTDgnDAscGwYBAAA7OTs4P1AjDwcEAAAEEw4NCgUBAAAAAAAAAgMIW7Ld6vCALionGhEPCwIAACBwjqKWThgNDQsIAwIAAAA="
+  },
+  "wings_both": {
+    "text": "Estou feliz de ver a borboleta e com um pouco de medo que ela encoste em mim.",
+    "prompt": "O que o Haze pode tentar? Olhar de perto. Dar espaço.",
+    "levels": "AAUdRGQyHhsWFBAJAQADcXiDiE4YCAQEIFd7QxkmKTAqGxEPFCcsEg5IkW1UT5qhURUNJq2jTUUkEjawrnZsO2GDlqGKcAgEABqxnYtnMQ4CAQEBAgICAgEBAQ4nQzkPAgAABTlTUEY/SkwpEw8IAQAAAAAiWJGptKWDc0cLAgM+a00iDQ4nWDMaKDlc5LQXDjxBDwMDBRU3OTSA06Krvs55MILIPisWFQgCDkf/t9K9m0QdEQYCHEEuKhoUIiopIxsSDAUCAAAAAAAAAAAAAAAAAAAAAAgXOxEECyBYQ1JQV0Q2QX+LLCcxGxMoMQcDBWSvjoMTHCkXBQc+QEQuEwYBJnODi3omFAYBAAAAAAAAAAAAAAAAABZTm24tKXOFnmY3MA4JEyEKAQAAFkU4OTZRLhUJBQEAAhAPDQsHAgAAAAAAAAACBkiH1tbspUYrJB8TDw0FAQABUYOUm2olDA0LCQUCAAAAAA=="
+  },
+  "wings_unsure": {
+    "text": "Ainda não sei dar um nome. Sinto um friozinho na barriga.",
+    "prompt": "O que o Haze pode tentar? Olhar de perto. Dar espaço.",
+    "levels": "AAIMOFtHOyghGQ1UTzkcPDMyKBMLDRBgdC8nEit+xuiMOkQsJR4WGk6Eh5Cy1GgdHjYzKBsNAwAAAAAAAAAAAAAAAAAAAAAAAAACBQgLDQ4iPS0oHxkRBAEALmUrHBgKBAICAg0lSWVtSD42NyMfGxQXKTInHRQdKhsoYHtgDrnd9HwgISciHyQnIAsVYGxoLxQFAQAAAAAAAAAAAAAAAAAAAAANIzoRAg48WUpZXldDOlWcdS4uLxsVOiMGAheJtKxdFCAtDgMiQklEKhEEAUWJi5tlHxEDAQAAAAAAAAAAAAAAAAcic7NDLy6GoqRTOysNChofCAEAADg+Pjs/VScRBwUAAAQTDw4KBgIAAAAAAAABAwhXtenq/5A4LCgbExANAgAAHGySrJpcHQ0NCwkEAgAAAA=="
+  },
+  "pingo_meeting": {
+    "text": "Pingo se abaixa perto da bola. Patas da frente no chão, bumbum pro alto. Será que ele quer brincar?",
+    "prompt": "Rolar a bola. Observar. Quero uma pausa.",
+    "levels": "AA0kJSklHxkYFRApMiARDA0NH1KGl5ATCgta0t/GcGojHyEiOW5SCwMAACqBYVlXPCUDBBUsDg+WaKONDgoZcG5lcoOcoEBAWV86EwoCAQAAAAAAAAAAAAAAAAAAAoXb6//nmhIFAUB8Zz4aEAtqX2c+CAMCBCZOSS4kDgIRGCUVFCgrMisbHhsWFx4tXHWGkWF1RCkcCQEBAQEAAAAABAgLKml0XTgwFw8MCgkqUGJTTEApDQcDBi9hZj5CULmesbK9oKt0LQ0CAAQuYkopIA0EAQAAAAAAAAAAAAMGDRA9bUxLX6WHlEEIBQczakImKQ8CAApWVG1KEg9hNTIYFA0CAAxOk7vXz828ki4QBwEAAAAAAAAAAAAAAAAAAAAAAQg6cGhXT1BumZybX1J6byANDVxiaHd2WjInPiQSBQEAAAAAAAAaZYocHEQmEA0MJC+CX0gVDEO2vJh9QhYHAgAAAAAAAAAAAAAAAAAlLJamvHo4PTQ7EBl3lYoMBAAAeZyhmHxwbEQSDw0PBAEAAA=="
+  },
+  "pingo_invite": {
+    "text": "Um empurrãozinho! Pingo rola a bola para o Haze.",
+    "prompt": "Rolar a bola. Esperar. Quero uma pausa.",
+    "levels": "AAcYIyxTRTs3DwMBCVJXVW5IOH7rg3tCNzUhGxgWFyE+Pj9CRjwnFxkwQkptc0cqGAYBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEj0/OzAhFxYOO4qQSjMsP3zN5v/GbYC2wm4ZER2mnpeinIiI6LgWBgEqrLe51U+Gf2w4IRUdO3m11qNlODIvNCMaEREODAMAAAAAAAAAAAAAAAAAAAAAAQYKFiw/RkIvKzhXcWxyVkdjYxAJCDRHRERRU1cwNkBBNh8NAwAAAAAAABw0EQsBAABTS3WyUl2Ersrh5N2qJRUKCAMBAAAAAAAAAAAAM0O31mxOTCwSFXu2whIGAgACptrav73ktqZwRRkTEBUXCQEAAAA="
+  },
+  "pingo_toss": {
+    "text": "Voltou pro Haze! Pingo devolve a bola e se abaixa de novo.",
+    "prompt": "Rolar de novo. Esperar. Quero uma pausa.",
+    "levels": "AAYJClFhYEtUXw0EAAAFUneIYWI6CQMHG25yZllQTrj/cWFjVVpAHhoXGSw4Oh0MAgEAAAAAAAAAAAAAAAYkJyQcGBoPKjoxEQo3vahzFRATcGtnckMPHXuVj5hBEQwJGGNufGdsZlVPS1dbSl4pJSYTEBAMCxAvZWyljSUJBwqkvJy0bFYfFxgdTElIEA4XJSYZGBU5R2V4goR2Lg4NDRENAgAAAAAAAAAAAAAAAAAAAAEDH1dcSjs3N256k1MvKQ4LGjEbFDJMWYS2tk8QDRYhEgUBAAAADBYPCgMAAC4+hrA5dYS92bmULRkLAwEAAAAAAAAAAAAjYoaJWjs1IRJhjIEJBAAespapt5iCaUkUEBI2OiYPBQIAAAA="
+  },
+  "pingo_turn": {
+    "text": "Pingo virou de lado. A bola parou. Talvez o Pingo queira uma pausa.",
+    "prompt": "Dar espaço. Ficar em silêncio. Quero uma pausa.",
+    "levels": "ABdONywlFA0JJToeCw0sKCEiYX+WmjsQDBEuJiIoaZuhno2IcyoKBhQbEgkCAAAAAAAAAAAAAAAAAAAAAAAAK2mVcxAMBUZfdoZlSGpGCAMAOoyPs48yeXd6ln41FQUCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQdZ5dNAwIa4aBMRYWKigNAwEAFCEdFhQMLi4QAwESKFNqVmZcJxNIfZMiBQIAUKK62P/BVlk0Eg8QICgeDgQBAAAAAAAAAAAAAAAAAAAAAAMCAR5OXks5EQoIBxMVExYWCAEAAAAzW0orIhUdGBYSEQ8MCwoEAwIBAQEFDQUAFSJRNhIPCAgNFBQYGCEkHBcUFCIdEwkGDRAPDRIUDw8RDwcDAwIBAAAAAAAAAAAAAAAAAAAga3GlWk09FUd9uaErBgIAE5bu2MGjiH97JhMVGjo9Jw0DAAAA"
+  },
+  "pingo_pause": {
+    "text": "Você pediu uma pausa. O Haze parou. Você pode ficar aqui o tempo que quiser.",
+    "prompt": "Já quero voltar. Terminei.",
+    "levels": "AQU+QQwKHiQKD0UsGBdAPCEse6e6NgYDF7HM5s6venpkHhITRFdZPSkWCQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACyg/NisrPUtdgZ09IRIQGB8IAgBmr9j5wmZpiKGt0+f3/+7Ef2QwFwMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABxo8LwwMSX8QBApZfqFhFRURChcgCQEXX6C8SIBXHQQGByQnLR0HAQAkb2VKUg8FFxcJBiUsCQIGMS0fFRASYltxdF0rCAIAAAAAAAAAAAAAAAAAAAAABQoPHkBNSycEAQAGIzpLaHqRTEZiRBkQIH6bXUQ0BgIAPpOypXEqEgcCAAAAAAAAAAAAAAAHLF6GVjApFhMZKyMQESZCS05ZVzMcCgIAAAA="
+  },
+  "pingo_theirTurn": {
+    "text": "Você já quer voltar. E o Pingo? Ele desviou o olhar da bola.",
+    "prompt": "Dar espaço. Ficar em silêncio. Terminei.",
+    "levels": "AAMQHhYHBgYeHxUQFVVYNAQCABVbbm2X/2YNCFtjT0RFRAoCABFtm5KQoKGlpGsmDwQBAAAAAAAAAAASLk5tWVdPEAUBAAQqLSYoKSoiFhISDhtAZEw0KBsPBwIAAAAAAAAAAAAAAAAAAAo3f5grJyYYCw0aJR0VEAwKEB0gTW9bb3yCPUp8X0QrGEtoa1YvKxY8erRbEQwJPF9jX0pIOhsMAwAAAAAAAAAAAAAAAAAAAAACBgxiy9jKwaU7JBkWAgEAAg4PCgEAEEpbfpE5FhUTFRISDR8iGQsEAQAAAAECAwosGAMBCRNEW2Y7WispFxAODhEyNykvN1RJUEY0MzEUFBMQERImHhcJAgEAAAAAAAAAN8/eTEIwJSAuMh0cNVFAOy4WBwEAAAA="
+  },
+  "pingo_room": {
+    "text": "Um pouco mais de espaço. O Haze se afasta. Pingo descansa na sombra.",
+    "prompt": "Terminei. Recomeçar.",
+    "levels": "AA01WmIqEQUBABmL7v3Sf0MHAghgVhwcepWuqXiTQCcRCxAkO0IoGBUYBwEASqOddykWFBMVEA4ZEQoDAQAAAAAAAAAAAAAAAAAAK0VJc00oISMuY3bT/1lDT1AkFxswLhUSEx5glq19FQgFBR7O6+HfiC4RFhILAjxSRB4OAgEAAAAAAAAAAAAAAAAAAAAAAAAAABY+PzQuKB0VGRMbPz4lECQ+MRwREgYBBSiFd4uMUyEVECZuURJeen9KFxgXFhMhc2VxZ1pGGRweV1xtWigNAwAAAAAAAAAAAAAAAAAAAAABMniAkIE8JTViWTkrL02ElZl5azoyKg0DAQAAAAAAAAIVUYptKAQaM4nxWSg0b1c6OGFVX0FKgKKNXDsYCgIAAAA="
+  },
+  "pingo_still": {
+    "text": "Um momento de calma. O Haze fica quietinho. Pingo descansa embaixo da árvore.",
+    "prompt": "Terminei. Recomeçar.",
+    "levels": "AAQXJjQiEzlUqnUUGjo+PS8OAhY4KA8ON1wbBAEADTqRoKrl3o5wMRkuX1ZMNRcOBQEAAAAAAAAAAAAAAAAAAAAAAAAAABM2R2hhMS02V4qo2pk3MiIbEx0tLxAFAwskHgkIUmNFCgIKVmlkUB4EAQYXFx8fICIgIyc9Py4lFgwEAQAAAAAAAAAAAAAAAAAAAAAAQT0xMCMhHBgaVlpDIREfMjUmGxYSAgEmfIhiTiUaFREsNigjHRYNLH/R/5u+MyglJCMyEglweKzQ7sC2qqq3jEAuEgwQK3h7JT4vEAMBAAAAAAAAAAAAAAAAAAAAEEp2b3xdHyJKTUcmKShdcpBzc0IuKxkFAQAAAAAAAAAFKGNwTgcCIE+YuykeUlhCKD9XRVEpXn+LZkkjDwYBAAAA"
+  },
+  "pingo_end": {
+    "text": "Acabou. A bola pode esperar.",
+    "prompt": "Recomeçar.",
+    "levels": "AAkyUCEDAQAbxan/6RQQEmiMkZGIh0QnDAQBAAAAAAAAAAAAACdhfIgVDA1gkI6QdnCHYgoDCkOIgUQSGCkeEhAGAQBQVT0qTnB3dmIkDQQBAAAAAAAAAAAAAAAAAAAAAQ9akp0VBRd767A5cLS2aCwpIyOCtObQxWIuGgUBAAA="
+  },
+  "reply_hello": {
+    "text": "Oi! Que bom te ver.",
+    "levels": "AAgqT2KFm8f/1WlXRB8JAgAAAAAAAAAAAAAAB0VSNBAQE6Oudl0/FwkWNzsdDww8lI+Ab0gdBwEAAAA="
+  },
+  "reply_thanks": {
+    "text": "De nada! Fico feliz em ajudar.",
+    "levels": "AAMIDBwiOEhDNxkUFRdVgpWrzu//6uKcFRBdqY90QhQGAQAAAAAAAAECAxUxKhECCkcfBwQVhrWJHx0tKzE0IxQUJSEqNUdSPhobN0URCzdqc2xdPRcEAQAA"
+  },
+  "reply_hug": {
+    "text": "Um abraço bem macio de robô pra você.",
+    "levels": "AAUeLC9OcaikiRUPDXNa/9rJyL+MOBQQDg4ULj4jDQwKC5W1Zjo4NS4dFhxneIePTxYSFBITEzVQTkZORA8MG1pfRkSiqU4RD0aMtd0+CCFMfdJGD0VMGxEMEBI9a2FOGQYBAAA="
+  },
+  "reply_love": {
+    "text": "Meu coração de robô até brilhou!",
+    "levels": "AAMIHCtDUz4qCwMABSRUn4Rce2plLxAMDAsNL5V0XEI2MRULBhE2QjUkLV+AZx8KBwgyVmp6qNr/1RgIAh08bi8HBykaODUgEBIyOoPTyNHfxmowDgIBAAA="
+  },
+  "reply_proud": {
+    "text": "Você conseguiu! Vamos comemorar.",
+    "levels": "AAIEBAMCBRKCo3UiJitMURwED59xXBocIidjKgkMQGegj3NTPzoNAgEAAAAAAAAAAAAAAAAIEBl//8A4Kl96NTU1CwIqyKw/Rn9ySiphgbqvVrqqpIlnQxoSDgYBAAAA"
+  },
+  "reply_happy": {
+    "text": "Estou sorrindo com você!",
+    "levels": "AAsoSGZjQS0TBANy/9eDaTMkHxwhNWmJmrTUXTg5OkJAPz45IBVxjlYLBDpYU0IZGH2k6NFQHBoUExIzW29XEAMBAAA="
+  },
+  "reply_laugh": {
+    "text": "Hihi! Minhas bochechas estão brilhando.",
+    "levels": "AAIIOmJweI1UIyQ7bnVmYC0QAgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPISskPoCleTE0HhQvtP+cRlE1M0Rt9OJCVz1zMx8pPCYiBVGUazkvJVhceW00Ml7V966Qf2dCPjgZEQMBAAA="
+  },
+  "reply_tired": {
+    "text": "Vamos descansar um pouquinho.",
+    "levels": "AAQJCgsLDBFSkXdPJSRKaDYeGgoQKjcjFRMQAgZAiltJOiEXFhcZExIRSrLm//LguY83TjIqGw0CAkhRTjgIAgAABgYQHSAdHRkXFBgcFhYRCAIAAAA="
+  },
+  "reply_sad": {
+    "text": "Estou aqui. Se quiser, pode me contar.",
+    "levels": "AAQLEQ4FAQBEmK+wjVSNsbVVHAQBBAYJJDQ2REAnDQIBAAAAAAAAAAAAAQcNFUJXJAQKHzxJMB4UHZt+eIqVpmUlCgIAAAAAAAAAAABHl7ahbB8lNRkhNTAICUaSd1EVBAaq6//Pdi4YCAIAAAA="
+  },
+  "reply_scared": {
+    "text": "Estou aqui. Podemos ir devagar.",
+    "levels": "AAsuJhcIG1qa+mwWBQEACScuNTs7Ny4PAwEAAAAAAAAAAAAAAAAAAAADQGRAER2yoXUgIEZTRikaFREbKDZET1UZECNGLxFl/93iNg0GGIKKycWDPgkCAQAA"
+  },
+  "reply_angry": {
+    "text": "Tudo bem sentir raiva. Quer uma pausa?",
+    "levels": "AAxGQiQoNyAQDIxaOSwODQ4bGA8SEytrQB4qg8/l/81+gx8MCkdDIAwDAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABJ7f7HVVjYQEXWQdRcEAQAAQZGwtbOfZjIZEg8WBgEAAA=="
+  },
+  "reply_company": {
+    "text": "Claro. Vou ficar aqui com você.",
+    "levels": "AAwOCw8VGy5CYIOgwuHt5rJOZUAwJhcOBwMBAAAAAAAAAAAAAAAAAAAAAAAAARUJK5STIg8MMCsFBxh6//5aDAQINTAGBRc8KSUdIZGJgSUXGBgTFEeLTBUEAQAA"
+  },
+  "face_happy": {
+    "text": "Estou muito feliz!",
+    "levels": "ABZUlkozEwJMx9XFdyItL1GQkqT/sqg/CgygqmgkCwZAkcTxmF5gb3eFmJCBcGRHKh8PBAEAAA=="
+  },
+  "face_surprised": {
+    "text": "Nossa! Isso me surpreendeu!",
+    "levels": "AAIGY4m8ys70/6guDA0NDwsOMk4rEAMBAAAAAAJAGwwKJkoMEj4dDQwLCneORxYFAQI8RF1TQDAlDAYDN3xAPT5ETjUiEAEBAAA="
+  },
+  "face_sleepy": {
+    "text": "Estou com sono...",
+    "levels": "AQIDBAQDAQ9FfZo1PigIAQmcpPH/4BYHEL6XVlJOPCkzMCUwKUZtZ4imsHWbSjQlJUZSW0YoDAIAAAA="
+  },
+  "face_excited": {
+    "text": "Isso é muito emocionante!",
+    "levels": "AAITJ01UWz4fFRIgXcWekCMrKyhHSUxYVVRBIQoMdv+kMEmE6JknFhUYSXqgTSEvfqPEt7mlgVQvFAkQGhgQCQEAAAA="
+  },
+  "face_confused": {
+    "text": "Hmm, estou confuso...",
+    "levels": "AAIEBgUFBAIBAAEFCRwxKzg9LhoVCwQBAAAAAAAAN2lDLhwHAQaLs6XLyn0LBRSF8bt+WTkPCQkLbf/6uSkaFiwJAQAA"
+  },
+  "face_love": {
+    "text": "Eu te amo!",
+    "levels": "AAIPHzpOdGENBAcZHlVnTFe4i7nt/959FBMnQFE7JBQHAgAAAA=="
+  },
+  "face_angry": {
+    "text": "Não estou feliz com isso!",
+    "levels": "AAYUKOzqyp7Dy2U5CwqG1//5SBELbquik2FnlaarrVY7HwMRo86ecIV1i5CtsqWtQkQuMiNW2t95Nw8DAQAA"
+  },
+  "face_winking": {
+    "text": "Piscadinha!",
+    "levels": "AAwrLTpURhMREBUJAQlGyNz/56kPDQcIDxIZIyEjJSIdGhYVGB8uNFJmd2VlXU8vEgUBAAAA"
+  },
+  "face_sad": {
+    "text": "Estou um pouco triste...",
+    "levels": "AAccIhkkJhMCGp3my0svJBsNAQAQd+r/iRIFAR5cQBcDAQAAAAAWQy8iQkdVdnB+Qh4oKSkhFwQDAgAAAA=="
+  },
+  "face_scared": {
+    "text": "Ai! Que medo!",
+    "levels": "AAonOkxRabb0/186FAgCAAAAAAAAAAAAAAAAAAQgnmgZGHyIg4SQqMFyIyYz9c1WHQUBAAA="
+  }
+}

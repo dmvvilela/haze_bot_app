@@ -1,3 +1,4 @@
+import '../i18n/strings.g.dart';
 import 'board_word.dart';
 import 'robot_config.dart';
 
@@ -23,6 +24,12 @@ enum StoryFeeling {
   const StoryFeeling(this.picture, this.expression);
   final BoardWord? picture;
   final RobotExpression expression;
+
+  String label(String language) => switch (this) {
+    StoryFeeling.both => t.stories.both,
+    StoryFeeling.unsure => t.day.unsure,
+    _ => picture!.text(language).label,
+  };
 }
 
 /// The choice changes both the illustration and Haze's words. No ending
@@ -179,4 +186,22 @@ enum FeelingStory {
   final RobotExpression expression;
   final Map<StoryFeeling, StoryLine> feelings;
   final List<StoryAction> actions;
+
+  String readAloud(
+    String language, {
+    StoryFeeling? feeling,
+    StoryAction? action,
+  }) {
+    if (action != null) return action.ending.text(language);
+    return [
+      (feelings[feeling] ?? opening).text(language),
+      if (feeling == null) ...[
+        t.stories.feel,
+        for (final option in feelings.keys) '${option.label(language)}.',
+      ] else ...[
+        t.stories.tryWhat,
+        for (final choice in actions) '${choice.label.text(language)}.',
+      ],
+    ].join(' ');
+  }
 }

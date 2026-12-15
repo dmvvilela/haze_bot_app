@@ -1,6 +1,6 @@
 """Audition two situations with the app's synthetic Bright Circuit voice.
 
-This offline studio experiment never packages a model or output in the app.
+The production pack reuses this mastering step. Models stay in the studio.
 Requires a local OmniVoice installation, cached weights and SoX.
 """
 
@@ -93,7 +93,7 @@ def read(path, *effects):
 def character(raw, cents):
     # Keep consonants clear. Add a faint pulse and the two short reflections
     # used by generate_character_sounds.py so speech and hum share a timbre.
-    voice = read(raw, "pitch", str(cents), "highpass", "85")
+    voice = read(raw, "gain", "-6", "pitch", str(cents), "highpass", "85")
     t = np.arange(len(voice)) / RATE
     voiced = voice * (0.93 + 0.07 * np.cos(2 * np.pi * 48 * t))
     echoed = voiced.copy()

@@ -62,17 +62,35 @@ Compare each with its raw take. To hear the same takes with a different
 pitch shift, run `.voice-studio/bin/python tool/audition_hybrid_voice.py
 --mix-only --cents 100`. The mixing step needs no model.
 
-These are auditions. The app only bundles the five new wordless cues.
-The Pingo reader still speaks every visible choice on request, and the board
-uses the child's selected device voice. Ideas to test next include the following.
+## Package a story or a reaction
 
-- Match a recording to the exact line and locale. Listen for pronunciation,
-  pace and changes in character, especially across a pause.
-- Keep the short question optional. A child who requests a full reading
-  should hear the choices even when the question has a recording.
-- For open-ended replies, keep speech optional. A single thinking cue could
-  accompany a long wait. Skip it for fast responses and cancel on quiet,
-  any interruption or a switch to the communication board.
+The app ships a bilingual synthetic Bright Circuit pack. Each locale's
+`assets/voices/hybrid/<language>/index.json` is the script and playback index.
+The complete text, including every choice, must match the reader exactly.
+Only the reader, Haze's familiar replies and the face buttons use these clips.
+A request for quiet or space has no clip. Cards always use the device voice.
+
+1. Add or update the entry's `text` and optional `prompt`. Generate the takes
+   locally with the same reference and settings as `audition_hybrid_voice.py`.
+   The Portuguese Pingo question and comfort answer together also make a
+   useful reference for retakes. Try “Reize” for Haze in Brazilian Portuguese
+   and “boughs” for Pingo's bow in English in the synthesis input only.
+2. Listen for a consistent speaker, complete words, gentle pacing and correct
+   names, then save the approved WAVs under `tool/voice_output/takes/` as
+   `<language>-<key>.wav` and, for prompts, `<language>-<key>-prompt.wav`.
+   Reuse a prompt take when choices repeat. The studio takes stay local.
+3. With SoX and FFmpeg installed, run the command below. Omit both filters
+   to rebuild all clips when the entire set of takes is present.
+
+```sh
+.voice-studio/bin/python tool/build_hybrid_voice.py --language pt --only pingo_theirTurn reply_sad
+flutter test test/hybrid_voice_pack_test.dart
+```
+
+Each page is one interruptible MP3. The builder decodes the file to verify it
+and store a short mouth movement track in the index. Review the final MP3
+before committing it with its index. A recording never includes a player’s
+name, speech, card text or conversation history.
 
 ## Compare robotic sound treatments
 
