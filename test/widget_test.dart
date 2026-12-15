@@ -92,6 +92,9 @@ void main() {
     expect(find.text('AI Brain'), findsOneWidget);
     expect(find.text('Haze mood'), findsOneWidget);
     expect(find.text('Voice and language'), findsOneWidget);
+    expect(find.text(t.ui.previewHaze), findsOneWidget);
+    expect(find.text(t.ui.testDeviceVoice), findsOneWidget);
+    expect(find.text(t.ui.otherVoices), findsNothing);
     expect(find.text('Never sleep'), findsOneWidget);
     expect(find.text('Playful'), findsWidgets);
     expect(find.text('Voice style'), findsNothing);

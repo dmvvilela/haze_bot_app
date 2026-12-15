@@ -164,8 +164,19 @@ ui:
   eye_color: Cor dos Olhos
   mouth_color: Cor da Boca
   done: Pronto
-  speech_enabled: Fala Ativada
-  speech_description: O robô falará quando as expressões mudarem
+  voiceAndLanguage: Voz e idioma
+  voiceHint: Escolha como o Haze fala.
+  hazeVoice: Voz do Haze
+  hazeVoiceHint: Usar gravações nas histórias e respostas mais comuns. Os cartões continuam com a voz do aparelho.
+  previewHaze: Ouvir o Haze
+  speech_enabled: Reações faladas
+  speech_description: O Haze fala quando você escolhe uma expressão.
+  deviceVoice: Voz do aparelho
+  deviceVoiceHint: Estes ajustes valem para os cartões e as falas sem gravação.
+  testDeviceVoice: Testar voz do aparelho
+  otherVoices: Outras vozes para as reações
+  femaleVoices: Vozes femininas
+  maleVoices: Vozes masculinas
   speech_rate: Velocidade da Fala
   speech_pitch: Tom da Fala
   language: Idioma

@@ -56,8 +56,8 @@ class SettingsDialog extends StatelessWidget {
                   const Divider(height: 32),
                   _SectionHeader(
                     icon: Icons.tune,
-                    title: 'Voice and language',
-                    subtitle: 'Local voice, mood, and speech settings.',
+                    title: t.ui.voiceAndLanguage,
+                    subtitle: t.ui.voiceHint,
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<HazePersonality>(
@@ -141,140 +141,153 @@ class SettingsDialog extends StatelessWidget {
                     onChanged: (_) =>
                         context.read<RobotFaceCubit>().toggleSpeech(),
                   ),
-                  if (state.config.speechEnabled) ...[
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        state.config.language.startsWith('pt')
-                            ? 'Voz de pequeno companheiro'
-                            : 'Tiny companion voice',
-                      ),
-                      subtitle: Text(
-                        state.config.language.startsWith('pt')
-                            ? 'Leve e acolhedora, com um toque eletrônico'
-                            : 'Light and warm, with a gentle electronic touch',
-                      ),
-                      value: state.config.robotVoiceEnabled,
-                      onChanged: (_) =>
-                          context.read<RobotFaceCubit>().toggleRobotVoice(),
-                    ),
-                    if (!state.config.robotVoiceEnabled) ...[
-                      Text(
-                        'Haze character voice',
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Used for authored reactions',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      const SizedBox(height: 10),
-                      _VoiceGroup(
-                        label: 'Female voices',
-                        voices: HazeVoice.values
-                            .where((voice) => !voice.isMale)
-                            .toList(),
-                        selected: state.config.hazeVoice,
-                        onSelected: context
-                            .read<RobotFaceCubit>()
-                            .updateHazeVoice,
-                      ),
-                      const SizedBox(height: 10),
-                      _VoiceGroup(
-                        label: 'Male voices',
-                        voices: HazeVoice.values
-                            .where((voice) => voice.isMale)
-                            .toList(),
-                        selected: state.config.hazeVoice,
-                        onSelected: context
-                            .read<RobotFaceCubit>()
-                            .updateHazeVoice,
-                      ),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: TextButton.icon(
-                          onPressed: context
-                              .read<RobotFaceCubit>()
-                              .previewReactionVoice,
-                          icon: const Icon(Icons.play_arrow),
-                          label: Text(
-                            state.config.language.startsWith('pt')
-                                ? 'Ouvir reação gravada'
-                                : 'Preview reaction clip',
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                    ],
-                    if (showVoicePicker) ...[
-                      DropdownButtonFormField<String>(
-                        key: ValueKey(
-                          state.selectedTtsVoiceId ??
-                              RobotFaceCubit.automaticVoiceId,
-                        ),
-                        initialValue:
-                            state.selectedTtsVoiceId ??
-                            RobotFaceCubit.automaticVoiceId,
-                        decoration: InputDecoration(
-                          labelText: state.config.language.startsWith('pt')
-                              ? 'Voz das conversas'
-                              : 'Conversation voice',
-                        ),
-                        items: [
-                          const DropdownMenuItem(
-                            value: RobotFaceCubit.automaticVoiceId,
-                            child: Text('Automatic'),
-                          ),
-                          ...state.ttsVoiceOptions.map(
-                            (voice) => DropdownMenuItem(
-                              value: voice.id,
-                              child: Text(
-                                voice.label,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ),
-                        ],
-                        onChanged: (voiceId) =>
-                            context.read<RobotFaceCubit>().setTtsVoice(voiceId),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(t.ui.hazeVoice),
+                    subtitle: Text(t.ui.hazeVoiceHint),
+                    value: state.config.robotVoiceEnabled,
+                    onChanged: (_) =>
+                        context.read<RobotFaceCubit>().toggleRobotVoice(),
+                  ),
+                  if (state.config.robotVoiceEnabled)
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: OutlinedButton.icon(
-                        onPressed: context.read<RobotFaceCubit>().previewVoice,
-                        icon: const Icon(Icons.volume_up),
+                      child: FilledButton.tonalIcon(
+                        onPressed: state.isSpeaking
+                            ? context.read<RobotFaceCubit>().stopSpeaking
+                            : context.read<RobotFaceCubit>().previewHazeVoice,
+                        icon: Icon(
+                          state.isSpeaking
+                              ? Icons.stop_rounded
+                              : Icons.volume_up_rounded,
+                        ),
+                        label: Text(
+                          state.isSpeaking
+                              ? t.board.stopVoice
+                              : t.ui.previewHaze,
+                        ),
+                      ),
+                    )
+                  else if (state.config.speechEnabled) ...[
+                    Text(
+                      t.ui.otherVoices,
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    const SizedBox(height: 10),
+                    _VoiceGroup(
+                      label: t.ui.femaleVoices,
+                      voices: HazeVoice.values
+                          .where((voice) => !voice.isMale)
+                          .toList(),
+                      selected: state.config.hazeVoice,
+                      onSelected: context
+                          .read<RobotFaceCubit>()
+                          .updateHazeVoice,
+                    ),
+                    const SizedBox(height: 10),
+                    _VoiceGroup(
+                      label: t.ui.maleVoices,
+                      voices: HazeVoice.values
+                          .where((voice) => voice.isMale)
+                          .toList(),
+                      selected: state.config.hazeVoice,
+                      onSelected: context
+                          .read<RobotFaceCubit>()
+                          .updateHazeVoice,
+                    ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: context
+                            .read<RobotFaceCubit>()
+                            .previewReactionVoice,
+                        icon: const Icon(Icons.play_arrow),
                         label: Text(
                           state.config.language.startsWith('pt')
-                              ? 'Testar voz das conversas'
-                              : 'Test speaking voice',
+                              ? 'Ouvir reação gravada'
+                              : 'Preview reaction clip',
                         ),
                       ),
                     ),
-                    const SizedBox(height: 16),
-                    _SliderField(
-                      label: t.ui.speech_rate,
-                      value: state.config.speechRate,
-                      min: 0.1,
-                      max: 2.0,
-                      divisions: 19,
-                      onChanged: (value) => context
-                          .read<RobotFaceCubit>()
-                          .updateSpeechRate(value),
+                    const SizedBox(height: 6),
+                  ],
+                  const Divider(height: 32),
+                  Text(
+                    t.ui.deviceVoice,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    t.ui.deviceVoiceHint,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                  if (showVoicePicker) ...[
+                    DropdownButtonFormField<String>(
+                      key: ValueKey(
+                        state.selectedTtsVoiceId ??
+                            RobotFaceCubit.automaticVoiceId,
+                      ),
+                      initialValue:
+                          state.selectedTtsVoiceId ??
+                          RobotFaceCubit.automaticVoiceId,
+                      decoration: InputDecoration(labelText: t.ui.deviceVoice),
+                      items: [
+                        const DropdownMenuItem(
+                          value: RobotFaceCubit.automaticVoiceId,
+                          child: Text('Automatic'),
+                        ),
+                        ...state.ttsVoiceOptions.map(
+                          (voice) => DropdownMenuItem(
+                            value: voice.id,
+                            child: Text(
+                              voice.label,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                      ],
+                      onChanged: (voiceId) =>
+                          context.read<RobotFaceCubit>().setTtsVoice(voiceId),
                     ),
                     const SizedBox(height: 12),
-                    _SliderField(
-                      label: t.ui.speech_pitch,
-                      value: state.config.speechPitch,
-                      min: 0.5,
-                      max: 2.0,
-                      divisions: 15,
-                      onChanged: (value) => context
-                          .read<RobotFaceCubit>()
-                          .updateSpeechPitch(value),
-                    ),
                   ],
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton.icon(
+                      onPressed: state.isSpeaking
+                          ? context.read<RobotFaceCubit>().stopSpeaking
+                          : context.read<RobotFaceCubit>().previewVoice,
+                      icon: Icon(
+                        state.isSpeaking ? Icons.stop_rounded : Icons.volume_up,
+                      ),
+                      label: Text(
+                        state.isSpeaking
+                            ? t.board.stopVoice
+                            : t.ui.testDeviceVoice,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _SliderField(
+                    label: t.ui.speech_rate,
+                    value: state.config.speechRate,
+                    min: 0.1,
+                    max: 2.0,
+                    divisions: 19,
+                    onChanged: (value) =>
+                        context.read<RobotFaceCubit>().updateSpeechRate(value),
+                  ),
+                  const SizedBox(height: 12),
+                  _SliderField(
+                    label: t.ui.speech_pitch,
+                    value: state.config.speechPitch,
+                    min: 0.5,
+                    max: 2.0,
+                    divisions: 15,
+                    onChanged: (value) =>
+                        context.read<RobotFaceCubit>().updateSpeechPitch(value),
+                  ),
                 ],
               ),
             ),

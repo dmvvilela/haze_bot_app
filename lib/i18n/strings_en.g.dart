@@ -401,11 +401,44 @@ class Translations$ui$en {
 	/// en: 'Done'
 	String get done => 'Done';
 
-	/// en: 'Speech Enabled'
-	String get speech_enabled => 'Speech Enabled';
+	/// en: 'Voice and language'
+	String get voiceAndLanguage => 'Voice and language';
 
-	/// en: 'Robot will speak when expressions change'
-	String get speech_description => 'Robot will speak when expressions change';
+	/// en: 'Choose how Haze sounds.'
+	String get voiceHint => 'Choose how Haze sounds.';
+
+	/// en: 'Haze’s voice'
+	String get hazeVoice => 'Haze’s voice';
+
+	/// en: 'Use recordings for stories and familiar replies. Cards keep the device voice.'
+	String get hazeVoiceHint => 'Use recordings for stories and familiar replies. Cards keep the device voice.';
+
+	/// en: 'Listen to Haze'
+	String get previewHaze => 'Listen to Haze';
+
+	/// en: 'Spoken reactions'
+	String get speech_enabled => 'Spoken reactions';
+
+	/// en: 'Haze speaks when you choose a face.'
+	String get speech_description => 'Haze speaks when you choose a face.';
+
+	/// en: 'Device voice'
+	String get deviceVoice => 'Device voice';
+
+	/// en: 'These settings apply to cards and speech without a recording.'
+	String get deviceVoiceHint => 'These settings apply to cards and speech without a recording.';
+
+	/// en: 'Test device voice'
+	String get testDeviceVoice => 'Test device voice';
+
+	/// en: 'Other reaction voices'
+	String get otherVoices => 'Other reaction voices';
+
+	/// en: 'Female voices'
+	String get femaleVoices => 'Female voices';
+
+	/// en: 'Male voices'
+	String get maleVoices => 'Male voices';
 
 	/// en: 'Speech Rate'
 	String get speech_rate => 'Speech Rate';
@@ -1809,8 +1842,19 @@ extension on Translations {
 			'ui.eye_color' => 'Eye Color',
 			'ui.mouth_color' => 'Mouth Color',
 			'ui.done' => 'Done',
-			'ui.speech_enabled' => 'Speech Enabled',
-			'ui.speech_description' => 'Robot will speak when expressions change',
+			'ui.voiceAndLanguage' => 'Voice and language',
+			'ui.voiceHint' => 'Choose how Haze sounds.',
+			'ui.hazeVoice' => 'Haze’s voice',
+			'ui.hazeVoiceHint' => 'Use recordings for stories and familiar replies. Cards keep the device voice.',
+			'ui.previewHaze' => 'Listen to Haze',
+			'ui.speech_enabled' => 'Spoken reactions',
+			'ui.speech_description' => 'Haze speaks when you choose a face.',
+			'ui.deviceVoice' => 'Device voice',
+			'ui.deviceVoiceHint' => 'These settings apply to cards and speech without a recording.',
+			'ui.testDeviceVoice' => 'Test device voice',
+			'ui.otherVoices' => 'Other reaction voices',
+			'ui.femaleVoices' => 'Female voices',
+			'ui.maleVoices' => 'Male voices',
 			'ui.speech_rate' => 'Speech Rate',
 			'ui.speech_pitch' => 'Speech Pitch',
 			'ui.language' => 'Language',

@@ -164,8 +164,19 @@ ui:
   eye_color: Eye Color
   mouth_color: Mouth Color
   done: Done
-  speech_enabled: Speech Enabled
-  speech_description: Robot will speak when expressions change
+  voiceAndLanguage: Voice and language
+  voiceHint: Choose how Haze sounds.
+  hazeVoice: Haze’s voice
+  hazeVoiceHint: Use recordings for stories and familiar replies. Cards keep the device voice.
+  previewHaze: Listen to Haze
+  speech_enabled: Spoken reactions
+  speech_description: Haze speaks when you choose a face.
+  deviceVoice: Device voice
+  deviceVoiceHint: These settings apply to cards and speech without a recording.
+  testDeviceVoice: Test device voice
+  otherVoices: Other reaction voices
+  femaleVoices: Female voices
+  maleVoices: Male voices
   speech_rate: Speech Rate
   speech_pitch: Speech Pitch
   language: Language

@@ -21,6 +21,9 @@ enum HazeReaction {
 }
 
 class HazeTurn {
+  static const comfortEn = 'I’m here. You can tell me about it if you want.';
+  static const comfortPt = 'Estou aqui. Se quiser, pode me contar.';
+
   final AureaAppraisal appraisal;
   final HazeReaction? reaction;
   final String? localReply;
@@ -221,11 +224,7 @@ class HazeTurn {
           'to triste' ||
           'me sinto triste' ||
           '😢':
-        return local(
-          HazeReaction.caring,
-          'I’m here. You can tell me about it if you want.',
-          'Estou aqui. Se quiser, pode me contar.',
-        );
+        return local(HazeReaction.caring, comfortEn, comfortPt);
       case 'im scared' ||
           'i am scared' ||
           'i feel scared' ||

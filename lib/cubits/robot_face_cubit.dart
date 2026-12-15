@@ -26,7 +26,7 @@ import '../services/haze_plus_controller.dart';
 part 'robot_face_state.dart';
 part 'robot_face_cubit.freezed.dart';
 
-enum _SpeechSource { dynamicText, board, story, reaction }
+enum _SpeechSource { dynamicText, device, story, reaction }
 
 @immutable
 class TtsVoiceOption {
@@ -303,7 +303,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     if (state.mimicStatus == MimicStatus.listening) {
       unawaited(voice.stopListening(cancel: true));
     }
-    _stopSpeech();
+    stopSpeaking();
     emit(
       state.copyWith(
         aiMessage: '',
@@ -324,7 +324,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   /// A routine label uses the same direct, interruptible voice as a card.
   Future<void> readBoardText(String text) async {
     if (!_boardActive || isClosed) return;
-    await _speak(text, ignoreSpeechEnabled: true, source: _SpeechSource.board);
+    await _speak(text, ignoreSpeechEnabled: true, source: _SpeechSource.device);
   }
 
   Future<void> readStoryText(String text) async {
@@ -335,7 +335,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   void stopBoardSpeech() {
     if (_boardActive && !isClosed) {
       unawaited(sounds.stopCue());
-      _stopSpeech();
+      stopSpeaking();
     }
   }
 
@@ -507,7 +507,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     final newConfig = state.config.copyWith(
       speechEnabled: !state.config.speechEnabled,
     );
-    if (!newConfig.speechEnabled) _stopSpeech();
+    if (!newConfig.speechEnabled) stopSpeaking();
     emit(state.copyWith(config: newConfig));
   }
 
@@ -520,10 +520,10 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     emit(
       state.copyWith(config: state.config.copyWith(chatVoiceEnabled: enabled)),
     );
-    if (!enabled) _stopSpeech();
+    if (!enabled) stopSpeaking();
   }
 
-  void _stopSpeech() {
+  void stopSpeaking() {
     _speechRequest++;
     voice.unmeteredSpeech.value = false;
     if (state.isSpeaking) emit(state.copyWith(isSpeaking: false));
@@ -532,7 +532,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   }
 
   void toggleRobotVoice() {
-    _stopSpeech();
+    stopSpeaking();
     final newConfig = state.config.copyWith(
       robotVoiceEnabled: !state.config.robotVoiceEnabled,
     );
@@ -556,7 +556,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   }
 
   void updateLanguage(String language) {
-    _stopSpeech();
+    stopSpeaking();
     final newConfig = state.config.copyWith(language: language);
     emit(state.copyWith(config: newConfig));
     _activeVoiceLocale = null;
@@ -1059,7 +1059,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       if (!current()) return;
       // Use direct, unfiltered TTS for the child's words and story fallback.
       final direct =
-          source == _SpeechSource.board || source == _SpeechSource.story;
+          source == _SpeechSource.device || source == _SpeechSource.story;
       final spoken = !direct && await _speakCaptured(line, isCurrent: current);
       if (!current()) return;
       if (!spoken) {
@@ -1203,8 +1203,17 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     }
   }
 
-  Future<void> previewVoice() =>
-      _speak(_voicePreviewLine, ignoreSpeechEnabled: true);
+  Future<void> previewHazeVoice() => _speak(
+    _localLine(HazeTurn.comfortEn, HazeTurn.comfortPt),
+    ignoreSpeechEnabled: true,
+    source: _SpeechSource.reaction,
+  );
+
+  Future<void> previewVoice() => _speak(
+    _voicePreviewLine,
+    ignoreSpeechEnabled: true,
+    source: _SpeechSource.device,
+  );
 
   Future<void> previewReactionVoice() => _speak(
     _voicePreviewLine,
@@ -1540,7 +1549,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
         _idleTimer?.cancel();
         unawaited(sounds.stopCue());
       }
-      if (state.isSpeaking || turn.silent) _stopSpeech();
+      if (state.isSpeaking || turn.silent) stopSpeaking();
     }
     mood.releaseExpression();
     emit(

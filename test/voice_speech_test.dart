@@ -179,6 +179,36 @@ void main() {
   });
 
   test(
+    'Haze preview is bilingual, interruptible and independent of chat',
+    () async {
+      final voice = _PlatformVoice()..available = true;
+      final robot = RobotFaceCubit(voice: voice);
+      addTearDown(robot.close);
+      await robot.previewHazeVoice();
+      expect(voice.attempts.single, (
+        'I’m here. You can tell me about it if you want.',
+        'en-US',
+      ));
+      robot.updateLanguage('pt-BR');
+      voice.loading = Completer<bool>();
+      final preview = robot.previewHazeVoice();
+      await until(() => voice.attempts.length == 2);
+      expect(voice.attempts.last, (
+        'Estou aqui. Se quiser, pode me contar.',
+        'pt-BR',
+      ));
+      robot.stopSpeaking();
+      voice.loading!.complete(false);
+      await preview;
+      expect(robot.state.isSpeaking, isFalse);
+      expect(spoken, isEmpty);
+      expect(robot.state.aiMessage, isEmpty);
+      expect(robot.state.config.speechEnabled, isFalse);
+      expect(robot.state.brainStatus, BrainStatus.idle);
+    },
+  );
+
+  test(
     'story readings use a recording, identical card words use device TTS',
     () async {
       final voice = _PlatformVoice()..available = true;
