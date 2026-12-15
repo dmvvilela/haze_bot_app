@@ -167,7 +167,7 @@ ui:
   voiceAndLanguage: Voz e idioma
   voiceHint: Escolha como o Haze fala.
   hazeVoice: Voz do Haze
-  hazeVoiceHint: Usar gravações nas histórias e respostas mais comuns. Os cartões continuam com a voz do aparelho.
+  hazeVoiceHint: O Haze conversa com sons e frases curtas. Toque em ▶ para ouvir a resposta inteira. As histórias usam a voz do Haze e os cartões, a do aparelho.
   previewHaze: Ouvir o Haze
   speech_enabled: Reações faladas
   speech_description: O Haze fala quando você escolhe uma expressão.

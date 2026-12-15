@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haze_bot_app/aurea/haze_turn.dart';
 import 'package:haze_bot_app/models/pingo_story.dart';
+import 'package:haze_bot_app/services/chat_samples.dart';
 import 'package:haze_bot_app/services/robot_voice_service.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -43,6 +44,16 @@ void main() {
         );
         expect(changes, greaterThan(10));
         expect(voice.level.value, 0);
+        final samples = ChatSamples();
+        for (final text in ['hi', 'What is that?']) {
+          changes = 0;
+          final turn = HazeTurn.interpret(text, language);
+          await voice
+              .playChatSample(samples.choose(turn, language)!)
+              .timeout(timeout);
+          expect(changes, greaterThan(2));
+          expect(voice.level.value, 0);
+        }
         voice.level.removeListener(onLevel);
         expect(
           await voice.playRecordedLine('No recording for this.', language),

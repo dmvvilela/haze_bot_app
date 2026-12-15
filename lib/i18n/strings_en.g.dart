@@ -410,8 +410,8 @@ class Translations$ui$en {
 	/// en: 'Haze’s voice'
 	String get hazeVoice => 'Haze’s voice';
 
-	/// en: 'Use recordings for stories and familiar replies. Cards keep the device voice.'
-	String get hazeVoiceHint => 'Use recordings for stories and familiar replies. Cards keep the device voice.';
+	/// en: 'Haze chats in hums and short phrases. Tap play to hear a full reply. Stories use Haze’s voice and cards use the device voice.'
+	String get hazeVoiceHint => 'Haze chats in hums and short phrases. Tap play to hear a full reply. Stories use Haze’s voice and cards use the device voice.';
 
 	/// en: 'Listen to Haze'
 	String get previewHaze => 'Listen to Haze';
@@ -1845,7 +1845,7 @@ extension on Translations {
 			'ui.voiceAndLanguage' => 'Voice and language',
 			'ui.voiceHint' => 'Choose how Haze sounds.',
 			'ui.hazeVoice' => 'Haze’s voice',
-			'ui.hazeVoiceHint' => 'Use recordings for stories and familiar replies. Cards keep the device voice.',
+			'ui.hazeVoiceHint' => 'Haze chats in hums and short phrases. Tap play to hear a full reply. Stories use Haze’s voice and cards use the device voice.',
 			'ui.previewHaze' => 'Listen to Haze',
 			'ui.speech_enabled' => 'Spoken reactions',
 			'ui.speech_description' => 'Haze speaks when you choose a face.',

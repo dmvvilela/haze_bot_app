@@ -10,6 +10,8 @@ abstract class RobotFaceState with _$RobotFaceState {
     @Default(false) bool isTimerRunning,
     @Default(0) int timerSeconds,
     @Default('') String aiMessage,
+    @Default(ReplyAudio.none) ReplyAudio replyAudio,
+    @Default(false) bool readingReply,
     @Default('') String chemistryReaction,
     @Default(false) bool isLoadingAI,
     HazeReaction? reaction,

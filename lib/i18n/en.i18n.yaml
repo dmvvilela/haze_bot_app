@@ -167,7 +167,7 @@ ui:
   voiceAndLanguage: Voice and language
   voiceHint: Choose how Haze sounds.
   hazeVoice: Haze’s voice
-  hazeVoiceHint: Use recordings for stories and familiar replies. Cards keep the device voice.
+  hazeVoiceHint: Haze chats in hums and short phrases. Tap play to hear a full reply. Stories use Haze’s voice and cards use the device voice.
   previewHaze: Listen to Haze
   speech_enabled: Spoken reactions
   speech_description: Haze speaks when you choose a face.

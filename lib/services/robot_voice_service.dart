@@ -196,6 +196,23 @@ class RobotVoiceService {
     }
   }
 
+  /// Wordless and spoken snippets share mouth metering and cancellation.
+  Future<void> playChatSample(String asset) async {
+    final request = ++_playbackRequest;
+    try {
+      final data = await rootBundle.load(asset);
+      if (_disposed || request != _playbackRequest) return;
+      await _play(
+        loadPath: null,
+        audioBytes: Uint8List.sublistView(data),
+        preset: VoicePreset.natural,
+        request: request,
+      );
+    } catch (e) {
+      debugPrint('RobotVoice: chat sample unavailable: $e');
+    }
+  }
+
   /// Plays WAV bytes through the funny-voice pipe. Resolves when the clip
   /// finishes (or is stopped). Returns false when the engine refused the clip.
   Future<bool> playWavBytes(Uint8List wav, {required VoicePreset preset}) =>

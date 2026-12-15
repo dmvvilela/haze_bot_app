@@ -244,6 +244,9 @@ class RobotFaceScreen extends StatelessWidget {
                               key: ValueKey(cubit.turnId),
                               message: state.aiMessage,
                               speaking: state.isSpeaking,
+                              canRead: state.replyAudio != ReplyAudio.none,
+                              reading: state.readingReply,
+                              keepVisible: state.showChatComposer,
                               accent: colors.primary,
                             ),
                           if (state.timerSeconds > 0 || state.isTimerRunning)
@@ -542,12 +545,18 @@ class RobotFaceScreen extends StatelessWidget {
 class _HazeSpeechBubble extends StatefulWidget {
   final String message;
   final bool speaking;
+  final bool canRead;
+  final bool reading;
+  final bool keepVisible;
   final Color accent;
 
   const _HazeSpeechBubble({
     super.key,
     required this.message,
     required this.speaking,
+    required this.canRead,
+    required this.reading,
+    required this.keepVisible,
     required this.accent,
   });
 
@@ -571,6 +580,8 @@ class _HazeSpeechBubbleState extends State<_HazeSpeechBubble> {
     if (widget.message != oldWidget.message ||
         (widget.speaking && !oldWidget.speaking)) {
       _show();
+    } else if (_visible && oldWidget.keepVisible && !widget.keepVisible) {
+      _scheduleHide(const Duration(seconds: 7));
     }
   }
 
@@ -589,6 +600,7 @@ class _HazeSpeechBubbleState extends State<_HazeSpeechBubble> {
     _hideTimer?.cancel();
     _hideTimer = Timer(delay, () {
       if (!mounted) return;
+      if (widget.keepVisible && widget.canRead) return;
       if (widget.speaking) {
         // Still talking — check back shortly instead of cutting the line off.
         _scheduleHide(const Duration(seconds: 2));
@@ -615,13 +627,20 @@ class _HazeSpeechBubbleState extends State<_HazeSpeechBubble> {
             duration: const Duration(milliseconds: 250),
             child: Center(
               child: GestureDetector(
-                onTap: () => setState(() => _visible = false),
+                onTap: () {
+                  if (widget.canRead && widget.speaking) {
+                    context.read<RobotFaceCubit>().stopSpeaking();
+                  }
+                  setState(() => _visible = false);
+                },
                 child: Container(
                   constraints: const BoxConstraints(maxWidth: 420),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 12,
-                  ),
+                  padding: widget.canRead
+                      ? const EdgeInsets.fromLTRB(16, 5, 5, 5)
+                      : const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 12,
+                        ),
                   decoration: BoxDecoration(
                     color: colors.surface.withValues(alpha: 0.94),
                     borderRadius: BorderRadius.circular(20),
@@ -636,12 +655,35 @@ class _HazeSpeechBubbleState extends State<_HazeSpeechBubble> {
                       ),
                     ],
                   ),
-                  child: Text(
-                    widget.message,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium?.copyWith(height: 1.35),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          widget.message,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodyMedium?.copyWith(height: 1.35),
+                        ),
+                      ),
+                      if (widget.canRead)
+                        IconButton(
+                          color: widget.accent,
+                          iconSize: 30,
+                          tooltip: widget.reading
+                              ? t.board.stopVoice
+                              : t.stories.listen,
+                          onPressed: widget.reading
+                              ? context.read<RobotFaceCubit>().stopSpeaking
+                              : context.read<RobotFaceCubit>().readReply,
+                          icon: Icon(
+                            widget.reading
+                                ? Icons.stop_circle_outlined
+                                : Icons.play_circle_outline_rounded,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ),

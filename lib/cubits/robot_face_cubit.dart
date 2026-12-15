@@ -16,6 +16,7 @@ import '../aurea/aurea_companion.dart';
 import '../aurea/haze_turn.dart';
 import '../aurea/aurea_model.dart';
 import '../i18n/strings.g.dart';
+import '../services/chat_samples.dart';
 import '../services/haze_brain.dart';
 import '../services/haze_mood.dart';
 import '../services/robot_voice_service.dart';
@@ -25,6 +26,8 @@ import '../services/haze_plus_controller.dart';
 
 part 'robot_face_state.dart';
 part 'robot_face_cubit.freezed.dart';
+
+enum ReplyAudio { none, recorded, device }
 
 enum _SpeechSource { dynamicText, device, story, reaction }
 
@@ -65,6 +68,8 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   final TimerService _timerService = TimerService();
   final SoundService sounds;
   final RobotVoiceService voice;
+  final _chatSamples = ChatSamples();
+  bool _playingChatSample = false;
   final HazePlusController plus;
   late final Future<void> _ttsReady;
   late final Future<void> _preferencesReady;
@@ -307,6 +312,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     emit(
       state.copyWith(
         aiMessage: '',
+        replyAudio: ReplyAudio.none,
         isLoadingAI: false,
         reaction: null,
         isPressed: false,
@@ -515,6 +521,26 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     emit(state.copyWith(config: state.config.copyWith(gentleMotion: enabled)));
   }
 
+  /// An explicit request always reads the complete words currently shown.
+  /// Muting automatic reactions still allows intentional playback.
+  Future<void> readReply() async {
+    if (isClosed ||
+        _boardActive ||
+        state.replyAudio == ReplyAudio.none ||
+        state.mimicStatus != MimicStatus.idle ||
+        state.isLoadingAI) {
+      return;
+    }
+    await _speak(
+      state.aiMessage,
+      ignoreSpeechEnabled: true,
+      readingReply: true,
+      source: state.replyAudio == ReplyAudio.recorded
+          ? _SpeechSource.reaction
+          : _SpeechSource.device,
+    );
+  }
+
   void toggleChatVoice() {
     final enabled = !state.config.chatVoiceEnabled;
     emit(
@@ -526,7 +552,10 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   void stopSpeaking() {
     _speechRequest++;
     voice.unmeteredSpeech.value = false;
-    if (state.isSpeaking) emit(state.copyWith(isSpeaking: false));
+    _playingChatSample = false;
+    if (state.isSpeaking) {
+      emit(state.copyWith(isSpeaking: false, readingReply: false));
+    }
     unawaited(_safeTtsCall(_flutterTts.stop, 'stop speech'));
     unawaited(voice.stopPlayback());
   }
@@ -557,6 +586,16 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
 
   void updateLanguage(String language) {
     stopSpeaking();
+    if (language != state.config.language &&
+        state.replyAudio != ReplyAudio.none) {
+      emit(
+        state.copyWith(
+          aiMessage: '',
+          replyAudio: ReplyAudio.none,
+          reaction: null,
+        ),
+      );
+    }
     final newConfig = state.config.copyWith(language: language);
     emit(state.copyWith(config: newConfig));
     _activeVoiceLocale = null;
@@ -662,6 +701,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   }
 
   void toggleSound() {
+    if (_playingChatSample) stopSpeaking();
     if (state.config.soundEnabled) unawaited(sounds.stopCue());
     final newConfig = state.config.copyWith(
       soundEnabled: !state.config.soundEnabled,
@@ -953,6 +993,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     emit(
       state.copyWith(
         aiMessage: line,
+        replyAudio: ReplyAudio.none,
         config: state.config.copyWith(expression: emotion),
       ),
     );
@@ -997,12 +1038,15 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     bool ignoreSpeechEnabled = false,
     _SpeechSource source = _SpeechSource.dynamicText,
     String? characterClipId,
+    String? chatSample,
+    bool readingReply = false,
   }) async {
     final line = text.trim();
     if ((!ignoreSpeechEnabled && !state.config.speechEnabled) || line.isEmpty) {
       return;
     }
     final request = ++_speechRequest;
+    _playingChatSample = chatSample != null;
     bool current() => !isClosed && request == _speechRequest;
     try {
       await Future.wait([
@@ -1013,7 +1057,13 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       ]);
       if (!current()) return;
       voice.unmeteredSpeech.value = false;
-      emit(state.copyWith(isSpeaking: true));
+      emit(state.copyWith(isSpeaking: true, readingReply: readingReply));
+      if (chatSample != null) {
+        // Missing or interrupted reactions stay quiet. Reading the complete
+        // message out loud is a separate, deliberate action.
+        await voice.playChatSample(chatSample);
+        return;
+      }
       // Only authored speech is eligible, even when a card or a generated
       // reply happens to contain the exact same words.
       if (state.config.robotVoiceEnabled &&
@@ -1073,8 +1123,9 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       debugPrint('Haze TTS: failed to speak: $e');
     } finally {
       if (current()) {
+        _playingChatSample = false;
         voice.unmeteredSpeech.value = false;
-        emit(state.copyWith(isSpeaking: false));
+        emit(state.copyWith(isSpeaking: false, readingReply: false));
       }
     }
   }
@@ -1549,13 +1600,14 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
         _idleTimer?.cancel();
         unawaited(sounds.stopCue());
       }
-      if (state.isSpeaking || turn.silent) stopSpeaking();
+      stopSpeaking();
     }
     mood.releaseExpression();
     emit(
       state.copyWith(
         isLoadingAI: useModel,
         aiMessage: '',
+        replyAudio: ReplyAudio.none,
         chemistryReaction: '',
         reaction: turn?.reaction,
         isPressed: false,
@@ -1606,11 +1658,33 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
         );
       }
       if (builtInReply == null) _brain.rememberExchange(userText, reply);
-      emit(state.copyWith(aiMessage: reply, isLoadingAI: false));
+      final replyAudio = turn == null || turn.silent || reply.isEmpty
+          ? ReplyAudio.none
+          : turn.localReply != null
+          ? ReplyAudio.recorded
+          : ReplyAudio.device;
+      emit(
+        state.copyWith(
+          aiMessage: reply,
+          isLoadingAI: false,
+          replyAudio: replyAudio,
+        ),
+      );
       final speak = turn == null
           ? state.config.speechEnabled
           : state.config.chatVoiceEnabled && !turn.silent;
       if (speak && !mood.pinned) {
+        if (turn != null && state.config.robotVoiceEnabled) {
+          if (!state.config.soundEnabled ||
+              state.mimicStatus != MimicStatus.idle) {
+            return;
+          }
+          final sample = _chatSamples.choose(turn, state.config.language);
+          if (sample != null) {
+            await _speak(reply, ignoreSpeechEnabled: true, chatSample: sample);
+          }
+          return;
+        }
         await _speak(
           reply,
           affect: body.expression,

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -9,10 +10,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:haze_bot_app/cubits/robot_face_cubit.dart';
 import 'package:haze_bot_app/i18n/strings.g.dart';
 import 'package:haze_bot_app/main.dart';
+import 'package:haze_bot_app/services/robot_voice_service.dart';
 import 'package:haze_bot_app/aurea/aurea_companion.dart';
 import 'package:haze_bot_app/aurea/aurea_model.dart';
 import 'package:haze_bot_app/services/haze_brain.dart';
 import 'package:haze_bot_app/theme/haze_theme.dart';
+
+class _ReplyVoice extends RobotVoiceService {
+  final played = Completer<bool>();
+  String? line;
+
+  @override
+  Future<bool> playRecordedLine(String text, String language) {
+    line = text;
+    return played.future;
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -32,7 +45,13 @@ void main() {
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     LocaleSettings.setLocaleSync(AppLocale.en);
-    final robot = RobotFaceCubit();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('flutter_tts'),
+          (call) async => call.method == 'getVoices' ? [] : 1,
+        );
+    final voice = _ReplyVoice();
+    final robot = RobotFaceCubit(voice: voice);
     await tester.pumpWidget(
       TranslationProvider(
         child: MaterialApp(
@@ -61,6 +80,7 @@ void main() {
     expect(voices, isNot(contains(true)));
     expect(find.text('We can be quiet together.'), findsOneWidget);
     expect(robot.state.brainStatus, BrainStatus.idle);
+    expect(find.byTooltip(t.stories.listen), findsNothing);
     await tester.pump(const Duration(seconds: 46));
     expect(find.text('We can be quiet together.'), findsNothing);
     expect(robot.mood.moodDriven, isTrue);
@@ -73,6 +93,17 @@ void main() {
     await tester.pump();
     expect(find.text('One soft robot hug for you.'), findsOneWidget);
     expect(voices, isNot(contains(true)));
+    await tester.pump(const Duration(seconds: 9));
+    await tester.tap(find.byTooltip(t.stories.listen));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(voice.line, 'One soft robot hug for you.');
+    await tester.tap(find.byTooltip(t.board.stopVoice));
+    await tester.pump();
+    expect(robot.state.isSpeaking, isFalse);
+    voice.played.complete(true);
+    await tester.pump();
+    expect(find.byTooltip(t.stories.listen), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'How big is the moon?');
     await tester.tap(find.byTooltip(t.home.send));
     await tester.pump();

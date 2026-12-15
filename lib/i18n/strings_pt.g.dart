@@ -225,7 +225,7 @@ class _Translations$ui$pt extends Translations$ui$en {
 	@override String get voiceAndLanguage => 'Voz e idioma';
 	@override String get voiceHint => 'Escolha como o Haze fala.';
 	@override String get hazeVoice => 'Voz do Haze';
-	@override String get hazeVoiceHint => 'Usar gravações nas histórias e respostas mais comuns. Os cartões continuam com a voz do aparelho.';
+	@override String get hazeVoiceHint => 'O Haze conversa com sons e frases curtas. Toque em ▶ para ouvir a resposta inteira. As histórias usam a voz do Haze e os cartões, a do aparelho.';
 	@override String get previewHaze => 'Ouvir o Haze';
 	@override String get speech_enabled => 'Reações faladas';
 	@override String get speech_description => 'O Haze fala quando você escolhe uma expressão.';
@@ -969,7 +969,7 @@ extension on TranslationsPt {
 			'ui.voiceAndLanguage' => 'Voz e idioma',
 			'ui.voiceHint' => 'Escolha como o Haze fala.',
 			'ui.hazeVoice' => 'Voz do Haze',
-			'ui.hazeVoiceHint' => 'Usar gravações nas histórias e respostas mais comuns. Os cartões continuam com a voz do aparelho.',
+			'ui.hazeVoiceHint' => 'O Haze conversa com sons e frases curtas. Toque em ▶ para ouvir a resposta inteira. As histórias usam a voz do Haze e os cartões, a do aparelho.',
 			'ui.previewHaze' => 'Ouvir o Haze',
 			'ui.speech_enabled' => 'Reações faladas',
 			'ui.speech_description' => 'O Haze fala quando você escolhe uma expressão.',

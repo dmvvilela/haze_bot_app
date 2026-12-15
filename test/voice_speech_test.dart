@@ -12,6 +12,13 @@ import 'package:haze_bot_app/services/haze_brain.dart';
 import 'package:haze_bot_app/i18n/strings.g.dart';
 
 class _PlatformVoice extends RobotVoiceService {
+  final samples = <String>[];
+
+  @override
+  Future<void> playChatSample(String asset) async {
+    samples.add(asset);
+  }
+
   final attempts = <(String, String)>[];
   bool available = false;
   Completer<bool>? loading;
@@ -254,25 +261,81 @@ void main() {
       addTearDown(robot.close);
       robot.sounds.enabled = false;
       await robot.talkToHaze('im sad');
+      expect(voice.samples.single, endsWith('en/sad_1.wav'));
+      expect(voice.attempts, isEmpty);
+      await robot.readReply();
       expect(voice.attempts.single, (robot.state.aiMessage, 'en-US'));
       robot.updateLanguage('pt-BR');
       LocaleSettings.setLocaleSync(AppLocale.pt);
       addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
       await robot.talkToHaze('estou triste');
+      expect(voice.samples.last, endsWith('caring_1.wav'));
+      await robot.readReply();
       expect(voice.attempts.last, (
         'Estou aqui. Se quiser, pode me contar.',
         'pt-BR',
       ));
       await robot.talkToHaze('quiet');
       await robot.talkToHaze('preciso de espaço');
+      expect(robot.state.replyAudio, ReplyAudio.none);
+      await robot.readReply();
       robot.toggleChatVoice();
       await robot.talkToHaze('estou com medo');
+      expect(voice.samples, hasLength(2));
       expect(voice.attempts, hasLength(2));
       robot.toggleSpeech();
       robot.updateExpression(RobotExpression.happy);
       await until(() => voice.attempts.length == 3);
       expect(voice.attempts.last, (t.expressions.happy, 'pt-BR'));
       expect(spoken, isEmpty);
+    },
+  );
+
+  test(
+    'generated replies hum until a child requests the entire answer',
+    () async {
+      final voice = _PlatformVoice();
+      final robot = RobotFaceCubit(
+        voice: voice,
+        brain: HazeBrain(generate: (_) async => 'Purple!'),
+      );
+      addTearDown(robot.close);
+      await until(() => selected != null);
+      await robot.grantAiConsent();
+      await robot.talkToHaze('What color is a grape?');
+      expect(voice.samples.single, endsWith('curious_1.wav'));
+      expect(robot.state.replyAudio, ReplyAudio.device);
+      expect(spoken, isEmpty);
+      holdSpeech = true;
+      final reading = robot.readReply();
+      await until(() => spoken.isNotEmpty);
+      expect(spoken.single, ('Purple!', 'samantha'));
+      expect(robot.state.readingReply, isTrue);
+      await robot.talkToHaze('quiet');
+      await reading;
+      expect(robot.state.readingReply, isFalse);
+      expect(robot.state.replyAudio, ReplyAudio.none);
+      expect(voice.samples, hasLength(1));
+      expect(voice.attempts, isEmpty);
+    },
+  );
+
+  test(
+    'muted sound still allows a deliberate read and the board clears it',
+    () async {
+      final voice = _PlatformVoice()..available = true;
+      final robot = RobotFaceCubit(voice: voice);
+      addTearDown(robot.close);
+      robot.toggleSound();
+      await robot.talkToHaze('hi');
+      expect(voice.samples, isEmpty);
+      expect(voice.attempts, isEmpty);
+      await robot.readReply();
+      expect(voice.attempts.single.$1, robot.state.aiMessage);
+      robot.enterBoard();
+      await robot.readReply();
+      expect(voice.attempts, hasLength(1));
+      expect(robot.state.replyAudio, ReplyAudio.none);
     },
   );
 

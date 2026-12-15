@@ -20,18 +20,37 @@ enum HazeReaction {
       language.startsWith('pt') ? portuguese : english;
 }
 
+/// Only a whole, recognized message can authorize a short spoken response.
+/// The broader reaction used by the face is also safe for a wordless sound.
+enum ChatPhrase {
+  hello,
+  thanks,
+  hug,
+  love,
+  proud,
+  happy,
+  laugh,
+  tired,
+  sad,
+  scared,
+  angry,
+  company,
+}
+
 class HazeTurn {
   static const comfortEn = 'I’m here. You can tell me about it if you want.';
   static const comfortPt = 'Estou aqui. Se quiser, pode me contar.';
 
   final AureaAppraisal appraisal;
   final HazeReaction? reaction;
+  final ChatPhrase? phrase;
   final String? localReply;
   final bool silent;
 
   const HazeTurn(
     this.appraisal,
     this.reaction, {
+    this.phrase,
     this.localReply,
     this.silent = false,
   });
@@ -51,6 +70,7 @@ class HazeTurn {
       HazeReaction reaction,
       String en,
       String br, {
+      ChatPhrase? phrase,
       double connection = 0,
       double benefit = 0,
       bool silent = false,
@@ -63,6 +83,7 @@ class HazeTurn {
           if (benefit > 0) 'benefit': benefit,
         }),
         reaction,
+        phrase: phrase,
         localReply: pt ? br : en,
         silent: silent,
       );
@@ -85,6 +106,7 @@ class HazeTurn {
           HazeReaction.welcome,
           'Hi! I’m happy to see you.',
           'Oi! Que bom te ver.',
+          phrase: ChatPhrase.hello,
           connection: .55,
         );
       case 'thank you' ||
@@ -99,6 +121,7 @@ class HazeTurn {
           HazeReaction.thankful,
           'You’re welcome! I’m glad I could help.',
           'De nada! Fico feliz em ajudar.',
+          phrase: ChatPhrase.thanks,
           connection: .7,
         );
       case 'hug' ||
@@ -116,6 +139,7 @@ class HazeTurn {
           HazeReaction.hug,
           'One soft robot hug for you.',
           'Um abraço bem macio de robô pra você.',
+          phrase: ChatPhrase.hug,
           connection: 1,
         );
       case 'i love you' ||
@@ -130,6 +154,7 @@ class HazeTurn {
           HazeReaction.hug,
           'That makes my little robot heart glow!',
           'Meu coração de robô até brilhou!',
+          phrase: ChatPhrase.love,
           connection: 1,
         );
       case 'i did it' ||
@@ -145,6 +170,7 @@ class HazeTurn {
           HazeReaction.proud,
           'You did it! Let’s celebrate.',
           'Você conseguiu! Vamos comemorar.',
+          phrase: ChatPhrase.proud,
           benefit: 1,
         );
       case 'im happy' ||
@@ -159,6 +185,7 @@ class HazeTurn {
           HazeReaction.playful,
           'I’m smiling with you!',
           'Estou sorrindo com você!',
+          phrase: ChatPhrase.happy,
           benefit: .85,
         );
       case 'haha' || 'hahaha' || 'hehe' || 'kkk' || 'kkkk' || '😂' || '😄':
@@ -166,6 +193,7 @@ class HazeTurn {
           HazeReaction.playful,
           'Hee hee! My cheeks are glowing.',
           'Hihi! Minhas bochechas estão brilhando.',
+          phrase: ChatPhrase.laugh,
           benefit: .8,
         );
       case 'quiet' ||
@@ -213,6 +241,7 @@ class HazeTurn {
           HazeReaction.peaceful,
           'Let’s rest for a little while.',
           'Vamos descansar um pouquinho.',
+          phrase: ChatPhrase.tired,
         );
       case 'im sad' ||
           'i am sad' ||
@@ -224,7 +253,12 @@ class HazeTurn {
           'to triste' ||
           'me sinto triste' ||
           '😢':
-        return local(HazeReaction.caring, comfortEn, comfortPt);
+        return local(
+          HazeReaction.caring,
+          comfortEn,
+          comfortPt,
+          phrase: ChatPhrase.sad,
+        );
       case 'im scared' ||
           'i am scared' ||
           'i feel scared' ||
@@ -235,6 +269,7 @@ class HazeTurn {
           HazeReaction.caring,
           'I’m here. We can go slowly.',
           'Estou aqui. Podemos ir devagar.',
+          phrase: ChatPhrase.scared,
         );
       case 'im frustrated' ||
           'im angry' ||
@@ -248,6 +283,7 @@ class HazeTurn {
           HazeReaction.caring,
           'It’s okay to feel angry. Want a pause?',
           'Tudo bem sentir raiva. Quer uma pausa?',
+          phrase: ChatPhrase.angry,
         );
     }
     if (_company.hasMatch(text)) {
@@ -255,6 +291,7 @@ class HazeTurn {
         HazeReaction.caring,
         'Of course. I’ll sit here with you.',
         'Claro. Vou ficar aqui com você.',
+        phrase: ChatPhrase.company,
         connection: .9,
       );
     }
