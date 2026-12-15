@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -316,22 +314,30 @@ class _PingoChoices extends StatelessWidget {
         SizedBox(height: gap * 1.45),
         LayoutBuilder(
           builder: (context, size) {
-            final count = page.choices.length;
-            final stack = large && size.maxWidth < 600 || size.maxWidth < 275;
-            final width = stack
-                ? size.maxWidth
-                : math.min(280.0, (size.maxWidth - gap * (count - 1)) / count);
-            return Wrap(
-              alignment: WrapAlignment.center,
-              spacing: gap,
-              runSpacing: gap,
-              children: [
-                for (final choice in page.choices)
-                  SizedBox(
-                    width: width,
-                    child: _card(context, choice, stack, tablet),
-                  ),
-              ],
+            final stack = (large && size.maxWidth < 600) || size.maxWidth < 275;
+            final cards = [
+              for (final choice in page.choices)
+                _card(context, choice, stack, tablet),
+            ];
+            if (stack) {
+              return Column(
+                spacing: gap,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: cards,
+              );
+            }
+            // A wrapped label gives every target the same extra height.
+            return ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: 280.0 * cards.length + gap * (cards.length - 1),
+              ),
+              child: IntrinsicHeight(
+                child: Row(
+                  spacing: gap,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [for (final card in cards) Expanded(child: card)],
+                ),
+              ),
             );
           },
         ),
@@ -348,8 +354,7 @@ class _PingoChoices extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final dark = colors.brightness == Brightness.dark;
     final (icon, tint) = switch (choice) {
-      PingoChoice.roll ||
-      PingoChoice.again => (Icons.sports_baseball_rounded, Colors.teal),
+      PingoChoice.roll || PingoChoice.again => (null, Colors.teal),
       PingoChoice.watch ||
       PingoChoice.wait => (Icons.visibility_rounded, Colors.orange),
       PingoChoice.pause => (Icons.pause_circle_filled_rounded, Colors.indigo),
@@ -364,7 +369,7 @@ class _PingoChoices extends StatelessWidget {
         : compact
         ? 34.0
         : 40.0;
-    final picture = choice == PingoChoice.roll || choice == PingoChoice.again
+    final picture = icon == null
         ? SizedBox.square(
             dimension: iconSize,
             child: Center(child: PingoScene.ball(iconSize * .86)),
@@ -423,7 +428,11 @@ class _PingoChoices extends StatelessWidget {
             )
           : Column(
               mainAxisSize: MainAxisSize.min,
-              children: [picture, const SizedBox(height: 6), label],
+              children: [
+                picture,
+                const SizedBox(height: 6),
+                Expanded(child: Center(child: label)),
+              ],
             ),
     );
   }

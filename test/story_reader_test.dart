@@ -250,6 +250,15 @@ void main() {
       expect(speech.single, PingoPage.invite.readAloud('pt'));
       await tap(tester, 'Quero uma pausa');
       await tap(tester, 'Já quero voltar');
+      if (size.width == 320) {
+        final buttons = PingoPage.theirTurn.choices.map(
+          (choice) => tester.getRect(
+            find.widgetWithText(OutlinedButton, choice.label.pt),
+          ),
+        );
+        expect(buttons.map((b) => b.top).toSet(), hasLength(1));
+        expect(buttons.map((b) => b.height).toSet(), hasLength(1));
+      }
       await tap(tester, 'Dar espaço');
       await tap(tester, 'Recomeçar');
       await tap(tester, 'Pare');
