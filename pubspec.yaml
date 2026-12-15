@@ -120,6 +120,8 @@ flutter:
     - assets/pingo/
     - assets/sounds/
     - assets/voices/chat/
+    - assets/voices/chat/en/
+    - assets/voices/chat/pt/
     - assets/voices/hybrid/en/
     - assets/voices/hybrid/pt/
     - assets/voices/haze/compact_wit/

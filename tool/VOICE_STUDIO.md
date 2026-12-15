@@ -48,19 +48,36 @@ Edit `tool/haze_voice_design.json` to change personas and audition lines.
 Generated files appear under `tool/voice_output/` and remain ignored by Git
 until a final voice pack is deliberately copied into app assets.
 
-## Try Haze's sounds with occasional words
+## Chat, stories and emotional replies
 
-Run `python tool/audition_hybrid_voice.py` in a separate OmniVoice studio
-environment with PyTorch, NumPy, SoundFile, SoX and the cached
-`k2-fsa/OmniVoice` model and audio tokenizer. The script uses the bundled,
-synthetic Bright Circuit greetings as references. It runs offline and writes
-to the ignored `tool/voice_output/hybrid/` directory.
+Generate production candidates locally on Apple silicon using the synthetic
+Bright Circuit greetings in `assets/voices/haze/male_bright_circuit/`. The
+English and Brazilian Portuguese recordings each have their own reference.
+Use a separate Python environment with `mlx-audio==0.5.0`, NumPy, SoundFile
+and SciPy. Point `QWEN_MODEL` to a local snapshot of
+[Qwen3-TTS Base 1.7B 4-bit](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit/tree/37e955a1deb861c088ae5f3a67043185f3d1a60c).
+Only the reviewed audio and playback indexes ship in the app.
 
-Listen to `haze-en.wav` and `haze-pt.wav`. Each contains two separate
-moments, a question about Pingo and a familiar chat reply to “I’m sad”.
-Compare each with its raw take. To hear the same takes with a different
-pitch shift, run `.voice-studio/bin/python tool/audition_hybrid_voice.py
---mix-only --cents 100`. The mixing step needs no model.
+```sh
+HF_HUB_OFFLINE=1 python tool/render_voice_takes.py --model "$QWEN_MODEL" --only en-hello_1 pt-hello_1
+python tool/build_chat_voice.py --only en-hello_1 pt-hello_1
+python tool/generate_chat_sounds.py
+flutter test test/chat_samples_test.dart
+```
+
+Omit `--only` to generate missing takes for both chat and the full reader.
+The renderer skips existing files. Use a new `--takes` directory to compare
+different seeds, listen to each new line and trim stray noises before mastering.
+SoX is required for mastering, and FFmpeg for the full reader. The older
+`audition_hybrid_voice.py` experiment is only used for its mixing function.
+No OmniVoice generation is required.
+
+Each row of `tool/chat_phrases.json` pairs English and Brazilian Portuguese.
+Each familiar message has four variations. The app leaves at least two
+wordless replies between phrases. Generated chat replies use wordless sounds
+only, with the complete answer available on demand. Quiet and space stay
+silent. The five variations of each robot sound are composed in
+`generate_chat_sounds.py` and shared by both languages.
 
 ## Package a story or a reaction
 
@@ -70,11 +87,10 @@ The complete text, including every choice, must match the reader exactly.
 Only the reader, Haze's familiar replies and the face buttons use these clips.
 A request for quiet or space has no clip. Cards always use the device voice.
 
-1. Add or update the entry's `text` and optional `prompt`. Generate the takes
-   locally with the same reference and settings as `audition_hybrid_voice.py`.
-   The Portuguese Pingo question and comfort answer together also make a
-   useful reference for retakes. Try “Reize” for Haze in Brazilian Portuguese
-   and “boughs” for Pingo's bow in English in the synthesis input only.
+1. Add or update the entry's `text` and optional `prompt`. Run
+   `render_voice_takes.py` with the relevant take IDs, such as `pt-pingo_theirTurn`
+   and `pt-pingo_theirTurn-prompt`. Adjust pronunciation only in the synthesis
+   input. Keep the on-screen text intact.
 2. Listen for a consistent speaker, complete words, gentle pacing and correct
    names, then save the approved WAVs under `tool/voice_output/takes/` as
    `<language>-<key>.wav` and, for prompts, `<language>-<key>-prompt.wav`.

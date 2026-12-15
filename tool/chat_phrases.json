@@ -1,0 +1,74 @@
+{
+  "hello": [
+    ["Hello, human!", "Olá, humano!"],
+    ["Oh, hi!", "Opa, oi!"],
+    ["There you are!", "Olha quem chegou!"],
+    ["Good to see you!", "Que bom te ver!"]
+  ],
+  "thanks": [
+    ["You're welcome!", "De nada!"],
+    ["Happy to help.", "Que bom ajudar."],
+    ["Anytime!", "Sempre que quiser!"],
+    ["Glad I could help.", "Fico feliz em ajudar."]
+  ],
+  "hug": [
+    ["Robot hug!", "Abraço de robô!"],
+    ["A soft hug.", "Um abraço macio."],
+    ["One little squeeze.", "Um apertinho."],
+    ["A hug for you!", "Um abraço pra você!"]
+  ],
+  "love": [
+    ["My heart's glowing!", "Meu coração brilhou!"],
+    ["Aww, thank you!", "Ah, obrigado!"],
+    ["Warm circuits!", "Circuitos quentinhos!"],
+    ["You made me smile.", "Você me fez sorrir."]
+  ],
+  "proud": [
+    ["You did it!", "Você conseguiu!"],
+    ["You did it! Yay!", "Conseguiu! Viva!"],
+    ["Time to celebrate!", "Hora de comemorar!"],
+    ["Victory dance!", "Dança da vitória!"]
+  ],
+  "happy": [
+    ["I'm smiling too!", "Também estou sorrindo!"],
+    ["Oh, yay!", "Oba!"],
+    ["Happy dance!", "Dancinha feliz!"],
+    ["That makes me smile.", "Isso me faz sorrir."]
+  ],
+  "laugh": [
+    ["My cheeks!", "Que risada!"],
+    ["Tiny giggles!", "Risadinhas!"],
+    ["Tickly circuits!", "Cócegas nos circuitos!"],
+    ["Beep, beep!", "Bip! Bip!"]
+  ],
+  "tired": [
+    ["Let's rest.", "Vamos descansar."],
+    ["Rest time.", "Hora de descansar."],
+    ["A little rest.", "Um descansinho."],
+    ["Nice and slow.", "Bem devagar."]
+  ],
+  "sad": [
+    ["I'm here.", "Estou aqui."],
+    ["I'm listening.", "Estou ouvindo."],
+    ["Right here with you.", "Aqui com você."],
+    ["Take your time.", "Sem pressa."]
+  ],
+  "scared": [
+    ["We can go slowly.", "Podemos ir devagar."],
+    ["I'm here with you.", "Estou aqui com você."],
+    ["One step at a time.", "Um passo de cada vez."],
+    ["No rush.", "Sem pressa."]
+  ],
+  "angry": [
+    ["Want a pause?", "Que tal uma pausa?"],
+    ["I hear you.", "Estou te ouvindo."],
+    ["It's okay to feel angry.", "Tudo bem sentir raiva."],
+    ["I'm listening.", "Estou ouvindo."]
+  ],
+  "company": [
+    ["Right here.", "Bem aqui."],
+    ["Of course.", "Claro."],
+    ["I'll sit with you.", "Vou sentar com você."],
+    ["Here with you.", "Aqui com você."]
+  ]
+}
