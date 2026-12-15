@@ -26,6 +26,8 @@ import '../services/haze_plus_controller.dart';
 part 'robot_face_state.dart';
 part 'robot_face_cubit.freezed.dart';
 
+enum _SpeechSource { dynamicText, board, story, reaction }
+
 @immutable
 class TtsVoiceOption {
   final String id;
@@ -322,7 +324,12 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   /// A routine label uses the same direct, interruptible voice as a card.
   Future<void> readBoardText(String text) async {
     if (!_boardActive || isClosed) return;
-    await _speak(text, ignoreSpeechEnabled: true, userMessage: true);
+    await _speak(text, ignoreSpeechEnabled: true, source: _SpeechSource.board);
+  }
+
+  Future<void> readStoryText(String text) async {
+    if (!_boardActive || isClosed) return;
+    await _speak(text, ignoreSpeechEnabled: true, source: _SpeechSource.story);
   }
 
   void stopBoardSpeech() {
@@ -439,6 +446,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       _speak(
         _getSpeechText(expression),
         emotion: expression,
+        source: _SpeechSource.reaction,
         characterClipId: _characterClipForExpression(expression),
       );
     } else {
@@ -499,6 +507,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     final newConfig = state.config.copyWith(
       speechEnabled: !state.config.speechEnabled,
     );
+    if (!newConfig.speechEnabled) _stopSpeech();
     emit(state.copyWith(config: newConfig));
   }
 
@@ -523,6 +532,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   }
 
   void toggleRobotVoice() {
+    _stopSpeech();
     final newConfig = state.config.copyWith(
       robotVoiceEnabled: !state.config.robotVoiceEnabled,
     );
@@ -546,6 +556,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   }
 
   void updateLanguage(String language) {
+    _stopSpeech();
     final newConfig = state.config.copyWith(language: language);
     emit(state.copyWith(config: newConfig));
     _activeVoiceLocale = null;
@@ -984,7 +995,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     RobotExpression? emotion,
     AureaExpression? affect,
     bool ignoreSpeechEnabled = false,
-    bool userMessage = false,
+    _SpeechSource source = _SpeechSource.dynamicText,
     String? characterClipId,
   }) async {
     final line = text.trim();
@@ -994,12 +1005,33 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     final request = ++_speechRequest;
     bool current() => !isClosed && request == _speechRequest;
     try {
-      await Future.wait([_ttsReady, _preferencesReady, sounds.stopCue()]);
-      if (!current()) return;
-      await _flutterTts.stop();
-      await voice.stopPlayback();
+      await Future.wait([
+        _preferencesReady,
+        sounds.stopCue(),
+        _safeTtsCall(_flutterTts.stop, 'stop speech'),
+        voice.stopPlayback(),
+      ]);
       if (!current()) return;
       voice.unmeteredSpeech.value = false;
+      emit(state.copyWith(isSpeaking: true));
+      // Only authored speech is eligible, even when a card or a generated
+      // reply happens to contain the exact same words.
+      if (state.config.robotVoiceEnabled &&
+          (source == _SpeechSource.story || source == _SpeechSource.reaction)) {
+        final played = await voice.playRecordedLine(
+          line,
+          state.config.language,
+        );
+        if (played || !current()) return;
+      } else if (characterClipId != null && !state.config.robotVoiceEnabled) {
+        final played = await _playCharacterClip(
+          characterClipId,
+          isCurrent: current,
+        );
+        if (played || !current()) return;
+      }
+      await _ttsReady;
+      if (!current()) return;
       await _applyTtsSettings();
       if (emotion != null || affect != null) {
         final (pitchFactor, rateFactor) = affect == null
@@ -1025,16 +1057,10 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
         );
       }
       if (!current()) return;
-      if (!isClosed) emit(state.copyWith(isSpeaking: true));
-      // Tiny Companion uses the same on-demand voice for reactions and chat.
-      var spoken = characterClipId == null || state.config.robotVoiceEnabled
-          ? false
-          : await _playCharacterClip(characterClipId, isCurrent: current);
-      if (!current()) return;
-      // An AAC phrase uses the unfiltered device voice, with no audio file.
-      if (!spoken && !userMessage) {
-        spoken = await _speakCaptured(line, isCurrent: current);
-      }
+      // Use direct, unfiltered TTS for the child's words and story fallback.
+      final direct =
+          source == _SpeechSource.board || source == _SpeechSource.story;
+      final spoken = !direct && await _speakCaptured(line, isCurrent: current);
       if (!current()) return;
       if (!spoken) {
         voice.unmeteredSpeech.value = true;
@@ -1580,6 +1606,9 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
           reply,
           affect: body.expression,
           ignoreSpeechEnabled: turn != null,
+          source: turn?.localReply != null
+              ? _SpeechSource.reaction
+              : _SpeechSource.dynamicText,
         );
       }
     } catch (error) {

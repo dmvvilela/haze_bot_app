@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:record/record.dart';
 
+import 'hybrid_voice_pack.dart';
 import 'tiny_companion_voice.dart';
 
 /// Where Haze's ears/voice are in the mimic flow.
@@ -44,6 +45,7 @@ class RobotVoiceService {
   AudioRecorder? _recorder;
   bool _engineReady = false;
   bool _engineUnavailable = false;
+  final _recordings = HybridVoicePack();
   int _clipCounter = 0;
 
   StreamSubscription<Uint8List>? _micSubscription;
@@ -170,12 +172,36 @@ class RobotVoiceService {
 
   // --------------------------------------------------------------- playback
 
+  /// Returns false only if the caller should read the full line with TTS.
+  /// A stop during either asset load also cancels any subsequent fallback.
+  Future<bool> playRecordedLine(String text, String language) async {
+    final request = ++_playbackRequest;
+    bool cancelled() => _disposed || request != _playbackRequest;
+    try {
+      final clip = await _recordings.lookup(text, language);
+      if (cancelled()) return true;
+      if (clip == null) return false;
+      final data = await rootBundle.load(clip.asset);
+      if (cancelled()) return true;
+      return await _play(
+        loadPath: 'haze_line_${_clipCounter++}.mp3',
+        audioBytes: Uint8List.sublistView(data),
+        levels: clip.levels,
+        preset: VoicePreset.natural,
+        request: request,
+      );
+    } catch (e) {
+      debugPrint('RobotVoice: recording unavailable: $e');
+      return cancelled();
+    }
+  }
+
   /// Plays WAV bytes through the funny-voice pipe. Resolves when the clip
   /// finishes (or is stopped). Returns false when the engine refused the clip.
   Future<bool> playWavBytes(Uint8List wav, {required VoicePreset preset}) =>
       _play(
         loadPath: null,
-        wavBytes: wav,
+        audioBytes: wav,
         preset: preset,
         request: ++_playbackRequest,
       );
@@ -208,7 +234,7 @@ class RobotVoiceService {
       if (_disposed || request != _playbackRequest) return true;
       return await _play(
         loadPath: loadName,
-        wavBytes: wav,
+        audioBytes: wav,
         preset: preset,
         request: request,
       );
@@ -222,7 +248,8 @@ class RobotVoiceService {
 
   Future<bool> _play({
     required String? loadPath,
-    required Uint8List wavBytes,
+    required Uint8List audioBytes,
+    List<double>? levels,
     required VoicePreset preset,
     required int request,
   }) async {
@@ -234,10 +261,10 @@ class RobotVoiceService {
       if (!current()) return true;
 
       final playbackBytes = preset == VoicePreset.robot
-          ? await compute(renderCompanionWav, wavBytes)
-          : wavBytes;
+          ? await compute(renderCompanionWav, audioBytes)
+          : audioBytes;
       if (!current()) return true;
-      final envelope = _envelopeFromWav(playbackBytes);
+      final envelope = levels ?? _envelopeFromWav(playbackBytes);
       final source = await SoLoud.instance.loadMem(
         loadPath ?? 'haze_clip_${_clipCounter++}.wav',
         playbackBytes,

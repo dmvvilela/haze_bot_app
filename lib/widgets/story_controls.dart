@@ -31,7 +31,7 @@ class StoryControls extends StatelessWidget {
                 color: colors.primary,
                 onTap: speaking
                     ? robot.stopBoardSpeech
-                    : () => robot.readBoardText(narration),
+                    : () => robot.readStoryText(narration),
               ),
             ),
             const SizedBox(width: 10),

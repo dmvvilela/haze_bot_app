@@ -6,11 +6,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:haze_bot_app/cubits/robot_face_cubit.dart';
 import 'package:haze_bot_app/services/robot_voice_service.dart';
 import 'package:haze_bot_app/models/robot_config.dart';
+import 'package:haze_bot_app/models/pingo_story.dart';
 import 'package:haze_bot_app/models/board_word.dart';
 import 'package:haze_bot_app/services/haze_brain.dart';
 import 'package:haze_bot_app/i18n/strings.g.dart';
 
 class _PlatformVoice extends RobotVoiceService {
+  final attempts = <(String, String)>[];
+  bool available = false;
+  Completer<bool>? loading;
+
+  @override
+  Future<bool> playRecordedLine(String text, String language) async {
+    attempts.add((text, language));
+    return loading?.future ?? available;
+  }
+
   @override
   bool get isTtsCaptureSupported => false;
 }
@@ -167,17 +178,88 @@ void main() {
     expect(spoken.last.$2, 'luciana');
   });
 
-  test('Tiny Companion reactions use the conversation TTS voice', () async {
-    final robot = RobotFaceCubit(voice: _PlatformVoice());
-    robot.sounds.enabled = false;
+  test(
+    'story readings use a recording, identical card words use device TTS',
+    () async {
+      final voice = _PlatformVoice()..available = true;
+      final robot = RobotFaceCubit(voice: voice);
+      addTearDown(robot.close);
+      final line = PingoPage.pause.readAloud('en');
+      await robot.readStoryText(line);
+      expect(voice.attempts, isEmpty);
+      robot.enterBoard();
+      await robot.readStoryText(line);
+      expect(voice.attempts.single, (line, 'en-US'));
+      expect(spoken, isEmpty);
+      await robot.readBoardText(line);
+      expect(spoken.single, (line, 'samantha'));
+      robot.toggleRobotVoice();
+      await robot.readStoryText(line);
+      expect(spoken, hasLength(2));
+      expect(voice.attempts, hasLength(1));
+      robot.leaveBoard();
+    },
+  );
+
+  test('leaving during a recording lookup cancels its TTS fallback', () async {
+    final voice = _PlatformVoice()..loading = Completer<bool>();
+    final robot = RobotFaceCubit(voice: voice);
     addTearDown(robot.close);
-    await robot.previewVoice();
-    robot.toggleSpeech();
-    robot.updateExpression(RobotExpression.happy);
-    await until(() => spoken.length == 2);
-    expect(spoken.last.$1, t.expressions.happy);
-    expect(spoken.last.$2, spoken.first.$2);
+    robot.enterBoard();
+    final reading = robot.readStoryText(PingoPage.turn.readAloud('en'));
+    await until(() => voice.attempts.isNotEmpty);
+    expect(robot.state.isSpeaking, isTrue);
+    robot.leaveBoard();
+    voice.loading!.complete(false);
+    await reading;
+    expect(spoken, isEmpty);
+    expect(robot.state.isSpeaking, isFalse);
   });
+
+  test(
+    'local reactions follow the chat and face controls independently',
+    () async {
+      final voice = _PlatformVoice()..available = true;
+      final robot = RobotFaceCubit(voice: voice);
+      addTearDown(robot.close);
+      robot.sounds.enabled = false;
+      await robot.talkToHaze('im sad');
+      expect(voice.attempts.single, (robot.state.aiMessage, 'en-US'));
+      robot.updateLanguage('pt-BR');
+      LocaleSettings.setLocaleSync(AppLocale.pt);
+      addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+      await robot.talkToHaze('estou triste');
+      expect(voice.attempts.last, (
+        'Estou aqui. Se quiser, pode me contar.',
+        'pt-BR',
+      ));
+      await robot.talkToHaze('quiet');
+      await robot.talkToHaze('preciso de espaço');
+      robot.toggleChatVoice();
+      await robot.talkToHaze('estou com medo');
+      expect(voice.attempts, hasLength(2));
+      robot.toggleSpeech();
+      robot.updateExpression(RobotExpression.happy);
+      await until(() => voice.attempts.length == 3);
+      expect(voice.attempts.last, (t.expressions.happy, 'pt-BR'));
+      expect(spoken, isEmpty);
+    },
+  );
+
+  test(
+    'unavailable reaction recordings fall back to the conversation voice',
+    () async {
+      final robot = RobotFaceCubit(voice: _PlatformVoice());
+      robot.sounds.enabled = false;
+      addTearDown(robot.close);
+      await robot.previewVoice();
+      robot.toggleSpeech();
+      robot.updateExpression(RobotExpression.happy);
+      await until(() => spoken.length == 2);
+      expect(spoken.last.$1, t.expressions.happy);
+      expect(spoken.last.$2, spoken.first.$2);
+    },
+  );
 
   test(
     'an interrupted utterance cannot clear a newer speaking state',

@@ -11,6 +11,7 @@ import 'package:haze_bot_app/i18n/strings.g.dart';
 import 'package:haze_bot_app/main.dart';
 import 'package:haze_bot_app/models/feeling_story.dart';
 import 'package:haze_bot_app/models/pingo_story.dart';
+import 'package:haze_bot_app/services/robot_voice_service.dart';
 import 'package:haze_bot_app/services/sound_service.dart';
 import 'package:haze_bot_app/widgets/feelings_game_screen.dart';
 import 'package:haze_bot_app/widgets/pingo_reader.dart';
@@ -18,6 +19,17 @@ import 'package:haze_bot_app/widgets/pingo_scene.dart';
 import 'package:haze_bot_app/widgets/play_screen.dart';
 import 'package:haze_bot_app/widgets/story_reader.dart';
 import 'package:haze_bot_app/widgets/story_scene.dart';
+
+// Exercise the full device fallback when the native player is unavailable.
+class _StoryVoice extends RobotVoiceService {
+  final attempts = <(String, String)>[];
+
+  @override
+  Future<bool> playRecordedLine(String text, String language) async {
+    attempts.add((text, language));
+    return false;
+  }
+}
 
 class _StorySounds extends SoundService {
   final played = <HazeSound>[];
@@ -52,6 +64,7 @@ Future<void> tap(WidgetTester tester, String label) async {
 void main() {
   late RobotFaceCubit robot;
   late _StorySounds sounds;
+  late _StoryVoice voice;
   final speech = <String>[];
   setUp(() {
     SharedPreferences.setMockInitialValues({});
@@ -80,7 +93,8 @@ void main() {
     tester.view.physicalSize = size;
     addTearDown(tester.view.reset);
     sounds = _StorySounds();
-    robot = RobotFaceCubit(sounds: sounds);
+    voice = _StoryVoice();
+    robot = RobotFaceCubit(sounds: sounds, voice: voice);
     addTearDown(robot.close);
     await tester.pump();
     LocaleSettings.setLocaleSync(pt ? AppLocale.pt : AppLocale.en);
@@ -248,6 +262,7 @@ void main() {
       expect(tester.widget<PingoScene>(find.byType(PingoScene)).progress, 1);
       await tap(tester, t.stories.listen);
       expect(speech.single, PingoPage.invite.readAloud('pt'));
+      expect(voice.attempts.single, (speech.single, 'pt-BR'));
       await tap(tester, 'Quero uma pausa');
       await tap(tester, 'Já quero voltar');
       if (size.width == 320) {
@@ -324,6 +339,7 @@ void main() {
       expect(speech, isEmpty);
       await tap(tester, t.stories.listen);
       expect(speech.single, startsWith(story.opening.en));
+      expect(voice.attempts.single, (speech.single, 'en-US'));
       expect(speech.single, contains('Scared. Excited. Both. Not sure.'));
       await tap(tester, t.stories.both);
       expect(speech, hasLength(1));
