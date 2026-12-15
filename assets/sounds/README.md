@@ -1,7 +1,7 @@
 # Haze's sound library
 
-The five wordless expressions use moving vowel resonances, pitch glides
-and a little noise. Regenerate them in the [voice studio](../../tool/VOICE_STUDIO.md)
+The five wordless expressions use rounded pitch glides, soft chimes and
+a breathy attack. Regenerate them in the [voice studio](../../tool/VOICE_STUDIO.md)
 environment with NumPy, SciPy and SoundFile. The other cues use the standard
 Python library.
 
