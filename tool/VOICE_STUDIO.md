@@ -48,6 +48,32 @@ Edit `tool/haze_voice_design.json` to change personas and audition lines.
 Generated files appear under `tool/voice_output/` and remain ignored by Git
 until a final voice pack is deliberately copied into app assets.
 
+## Try Haze's sounds with occasional words
+
+Run `python tool/audition_hybrid_voice.py` in a separate OmniVoice studio
+environment with PyTorch, NumPy, SoundFile, SoX and the cached
+`k2-fsa/OmniVoice` model and audio tokenizer. The script uses the bundled,
+synthetic Bright Circuit greetings as references. It runs offline and writes
+to the ignored `tool/voice_output/hybrid/` directory.
+
+Listen to `haze-en.wav` and `haze-pt.wav`. Each contains two separate
+moments, a question about Pingo and a familiar chat reply to “I’m sad”.
+Compare each with its raw take. To hear the same takes with a different
+pitch shift, run `.voice-studio/bin/python tool/audition_hybrid_voice.py
+--mix-only --cents 100`. The mixing step needs no model.
+
+These are auditions. The app only bundles the five new wordless cues.
+The Pingo reader still speaks every visible choice on request, and the board
+uses the child's selected device voice. Ideas to test next include the following.
+
+- Match a recording to the exact line and locale. Listen for pronunciation,
+  pace and changes in character, especially across a pause.
+- Keep the short question optional. A child who requests a full reading
+  should hear the choices even when the question has a recording.
+- For open-ended replies, keep speech optional. A single thinking cue could
+  accompany a long wait. Skip it for fast responses and cancel on quiet,
+  any interruption or a switch to the communication board.
+
 ## Compare robotic sound treatments
 
 Use the existing voice-studio environment plus `ffmpeg` to render three
