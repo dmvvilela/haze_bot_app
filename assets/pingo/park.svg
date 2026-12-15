@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 345">
+  <defs>
+    <linearGradient id="hpSky" x2="0%" y2="100%">
+      <stop stop-color="#a0dfef" />
+      <stop offset=".74" stop-color="#fff6cf" />
+    </linearGradient>
+    <linearGradient id="hpLeaf" x2="18%" y2="100%">
+      <stop stop-color="#93dbc0" />
+      <stop offset="1" stop-color="#46a490" />
+    </linearGradient>
+    <linearGradient id="hpMeadow" x2="6%" y2="100%">
+      <stop stop-color="#b9e5a6" />
+      <stop offset="1" stop-color="#83cbaa" />
+    </linearGradient>
+    <g id="hpFlower" fill="#fffced">
+      <circle r="7" cy="-8" />
+      <circle r="7" cx="-8" cy="-1" />
+      <circle r="7" cx="8" cy="-1" />
+      <circle r="7" cx="-5" cy="8" />
+      <circle r="7" cx="5" cy="8" />
+      <circle r="5" fill="#ffb93f" />
+    </g>
+    <path id="hpMint" d="M0 0q-18-26-6-25Q0-24 0-8q7-25 14-16Q17-19 0 0" fill="#328873" />
+    <path id="hpCloud" d="M-57 9Q-66-20-36-16C-31-51 14-49 19-21C39-26 43-12 44-6Q69-10 62 9Z" fill="#fffef4" />
+  </defs>
+  <g>
+    <path fill="url(#hpSky)" d="M0 0H760V345H0Z" />
+    <g transform="translate(350 72)" stroke="#ffbe47" stroke-width="6" stroke-linecap="round">
+      <circle r="36" fill="#ffdc6a" stroke="none" />
+      <path d="M0-47v-8M34-34l6-6M46 0h8M34 34l6 6M0 47v8M-34 34l-6 6M-46 0h-8M-34-34l-6-6" />
+    </g>
+    <use transform="translate(278 60) scale(.58)" opacity=".93" xlink:href="#hpCloud" />
+    <use transform="translate(484 86) scale(.94)" xlink:href="#hpCloud" />
+    <use transform="translate(72 108) scale(.64)" xlink:href="#hpCloud" />
+    <path d="M0 197Q111 114 238 166C368 217 410 108 532 134Q697 181 760 133V257H0" fill="#93cfc1" />
+    <path d="M0 233Q125 179 226 194C319 197 423 110 611 186L760 227V280H0Z" fill="#80bf9d" />
+    <path d="M0 191Q-6 138 35 157Q53 124 82 159Q106 134 113 177C136 165 173 188 164 234L0 257M514 208Q514 146 559 167Q589 108 627 156Q675 135 679 183Q700 143 760 162V248" fill="url(#hpLeaf)" />
+    <g transform="translate(696 185)">
+      <path d="M-30 50Q-4-30-33-62T-89-134L-71-139Q-57-89-21-89Q-30-164-8-194L28-184Q6-124 13-100L53-144H73Q62-106 21-70Q6-19 47 53Z" fill="#996855" />
+      <path d="M-21 35Q-1-49-26-75L-8-66Q-22-160 3-174Q-11-11 13 35Z" fill="#bc8663" />
+    </g>
+    <path d="M522 0Q523 48 575 43Q579 84 627 71Q648 105 680 72Q724 102 747 65L760 66V0Z" fill="#418f78" />
+    <path d="M501 0Q514 32 567 28C574 67 630 61 643 33Q698 78 721 36Q737 57 760 49V0Z" fill="url(#hpLeaf)" />
+    <path d="M0 74Q35 92 54 51Q93 65 115 14L157 0H0Z" fill="#469b81" />
+    <path d="M0 56Q29 64 44 34Q84 53 105 0H0Z" fill="url(#hpLeaf)" />
+    <g fill="#bee695">
+      <ellipse cx="578" cy="18" rx="13" ry="6" transform="rotate(28 578 18)" />
+      <ellipse cx="644" cy="17" rx="13" ry="6" transform="rotate(-22 644 17)" />
+      <ellipse cx="672" cy="32" rx="7" ry="4" />
+      <ellipse cx="41" cy="23" rx="13" ry="6" transform="rotate(-31 41 23)" />
+    </g>
+    <path d="M0 231Q163 207 324 223Q503 200 760 216V345H0Z" fill="url(#hpMeadow)" />
+    <path d="M0 272Q147 224 342 246Q500 264 677 221L760 224V274Q573 302 390 278Q200 249 0 301Z" fill="#f9e6ab" opacity=".75" />
+    <path d="M665 226Q695 142 725 201Q733 170 760 180V262Q702 262 655 245Z" fill="#46aa85" />
+    <g fill="#66b899">
+      <ellipse cx="148" cy="308" rx="19" ry="3" />
+      <ellipse cx="383" cy="311" rx="17" ry="3" />
+      <ellipse cx="627" cy="321" rx="24" ry="3" />
+      <ellipse cx="48" cy="277" rx="16" ry="3" />
+    </g>
+    <use transform="translate(298 235) scale(.56)" xlink:href="#hpMint" />
+    <use transform="translate(365 306) scale(.46)" xlink:href="#hpMint" />
+    <use transform="translate(70 224) scale(.8)" xlink:href="#hpMint" />
+    <use transform="translate(78 219) scale(.6)" xlink:href="#hpFlower" />
+    <use transform="translate(648 271) scale(.5)" xlink:href="#hpFlower" />
+    <path d="M0 344Q14 292 42 318Q38 256 56 277Q73 289 69 320Q105 277 127 345M637 345Q668 303 687 320Q694 259 711 298Q732 245 760 272V345Z" fill="#389f81" />
+    <use x="73" y="309" xlink:href="#hpFlower" />
+    <use transform="translate(108 335) scale(.68)" xlink:href="#hpFlower" />
+    <use transform="translate(677 326) scale(.8)" xlink:href="#hpFlower" />
+    <use transform="translate(715 296) scale(.7)" xlink:href="#hpFlower" />
+    <use transform="translate(322 337) scale(.5)" xlink:href="#hpFlower" />
+    <g fill="#fffbce">
+      <ellipse cx="269" cy="316" rx="8" ry="3" />
+      <ellipse cx="285" cy="321" rx="3" ry="2" />
+      <ellipse cx="543" cy="329" rx="4" ry="2" />
+    </g>
+  </g>
+</svg>

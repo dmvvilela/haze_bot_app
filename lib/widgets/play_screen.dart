@@ -8,6 +8,8 @@ import '../models/feeling_story.dart';
 import '../theme/haze_theme.dart';
 import 'communication_board.dart';
 import 'feelings_game_screen.dart';
+import 'pingo_reader.dart';
+import 'pingo_scene.dart';
 import 'story_reader.dart';
 import 'story_scene.dart';
 import 'teddy.dart';
@@ -28,16 +30,13 @@ Future<void> openPlay(BuildContext context) async {
 class PlayScreen extends StatelessWidget {
   const PlayScreen({super.key});
 
-  Future<void> _read(BuildContext context, FeelingStory story) async {
+  Future<void> _read(BuildContext context, Widget reader) async {
     final robot = context.read<RobotFaceCubit>();
     robot.enterBoard();
     try {
       await Navigator.of(context).push<void>(
         MaterialPageRoute(
-          builder: (_) => BlocProvider.value(
-            value: robot,
-            child: StoryReader(story: story),
-          ),
+          builder: (_) => BlocProvider.value(value: robot, child: reader),
         ),
       );
     } finally {
@@ -107,70 +106,25 @@ class PlayScreen extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 16),
+                      _StoryBook(
+                        title: PingoReader.title,
+                        cover: const PingoScene(),
+                        onTap: () => _read(context, const PingoReader()),
+                      ),
                       for (final story in FeelingStory.values)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: OutlinedButton(
-                            onPressed: () => _read(context, story),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: colors.onSurface,
-                              backgroundColor: colors.surface,
-                              enableFeedback: false,
-                              padding: const EdgeInsets.fromLTRB(8, 8, 12, 8),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(24),
+                        _StoryBook(
+                          title: story.title.text(config.language),
+                          cover: StoryScene(
+                            story: story,
+                            face: RobotFaceState(
+                              config: config.copyWith(
+                                expression: story.expression,
                               ),
                             ),
-                            child: LayoutBuilder(
-                              builder: (context, size) {
-                                final large =
-                                    MediaQuery.textScalerOf(context).scale(16) >
-                                    23;
-                                final cover = StoryScene(
-                                  story: story,
-                                  face: RobotFaceState(
-                                    config: config.copyWith(
-                                      expression: story.expression,
-                                    ),
-                                  ),
-                                  thumbnail: true,
-                                );
-                                final titleStyle = size.maxWidth >= 570
-                                    ? theme.textTheme.titleLarge
-                                    : theme.textTheme.titleMedium;
-                                final label = Text(
-                                  story.title.text(config.language),
-                                  style: titleStyle?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    height: 1.2,
-                                  ),
-                                );
-                                if (large && size.maxWidth < 400) {
-                                  return Column(
-                                    children: [
-                                      SizedBox(width: 180, child: cover),
-                                      const SizedBox(height: 8),
-                                      label,
-                                    ],
-                                  );
-                                }
-                                return Row(
-                                  children: [
-                                    SizedBox(
-                                      width: size.maxWidth * .47,
-                                      child: cover,
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Expanded(child: label),
-                                    Icon(
-                                      Icons.chevron_right_rounded,
-                                      color: colors.primary,
-                                    ),
-                                  ],
-                                );
-                              },
-                            ),
+                            thumbnail: true,
                           ),
+                          onTap: () =>
+                              _read(context, StoryReader(story: story)),
                         ),
                       FilledButton.tonalIcon(
                         onPressed: () => openTeddy(context),
@@ -228,6 +182,76 @@ class PlayScreen extends StatelessWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _StoryBook extends StatelessWidget {
+  const _StoryBook({
+    required this.title,
+    required this.cover,
+    required this.onTap,
+  });
+  final String title;
+  final Widget cover;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: OutlinedButton(
+        onPressed: onTap,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: colors.onSurface,
+          backgroundColor: colors.surface,
+          enableFeedback: false,
+          padding: const EdgeInsets.fromLTRB(8, 8, 12, 8),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
+        ),
+        child: LayoutBuilder(
+          builder: (context, size) {
+            final large = MediaQuery.textScalerOf(context).scale(16) > 23;
+            final titleStyle = size.maxWidth >= 570
+                ? theme.textTheme.titleLarge
+                : theme.textTheme.titleMedium;
+            final label = Text(
+              title,
+              style: titleStyle?.copyWith(
+                fontWeight: FontWeight.bold,
+                height: 1.2,
+              ),
+            );
+            if (large && size.maxWidth < 400) {
+              return Column(
+                children: [
+                  SizedBox(width: 180, child: cover),
+                  const SizedBox(height: 8),
+                  label,
+                ],
+              );
+            }
+            return Row(
+              children: [
+                SizedBox(
+                  width: (size.maxWidth * .47).clamp(
+                    0.0,
+                    MediaQuery.sizeOf(context).height * .40,
+                  ),
+                  child: cover,
+                ),
+                const SizedBox(width: 12),
+                Expanded(child: label),
+                Icon(Icons.chevron_right_rounded, color: colors.primary),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

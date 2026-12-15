@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 345">
+  <defs>
+    <linearGradient id="hpIvory" x2="10%" y2="100%">
+      <stop stop-color="#ffffec" />
+      <stop offset="1" stop-color="#ffe2b3" />
+    </linearGradient>
+    <g id="hpPaw">
+      <path d="M-24 3C-23-11-13-16 2-15Q26-14 25 5Q24 14 2 14Q-22 14-24 3Z" fill="#bd6a3a" />
+      <path d="M-24 1C-23-12-13-17 1-16Q26-15 25 3Q23 11 0 11Q-24 11-24 1Z" fill="url(#hpIvory)" />
+      <path d="M-12 9q-2-5 1-9M-2 10q-2-6 1-8" fill="none" stroke="#d7a46e" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+  </defs>
+  <g>
+    <use transform="translate(395 277) scale(.87)" xlink:href="#hpPaw" />
+  </g>
+</svg>

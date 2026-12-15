@@ -85,7 +85,24 @@ next My Day refresh. There is no cloud sync or parent notification.
 
 Open **Play → Stories with Haze** and pick a picture. In Portuguese, look
 for **Brincar → Histórias com o Haze**. The familiar face-guessing game
-is still available below the three stories.
+is still available below the stories and Teddy, outside Kids mode.
+
+In **Haze Bot & Pingo**, try **Watch** first. Give Pingo time to nudge
+the ball. After another roll he turns away to look at a butterfly. Haze
+can give him room or stay still. It’s fine to wonder what Pingo might
+want and leave the ball where it is.
+
+Try **I need a break** during a roll. The ball stops immediately, Haze
+goes quiet and nothing restarts on a timer. **I’m ready** gives Pingo
+his own turn to choose. **All done** works straight from the break.
+No, Stop and Break on the communication board also pause play.
+
+The speaker icon controls Haze’s wordless sounds just for this visit.
+It starts with the family’s Soft play sounds preference. It stays hidden
+when Sound effects are off or Kids mode has soft sounds disabled.
+**Read aloud** is separate and always available on request.
+
+### Guess how Haze might feel
 
 | Story | How might Haze feel? | What could he try? |
 | --- | --- | --- |
@@ -104,7 +121,8 @@ reads the current line and choices. **Stop** leaves the story. The board
 is always available. Choosing No, Stop or Break there pauses the story
 until the child is ready to come back or leave.
 
-The [stories](../lib/models/feeling_story.dart) are written in advance and
+The [feeling stories](../lib/models/feeling_story.dart) and
+[Pingo's story](../lib/models/pingo_story.dart) are written in advance and
 work without an AI model. The story choices disappear when the child
 leaves the story. They never become a check-in or a note for the family.
 

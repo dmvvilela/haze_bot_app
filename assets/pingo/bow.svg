@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 345">
+  <defs>
+    <linearGradient id="hpFur" x1="35%" y1="0%" x2="65%" y2="100%">
+      <stop stop-color="#ffcf7b" />
+      <stop offset=".48" stop-color="#ffb254" />
+      <stop offset="1" stop-color="#df803a" />
+    </linearGradient>
+    <linearGradient id="hpIvory" x2="10%" y2="100%">
+      <stop stop-color="#ffffec" />
+      <stop offset="1" stop-color="#ffe2b3" />
+    </linearGradient>
+    <g id="hpPaw">
+      <path d="M-24 3C-23-11-13-16 2-15Q26-14 25 5Q24 14 2 14Q-22 14-24 3Z" fill="#bd6a3a" />
+      <path d="M-24 1C-23-12-13-17 1-16Q26-15 25 3Q23 11 0 11Q-24 11-24 1Z" fill="url(#hpIvory)" />
+      <path d="M-12 9q-2-5 1-9M-2 10q-2-6 1-8" fill="none" stroke="#d7a46e" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+    <g id="hpBandana">
+      <path d="M-41-3L-3 40Q2 45 8 38L43-3Z" fill="#187993" />
+      <path d="M-50-6Q-3 10 46-8" fill="none" stroke="#1eb9bc" stroke-width="17" stroke-linecap="round" />
+      <circle cy="15" r="8.2" fill="#ffb536" />
+      <circle cy="13" r="7.5" fill="#ffdf69" />
+      <circle cx="-2" cy="11" r="2.8" fill="#fff4bc" />
+    </g>
+  </defs>
+  <g>
+    <ellipse cx="511" cy="291" rx="140" ry="14" fill="#347365" opacity=".23" />
+    <path d="M560 178Q586 191 570 239L578 275H545L530 211Z" fill="#c76d31" />
+    <use transform="translate(557 272) scale(.87)" xlink:href="#hpPaw" />
+    <path d="M464 191Q485 187 515 161Q548 131 588 148Q628 165 611 213Q608 230 622 274L588 278Q576 253 567 224Q540 232 519 252Q485 278 457 253Z" fill="url(#hpFur)" />
+    <path d="M585 178Q546 199 578 242Q589 256 591 275H621Q603 234 613 214Q620 182 585 178Z" fill="url(#hpFur)" />
+    <path d="M491 248Q524 220 567 211Q540 247 509 266Q467 298 435 266Z" fill="#ffe4b8" />
+    <use transform="translate(600 279) rotate(-3)" xlink:href="#hpPaw" />
+    <path d="M439 232Q452 274 392 267Q374 271 400 287Q448 291 467 255" fill="#d78342" />
+    <path d="M484 241Q500 273 436 276L430 299Q511 300 524 255L520 235" fill="#dc7937" />
+    <path d="M486 238Q505 269 435 273L435 294Q502 298 523 251L524 231" fill="url(#hpFur)" />
+    <use transform="translate(435 290) scale(1.06)" xlink:href="#hpPaw" />
+    <use transform="translate(494 247) rotate(-26) scale(.83)" xlink:href="#hpBandana" />
+    <path d="M672 117l10-3m-16 21 10 2" stroke="#fffdf0" stroke-width="5" stroke-linecap="round" />
+  </g>
+</svg>

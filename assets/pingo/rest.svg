@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 345">
+  <defs>
+    <linearGradient id="hpFur" x1="35%" y1="0%" x2="65%" y2="100%">
+      <stop stop-color="#ffcf7b" />
+      <stop offset=".48" stop-color="#ffb254" />
+      <stop offset="1" stop-color="#df803a" />
+    </linearGradient>
+    <linearGradient id="hpEar" x1="0%" y1="0%" x2="20%" y2="100%">
+      <stop stop-color="#b95c33" />
+      <stop offset=".68" stop-color="#a14a31" />
+      <stop offset="1" stop-color="#793b32" />
+    </linearGradient>
+    <linearGradient id="hpIvory" x2="10%" y2="100%">
+      <stop stop-color="#ffffec" />
+      <stop offset="1" stop-color="#ffe2b3" />
+    </linearGradient>
+    <g id="hpPaw">
+      <path d="M-24 3C-23-11-13-16 2-15Q26-14 25 5Q24 14 2 14Q-22 14-24 3Z" fill="#bd6a3a" />
+      <path d="M-24 1C-23-12-13-17 1-16Q26-15 25 3Q23 11 0 11Q-24 11-24 1Z" fill="url(#hpIvory)" />
+      <path d="M-12 9q-2-5 1-9M-2 10q-2-6 1-8" fill="none" stroke="#d7a46e" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+    <g id="hpPupHead">
+      <path d="M-38-45C-75-62-82-30-94-14C-114 16-96 44-73 36Q-53 26-38-45Z" fill="url(#hpEar)" />
+      <path d="M-70 4C-70-38-43-61-7-61C43-62 64-39 67 0C79 61 32 72-10 70C-57 68-81 50-70 4Z" fill="#c06c3b" />
+      <path d="M-70 1C-70-39-45-62-7-63C43-64 65-42 67-2C77 49 39 67-10 65C-56 64-81 43-70 1Z" fill="url(#hpFur)" />
+      <path d="M-28-58Q-29-68-14-71L-16-63Q-5-74 5-66L0-62L14-61L11-50Z" fill="#ffca72" />
+      <path d="M-23-58Q-7-42-8-15Q-12 6 8 12C32 18 36 48 12 61Q-35 74-64 51Q-84 26-54 11Q-29 4-31-21Q-32-42-23-58Z" fill="url(#hpIvory)" />
+      <path d="M29-44C55-75 85-40 88-14C92 17 101 38 79 47Q54 57 44 18Q33-11 29-44Z" fill="#934529" />
+      <path d="M33-44C54-67 79-42 83-17C89 13 100 34 76 40Q56 46 49 14Q36-18 33-44Z" fill="url(#hpEar)" />
+      <path d="M47-45q17 1 23 18" fill="none" stroke="#d78448" stroke-linecap="round" stroke-width="6" />
+      <path d="M-63-20Q-57-28-47-26M5-27Q17-31 24-20" fill="none" stroke="#95502b" stroke-width="4.2" stroke-linecap="round" />
+      <g fill="#ff9268">
+        <ellipse cx="-60" cy="17" rx="8" ry="5" />
+        <ellipse cx="30" cy="20" rx="12" ry="5" />
+      </g>
+    </g>
+    <g id="hpNose">
+      <path d="M-39 16C-40 6-12 5-11 15C-11 21-18 27-24 27C-30 27-39 22-39 16Z" fill="#3d2a2a" />
+      <ellipse cx="-30" cy="13" rx="4.5" ry="2.1" fill="#966e58" />
+      <g fill="#d59c6c">
+        <circle cx="-52" cy="30" r="1.8" />
+        <circle cx="-43" cy="34" r="1.8" />
+        <circle cx="0" cy="29" r="1.8" />
+        <circle cx="8" cy="25" r="1.8" />
+      </g>
+    </g>
+    <path id="hpSmile" d="M-25 24v7Q-33 41-42 33M-25 31Q-16 41-5 31" fill="none" stroke="#593438" stroke-width="3.7" stroke-linecap="round" />
+  </defs>
+  <g>
+    <ellipse cx="557" cy="287" rx="135" ry="14" fill="#296b65" opacity=".27" />
+    <path d="M525 196C479 157 421 227 456 266Q478 295 562 276L622 281Q664 222 609 189Q558 173 525 196Z" fill="url(#hpFur)" />
+    <path d="M491 242Q448 276 430 237Q418 221 407 236C399 275 448 301 505 267Z" fill="url(#hpFur)" />
+    <path d="M430 237Q412 209 405 239Q399 264 444 284L438 272L448 268Q434 259 430 237Z" fill="url(#hpIvory)" />
+    <use transform="translate(563 284) scale(1.07)" xlink:href="#hpPaw" />
+    <use transform="translate(626 283) scale(1.07)" xlink:href="#hpPaw" />
+    <g transform="translate(593 227) scale(-.92 .92) rotate(9)">
+      <use xlink:href="#hpPupHead" />
+      <use xlink:href="#hpNose" />
+      <use xlink:href="#hpSmile" />
+      <path d="M-64-2Q-52 13-38-2M0-2Q12 13 26-2" stroke="#65392c" fill="none" stroke-width="5" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

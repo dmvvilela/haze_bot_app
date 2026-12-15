@@ -10,10 +10,28 @@ import 'package:haze_bot_app/cubits/robot_face_cubit.dart';
 import 'package:haze_bot_app/i18n/strings.g.dart';
 import 'package:haze_bot_app/main.dart';
 import 'package:haze_bot_app/models/feeling_story.dart';
+import 'package:haze_bot_app/models/pingo_story.dart';
+import 'package:haze_bot_app/services/sound_service.dart';
 import 'package:haze_bot_app/widgets/feelings_game_screen.dart';
+import 'package:haze_bot_app/widgets/pingo_reader.dart';
+import 'package:haze_bot_app/widgets/pingo_scene.dart';
 import 'package:haze_bot_app/widgets/play_screen.dart';
 import 'package:haze_bot_app/widgets/story_reader.dart';
 import 'package:haze_bot_app/widgets/story_scene.dart';
+
+class _StorySounds extends SoundService {
+  final played = <HazeSound>[];
+  HazeSound? playing;
+
+  @override
+  Future<void> cue(HazeSound sound) async {
+    played.add(sound);
+    playing = sound;
+  }
+
+  @override
+  Future<void> stopCue() async => playing = null;
+}
 
 Future<void> settle(WidgetTester tester) async {
   await tester.pump();
@@ -33,6 +51,7 @@ Future<void> tap(WidgetTester tester, String label) async {
 
 void main() {
   late RobotFaceCubit robot;
+  late _StorySounds sounds;
   final speech = <String>[];
   setUp(() {
     SharedPreferences.setMockInitialValues({});
@@ -60,7 +79,8 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = size;
     addTearDown(tester.view.reset);
-    robot = RobotFaceCubit()..sounds.enabled = false;
+    sounds = _StorySounds();
+    robot = RobotFaceCubit(sounds: sounds);
     addTearDown(robot.close);
     await tester.pump();
     LocaleSettings.setLocaleSync(pt ? AppLocale.pt : AppLocale.en);
@@ -107,6 +127,136 @@ void main() {
     expect(find.byType(StoryReader), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('Pingo asks, gives the ball back, then turns away', (
+    tester,
+  ) async {
+    await start(tester, size: const Size(1024, 1366));
+    final before = robot.state.config;
+    await tap(tester, PingoReader.title);
+    expect(sounds.played, isEmpty);
+    await tester.tap(find.byTooltip('Turn on Haze sounds'));
+    await tester.pump();
+    await tap(tester, 'Watch');
+    expect(find.text(PingoPage.invite.title.en), findsOneWidget);
+    await tap(tester, 'Roll it');
+    await tap(tester, 'Roll again');
+    expect(find.text('Roll it'), findsNothing);
+    expect(find.text('Roll again'), findsNothing);
+    await tap(tester, 'Give him space');
+    expect(sounds.played, [
+      HazeSound.greet,
+      HazeSound.aha,
+      HazeSound.giggle,
+      HazeSound.ponder,
+      HazeSound.hum,
+    ]);
+    expect(speech, isEmpty);
+    await tap(tester, 'All done');
+    expect(sounds.playing, isNull);
+    await tap(tester, 'Play again');
+    await tap(tester, 'Stop');
+    expect(sounds.playing, isNull);
+    expect(robot.state.config, before);
+    expect(robot.state.aiMessage, isEmpty);
+    expect(robot.mood.pinned, isFalse);
+    await tap(tester, PingoReader.title);
+    expect(sounds.playing, isNull);
+    expect(find.text(PingoPage.meeting.title.en), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    'a mid-roll break immediately freezes the ball and silences Haze',
+    (tester) async {
+      await start(tester);
+      robot.setPlaySounds(true);
+      await tap(tester, PingoReader.title);
+      expect(sounds.playing, HazeSound.greet);
+      await tester.tap(find.text('Roll it'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      double ballX() {
+        final scene = tester.widget<PingoScene>(find.byType(PingoScene));
+        return scene.beat.ballX(scene.progress);
+      }
+
+      final during = ballX();
+      expect(during, greaterThan(330));
+      await tap(tester, 'I need a break');
+      expect(sounds.playing, isNull);
+      expect(ballX(), closeTo(during, .001));
+      await tester.pump(const Duration(minutes: 1));
+      expect(ballX(), closeTo(during, .001));
+      expect(sounds.played, [HazeSound.greet, HazeSound.giggle]);
+      await tap(tester, 'I’m ready');
+      expect(find.text(PingoPage.theirTurn.title.en), findsOneWidget);
+      await tap(tester, 'Sit quietly');
+      expect(find.text(PingoPage.still.title.en), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      expect(find.text(PingoPage.theirTurn.title.en), findsOneWidget);
+      expect(sounds.playing, isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'Kids mode respects family mute, explicit reading and a No on the board',
+    (tester) async {
+      await start(tester);
+      robot.beginKidsMode();
+      await tap(tester, PingoReader.title);
+      expect(find.byTooltip('Turn on Haze sounds'), findsNothing);
+      await tap(tester, 'Watch');
+      await tap(tester, 'Wait');
+      expect(sounds.played, isEmpty);
+      await tap(tester, t.stories.listen);
+      expect(speech.single, PingoPage.turn.readAloud('en'));
+      await tester.tap(find.byTooltip(t.board.open));
+      await settle(tester);
+      await tap(tester, 'No');
+      await tester.pageBack();
+      await settle(tester);
+      expect(find.text(PingoPage.pause.title.en), findsOneWidget);
+      await tap(tester, 'All done');
+      await tap(tester, t.stories.library);
+      expect(robot.inKidsMode, isTrue);
+      expect(speech, hasLength(1));
+      expect(sounds.played, isEmpty);
+      robot.endKidsMode();
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  for (final (size, scale) in [
+    (const Size(320, 568), 1.0),
+    (const Size(390, 844), 2.0),
+    (const Size(740, 360), 1.4),
+    (const Size(1366, 1024), 1.0),
+  ]) {
+    testWidgets('Pingo in Portuguese with gentle motion at $size × $scale', (
+      tester,
+    ) async {
+      await start(tester, pt: true, size: size, scale: scale);
+      robot.setPlaySounds(true);
+      robot.toggleSound();
+      await tap(tester, PingoReader.title);
+      expect(find.byTooltip('Ativar os sons do Haze'), findsNothing);
+      expect(find.text('Pare').hitTestable(), findsOneWidget);
+      await tap(tester, 'Observar');
+      expect(tester.widget<PingoScene>(find.byType(PingoScene)).progress, 1);
+      await tap(tester, t.stories.listen);
+      expect(speech.single, PingoPage.invite.readAloud('pt'));
+      await tap(tester, 'Quero uma pausa');
+      await tap(tester, 'Já quero voltar');
+      await tap(tester, 'Dar espaço');
+      await tap(tester, 'Recomeçar');
+      await tap(tester, 'Pare');
+      expect(sounds.played, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 
   for (final story in FeelingStory.values) {
     testWidgets(

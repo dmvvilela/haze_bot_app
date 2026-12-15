@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 345">
+  <defs>
+    <linearGradient id="hpFur" x1="35%" y1="0%" x2="65%" y2="100%">
+      <stop stop-color="#ffcf7b" />
+      <stop offset=".48" stop-color="#ffb254" />
+      <stop offset="1" stop-color="#df803a" />
+    </linearGradient>
+    <linearGradient id="hpIvory" x2="10%" y2="100%">
+      <stop stop-color="#ffffec" />
+      <stop offset="1" stop-color="#ffe2b3" />
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M577 162Q606 169 624 123C637 87 668 89 662 124Q650 196 578 195Z" fill="#c2763f" />
+    <path d="M578 160Q610 161 624 120C637 84 666 88 661 121Q647 186 582 190Z" fill="url(#hpFur)" />
+    <path d="M617 136Q632 87 652 98Q675 106 650 149L644 138L634 144L634 134Z" fill="url(#hpIvory)" />
+  </g>
+</svg>

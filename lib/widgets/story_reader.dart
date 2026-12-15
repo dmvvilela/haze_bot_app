@@ -10,6 +10,7 @@ import '../theme/haze_theme.dart';
 import 'board_card_editor.dart';
 import 'board_picture.dart';
 import 'communication_board.dart';
+import 'story_controls.dart';
 import 'story_scene.dart';
 
 /// A story only lasts for this route. Its choices belong to Haze and never
@@ -152,7 +153,10 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                 final contents = _resting
                     ? _rest(context)
                     : _page(context, wide ? null : scene);
-                final controls = _controls(context, speaking);
+                final controls = StoryControls(
+                  narration: _resting ? null : _narration,
+                  end: _action != null && !_resting,
+                );
                 return Align(
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
@@ -340,45 +344,6 @@ class _StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
       ),
     );
   }
-
-  Widget _controls(BuildContext context, bool speaking) {
-    final colors = Theme.of(context).colorScheme;
-    final end = _action != null && !_resting;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
-      child: Row(
-        children: [
-          if (!_resting) ...[
-            Expanded(
-              child: _Control(
-                label: speaking ? t.board.stopVoice : t.stories.listen,
-                icon: speaking
-                    ? Icons.stop_circle_outlined
-                    : Icons.volume_up_rounded,
-                color: colors.primary,
-                onTap: speaking
-                    ? robot.stopBoardSpeech
-                    : () => robot.readBoardText(_narration),
-              ),
-            ),
-            const SizedBox(width: 10),
-          ],
-          Expanded(
-            child: _Control(
-              label: end
-                  ? t.stories.library
-                  : BoardWord.stop.text(language).label,
-              icon: end
-                  ? Icons.auto_stories_rounded
-                  : Icons.stop_circle_rounded,
-              color: end ? colors.primary : colors.error,
-              onTap: () => Navigator.pop(context),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class _Pair extends StatelessWidget {
@@ -449,35 +414,4 @@ class _Choice extends StatelessWidget {
             ),
     );
   }
-}
-
-class _Control extends StatelessWidget {
-  const _Control({
-    required this.label,
-    required this.icon,
-    required this.color,
-    required this.onTap,
-  });
-  final String label;
-  final IconData icon;
-  final Color color;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => OutlinedButton(
-    onPressed: onTap,
-    style: OutlinedButton.styleFrom(
-      enableFeedback: false,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-      foregroundColor: Theme.of(context).colorScheme.onSurface,
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(icon, color: color, size: 23),
-        const SizedBox(width: 6),
-        Flexible(child: Text(label, textAlign: TextAlign.center)),
-      ],
-    ),
-  );
 }
