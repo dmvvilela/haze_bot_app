@@ -119,6 +119,7 @@ flutter:
     - assets/images/
     - assets/pingo/
     - assets/sounds/
+    - assets/voices/chat/
     - assets/voices/hybrid/en/
     - assets/voices/hybrid/pt/
     - assets/voices/haze/compact_wit/
