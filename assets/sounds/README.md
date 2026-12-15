@@ -1,12 +1,13 @@
 # Haze's sound library
 
-Every sound is **synthesized** by `tool/generate_sounds.py` — sine chirps with
-pitch glides, vibrato, and soft envelopes (the R2D2 / Cozmo school of robot
-voice). No licensed assets, no attribution needed. To change a sound, edit its
-recipe in the script and re-run:
+The five wordless expressions use moving vowel resonances, pitch glides
+and a little noise. Regenerate them in the [voice studio](../../tool/VOICE_STUDIO.md)
+environment with NumPy, SciPy and SoundFile. The other cues use the standard
+Python library.
 
 ```bash
 python3 tool/generate_sounds.py
+.voice-studio/bin/python tool/generate_character_sounds.py
 ```
 
 Played through `SoundService` (`lib/services/sound_service.dart`) via the
@@ -16,10 +17,15 @@ Played through `SoundService` (`lib/services/sound_service.dart`) via the
 
 | Sound | Feels like | Use it for | Currently wired to |
 |---|---|---|---|
+| `greet` | hello | greeting | waking up, happy face, Pingo |
+| `ponder` | questioning hum | uncertainty | confused face, shake, Pingo |
+| `aha` | realization | noticing something | surprise, wink, Pingo |
+| `giggle` | three little laughs | shared play | excitement, tickles, Pingo |
+| `hum` | gentle exhale | settling | cuddle, quiet faces, Pingo |
 | `turn` | quiet rising note | a voluntary action | story endings and demonstrations |
 | `softWin` | two soft notes | a completed step | My Day |
 | `snuggle` | a warm hum | hug | Teddy |
-| `poke` | quick happy blip | acknowledging a touch | tapping the face |
+| `poke` | quick happy blip | acknowledging a touch | Lab |
 | `correct` | "ding-ding!" | success, right answer | feelings game correct pick |
 | `wrong` | soft double-boop | gentle "not quite" (never harsh) | feelings game wrong pick |
 | `win` | rising arpeggio | milestones, celebrations | game streak of 5 |

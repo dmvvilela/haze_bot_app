@@ -322,7 +322,6 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   /// A routine label uses the same direct, interruptible voice as a card.
   Future<void> readBoardText(String text) async {
     if (!_boardActive || isClosed) return;
-    unawaited(sounds.stopCue());
     await _speak(text, ignoreSpeechEnabled: true, userMessage: true);
   }
 
@@ -442,6 +441,14 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
         emotion: expression,
         characterClipId: _characterClipForExpression(expression),
       );
+    } else {
+      _reactWithSound(switch (expression) {
+        RobotExpression.happy => HazeSound.greet,
+        RobotExpression.surprised || RobotExpression.winking => HazeSound.aha,
+        RobotExpression.excited => HazeSound.giggle,
+        RobotExpression.confused || RobotExpression.scared => HazeSound.ponder,
+        _ => HazeSound.hum,
+      });
     }
   }
 
@@ -630,6 +637,18 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     unawaited(touch());
   }
 
+  // Home gestures follow Sound effects. Family activities have a separate
+  // opt-in via playCue. Never layer a reaction over speech or recording.
+  void _reactWithSound(HazeSound sound) {
+    if (isClosed ||
+        _boardActive ||
+        !state.config.soundEnabled ||
+        state.isSpeaking ||
+        state.mimicStatus != MimicStatus.idle)
+      return;
+    unawaited(sounds.cue(sound));
+  }
+
   void toggleSound() {
     if (state.config.soundEnabled) unawaited(sounds.stopCue());
     final newConfig = state.config.copyWith(
@@ -641,7 +660,6 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   void onTap() {
     final wasSleeping = _idleSleeping;
     _recordActivity();
-    sounds.play(HazeSound.poke);
     mood.poked();
     emit(state.copyWith(isPressed: true));
 
@@ -769,7 +787,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
 
   Future<void> _performDizzy() async {
     final performance = ++_performanceId;
-    sounds.play(HazeSound.curious);
+    _reactWithSound(HazeSound.ponder);
     mood.shaken();
     showExpression(RobotExpression.scared);
     _dizzyTimer?.cancel();
@@ -803,7 +821,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   Future<void> cuddle() async {
     _recordActivity();
     final performance = ++_performanceId;
-    sounds.play(HazeSound.proud);
+    _reactWithSound(HazeSound.hum);
     mood.cuddled();
     showExpression(RobotExpression.love);
     emit(state.copyWith(isPressed: true, lookTarget: const Offset(0, .25)));
@@ -828,7 +846,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
 
   Future<void> _performWakeUp() async {
     final performance = ++_performanceId;
-    sounds.play(HazeSound.curious);
+    _reactWithSound(HazeSound.greet);
     mood.wokeUp();
     showExpression(RobotExpression.scared);
     emit(state.copyWith(isPressed: true, lookTarget: const Offset(0, -1)));
@@ -883,7 +901,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
 
   Future<void> _performTickleAttack() async {
     final performance = ++_performanceId;
-    sounds.play(HazeSound.laugh);
+    _reactWithSound(HazeSound.giggle);
     mood.tickled();
     for (var i = 0; i < 6; i++) {
       if (!_stillPerforming(performance)) return;
@@ -975,7 +993,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     final request = ++_speechRequest;
     bool current() => !isClosed && request == _speechRequest;
     try {
-      await Future.wait([_ttsReady, _preferencesReady]);
+      await Future.wait([_ttsReady, _preferencesReady, sounds.stopCue()]);
       if (!current()) return;
       await _flutterTts.stop();
       await voice.stopPlayback();
@@ -1130,6 +1148,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       case MimicStatus.replaying:
         await voice.stopPlayback();
       case MimicStatus.idle:
+        await sounds.stopCue();
         await _flutterTts.stop();
         await voice.stopPlayback();
         final listening = await voice.startListening();
@@ -1490,7 +1509,10 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       _performanceId++;
       _dizzyTimer?.cancel();
       // A request for silence shouldn't be followed by the idle sleep sound.
-      if (turn.silent) _idleTimer?.cancel();
+      if (turn.silent) {
+        _idleTimer?.cancel();
+        unawaited(sounds.stopCue());
+      }
       if (state.isSpeaking || turn.silent) _stopSpeech();
     }
     mood.releaseExpression();

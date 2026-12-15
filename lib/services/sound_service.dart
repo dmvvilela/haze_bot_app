@@ -2,10 +2,13 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Haze's chirps. Synthesized WAVs in assets/sounds/ — regenerate with
-/// `python3 tool/generate_sounds.py`. See assets/sounds/README.md for the
-/// catalog and guidelines on when to use each.
+/// Synthesized WAVs. See assets/sounds/README.md for recipes and usage.
 enum HazeSound {
+  greet,
+  ponder,
+  aha,
+  giggle,
+  hum,
   poke,
   correct,
   wrong,
@@ -63,7 +66,7 @@ class SoundService {
     }
   }
 
-  // A single interruptible player keeps short family cues from stacking.
+  // One interruptible voice for wordless reactions and family cues.
   AudioPlayer? _cue;
   int _cueId = 0;
 
