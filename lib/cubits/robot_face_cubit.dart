@@ -644,8 +644,9 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
         _boardActive ||
         !state.config.soundEnabled ||
         state.isSpeaking ||
-        state.mimicStatus != MimicStatus.idle)
+        state.mimicStatus != MimicStatus.idle) {
       return;
+    }
     unawaited(sounds.cue(sound));
   }
 
