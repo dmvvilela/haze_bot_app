@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,7 +11,25 @@ import 'package:haze_bot_app/i18n/strings.g.dart';
 import 'package:haze_bot_app/main.dart';
 import 'package:haze_bot_app/models/robot_config.dart';
 import 'package:haze_bot_app/services/haze_brain.dart';
+import 'package:haze_bot_app/services/robot_voice_service.dart';
+import 'package:haze_bot_app/widgets/settings_dialog.dart';
 import 'package:haze_bot_app/widgets/ai_consent_dialog.dart';
+
+class _PreviewVoice extends RobotVoiceService {
+  Completer<bool>? playback;
+
+  @override
+  Future<bool> playRecordedLine(String text, String language) {
+    playback = Completer<bool>();
+    return playback!.future;
+  }
+
+  @override
+  Future<void> stopPlayback() async {
+    playback?.complete(true);
+    playback = null;
+  }
+}
 
 void main() {
   test('Robot voice defaults are calm', () {
@@ -53,6 +73,40 @@ void main() {
         }
       }
     }
+  });
+
+  testWidgets('only the active voice preview changes to Stop', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    LocaleSettings.setLocaleSync(AppLocale.pt);
+    addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('flutter_tts'),
+          (call) async => call.method == 'getVoices' ? [] : 1,
+        );
+    final voice = _PreviewVoice();
+    final robot = RobotFaceCubit(voice: voice);
+    addTearDown(robot.close);
+    await tester.pump();
+    robot.updateLanguage('pt-BR');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BlocProvider.value(value: robot, child: const SettingsDialog()),
+      ),
+    );
+    final listen = find.text(t.ui.previewHaze);
+    await tester.ensureVisible(listen);
+    await tester.pump();
+    await tester.tap(listen);
+    await tester.pumpAndSettle();
+    expect(voice.playback, isNotNull);
+    expect(find.text(t.board.stopVoice), findsOneWidget);
+    expect(find.text(t.ui.testDeviceVoice), findsOneWidget);
+    await tester.tap(find.text(t.board.stopVoice));
+    await tester.pump();
+    await tester.pump();
+    expect(voice.playback, isNull);
+    expect(listen, findsOneWidget);
   });
 
   testWidgets('Haze app renders main controls', (WidgetTester tester) async {

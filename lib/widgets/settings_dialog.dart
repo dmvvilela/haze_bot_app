@@ -150,23 +150,10 @@ class SettingsDialog extends StatelessWidget {
                         context.read<RobotFaceCubit>().toggleRobotVoice(),
                   ),
                   if (state.config.robotVoiceEnabled)
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: FilledButton.tonalIcon(
-                        onPressed: state.isSpeaking
-                            ? context.read<RobotFaceCubit>().stopSpeaking
-                            : context.read<RobotFaceCubit>().previewHazeVoice,
-                        icon: Icon(
-                          state.isSpeaking
-                              ? Icons.stop_rounded
-                              : Icons.volume_up_rounded,
-                        ),
-                        label: Text(
-                          state.isSpeaking
-                              ? t.board.stopVoice
-                              : t.ui.previewHaze,
-                        ),
-                      ),
+                    _VoicePreview(
+                      label: t.ui.previewHaze,
+                      play: context.read<RobotFaceCubit>().previewHazeVoice,
+                      highlighted: true,
                     )
                   else if (state.config.speechEnabled) ...[
                     Text(
@@ -195,19 +182,11 @@ class SettingsDialog extends StatelessWidget {
                           .read<RobotFaceCubit>()
                           .updateHazeVoice,
                     ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton.icon(
-                        onPressed: context
-                            .read<RobotFaceCubit>()
-                            .previewReactionVoice,
-                        icon: const Icon(Icons.play_arrow),
-                        label: Text(
-                          state.config.language.startsWith('pt')
-                              ? 'Ouvir reação gravada'
-                              : 'Preview reaction clip',
-                        ),
-                      ),
+                    _VoicePreview(
+                      label: state.config.language.startsWith('pt')
+                          ? 'Ouvir reação gravada'
+                          : 'Preview reaction clip',
+                      play: context.read<RobotFaceCubit>().previewReactionVoice,
                     ),
                     const SizedBox(height: 6),
                   ],
@@ -252,21 +231,9 @@ class SettingsDialog extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                   ],
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: OutlinedButton.icon(
-                      onPressed: state.isSpeaking
-                          ? context.read<RobotFaceCubit>().stopSpeaking
-                          : context.read<RobotFaceCubit>().previewVoice,
-                      icon: Icon(
-                        state.isSpeaking ? Icons.stop_rounded : Icons.volume_up,
-                      ),
-                      label: Text(
-                        state.isSpeaking
-                            ? t.board.stopVoice
-                            : t.ui.testDeviceVoice,
-                      ),
-                    ),
+                  _VoicePreview(
+                    label: t.ui.testDeviceVoice,
+                    play: context.read<RobotFaceCubit>().previewVoice,
                   ),
                   const SizedBox(height: 16),
                   _SliderField(
@@ -400,6 +367,61 @@ class _SectionHeader extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _VoicePreview extends StatefulWidget {
+  const _VoicePreview({
+    required this.label,
+    required this.play,
+    this.highlighted = false,
+  });
+
+  final String label;
+  final Future<void> Function() play;
+  final bool highlighted;
+
+  @override
+  State<_VoicePreview> createState() => _VoicePreviewState();
+}
+
+class _VoicePreviewState extends State<_VoicePreview> {
+  bool _playing = false;
+
+  Future<void> _play() async {
+    setState(() => _playing = true);
+    try {
+      await widget.play();
+    } finally {
+      if (mounted) setState(() => _playing = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final robot = context.read<RobotFaceCubit>();
+    final onPressed = _playing ? robot.stopSpeaking : _play;
+    final icon = Icon(_playing ? Icons.stop_rounded : Icons.volume_up_rounded);
+    final label = Text(_playing ? t.board.stopVoice : widget.label);
+    return PopScope<void>(
+      onPopInvokedWithResult: (popped, _) {
+        if (popped && _playing) robot.stopSpeaking();
+      },
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: widget.highlighted
+            ? FilledButton.tonalIcon(
+                onPressed: onPressed,
+                icon: icon,
+                label: label,
+              )
+            : OutlinedButton.icon(
+                onPressed: onPressed,
+                icon: icon,
+                label: label,
+              ),
+      ),
     );
   }
 }
