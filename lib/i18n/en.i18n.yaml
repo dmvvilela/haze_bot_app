@@ -28,7 +28,7 @@ emotion_names:
 family:
   kids: Kids mode
   start: Start Kids mode
-  intro: "Choose from My day, the board, stories and Teddy. Hold the lock button and confirm to leave Kids mode."
+  intro: "Choose from My day, the board, stories, Teddy and Haze’s World. Hold the lock button and confirm to leave Kids mode."
   guided: "To keep this device in Haze, use Guided Access in Accessibility settings."
   awake: Keep the screen on
   silentTimer: "Your timer will keep running. If it ends in Kids mode, it will be silent."
@@ -502,3 +502,17 @@ planner:
   send: Send report
   sent: "Thanks. Your report was received."
   sendError: "Report not sent. Check your connection and try again."
+
+world:
+  title: Haze’s World
+  home: Back to Haze
+  kids: Back to Kids mode
+  pause: Pause the garden
+  resume: Resume the garden
+  toss: Toss the ball to Pingo
+  pingo: Play with Pingo
+  butterfly: Follow the butterfly
+  duck: Splash with the duck
+  dance: Dance with Haze
+  day: Show daytime
+  night: Show nighttime

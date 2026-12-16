@@ -18,6 +18,7 @@ import 'communication_board.dart';
 import 'day_scene.dart';
 import 'feedback_settings.dart';
 import 'haze_face.dart';
+import 'haze_world.dart';
 import 'my_day.dart';
 import 'play_screen.dart';
 import 'story_scene.dart';
@@ -201,10 +202,18 @@ class KidsHome extends StatelessWidget {
                         size.maxHeight * (wide ? .43 : .23),
                         wide ? 315.0 : 260.0,
                       ),
-                      child: HazeFace(
-                        state: face.copyWith(reaction: HazeReaction.welcome),
-                        look: robot.plus.look,
-                        framed: false,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          HazeFace(
+                            state: face.copyWith(
+                              reaction: HazeReaction.welcome,
+                            ),
+                            look: robot.plus.look,
+                            framed: false,
+                          ),
+                          const WorldButton(),
+                        ],
                       ),
                     ),
                     Text(

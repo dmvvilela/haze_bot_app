@@ -10,6 +10,7 @@ import 'cubits/mix_game_cubit.dart';
 import 'cubits/robot_face_cubit.dart';
 import 'widgets/play_screen.dart';
 import 'widgets/haze_lab_screen.dart';
+import 'widgets/haze_world.dart';
 import 'widgets/aurea_lab_screen.dart';
 import 'widgets/robot_face_widget.dart';
 import 'widgets/color_picker_dialog.dart';
@@ -185,6 +186,13 @@ class RobotFaceScreen extends StatelessWidget {
                           ),
                         ),
                         const Center(child: RobotFaceWidget(framed: false)),
+                        if (visible &&
+                            !state.showChatComposer &&
+                            !state.isLoadingAI &&
+                            !state.isSpeaking &&
+                            state.mimicStatus == MimicStatus.idle &&
+                            !state.isTimerRunning)
+                          const Positioned.fill(child: WorldButton()),
                         if (!state.config.gentleMotion &&
                             !MediaQuery.disableAnimationsOf(context) &&
                             (state.mimicStatus != MimicStatus.idle ||

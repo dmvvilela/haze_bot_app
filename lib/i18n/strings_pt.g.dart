@@ -54,6 +54,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$home$pt home = _Translations$home$pt._(_root);
 	@override late final _Translations$plus$pt plus = _Translations$plus$pt._(_root);
 	@override late final _Translations$planner$pt planner = _Translations$planner$pt._(_root);
+	@override late final _Translations$world$pt world = _Translations$world$pt._(_root);
 }
 
 // Path: app
@@ -113,7 +114,7 @@ class _Translations$family$pt extends Translations$family$en {
 	// Translations
 	@override String get kids => 'Modo infantil';
 	@override String get start => 'Iniciar modo infantil';
-	@override String get intro => 'A criança pode escolher Meu dia, a prancha, as histórias ou o Ursinho. Para sair, segure o cadeado e confirme.';
+	@override String get intro => 'A criança pode escolher Meu dia, a prancha, as histórias, o Ursinho ou o Mundo do Haze. Para sair, segure o cadeado e confirme.';
 	@override String get guided => 'Para manter o aparelho no Haze, use o Acesso Guiado em Ajustes de Acessibilidade.';
 	@override String get awake => 'Manter a tela ligada';
 	@override String get silentTimer => 'O temporizador vai continuar contando. Se terminar no modo infantil, não vai tocar.';
@@ -638,6 +639,27 @@ class _Translations$planner$pt extends Translations$planner$en {
 	@override String get sendError => 'A denúncia não foi enviada. Confira a conexão e tente novamente.';
 }
 
+// Path: world
+class _Translations$world$pt extends Translations$world$en {
+	_Translations$world$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mundo do Haze';
+	@override String get home => 'Voltar ao Haze';
+	@override String get kids => 'Voltar ao modo infantil';
+	@override String get pause => 'Pausar o jardim';
+	@override String get resume => 'Continuar no jardim';
+	@override String get toss => 'Jogar a bola para o Pingo';
+	@override String get pingo => 'Brincar com o Pingo';
+	@override String get butterfly => 'Seguir a borboleta';
+	@override String get duck => 'Brincar com o patinho';
+	@override String get dance => 'Dançar com o Haze';
+	@override String get day => 'Mostrar o dia';
+	@override String get night => 'Mostrar a noite';
+}
+
 // Path: lab.references
 class _Translations$lab$references$pt extends Translations$lab$references$en {
 	_Translations$lab$references$pt._(TranslationsPt root) : this._root = root, super.internal(root);
@@ -845,7 +867,7 @@ extension on TranslationsPt {
 			'emotion_names.scared' => 'Assustado',
 			'family.kids' => 'Modo infantil',
 			'family.start' => 'Iniciar modo infantil',
-			'family.intro' => 'A criança pode escolher Meu dia, a prancha, as histórias ou o Ursinho. Para sair, segure o cadeado e confirme.',
+			'family.intro' => 'A criança pode escolher Meu dia, a prancha, as histórias, o Ursinho ou o Mundo do Haze. Para sair, segure o cadeado e confirme.',
 			'family.guided' => 'Para manter o aparelho no Haze, use o Acesso Guiado em Ajustes de Acessibilidade.',
 			'family.awake' => 'Manter a tela ligada',
 			'family.silentTimer' => 'O temporizador vai continuar contando. Se terminar no modo infantil, não vai tocar.',
@@ -1305,6 +1327,18 @@ extension on TranslationsPt {
 			'planner.send' => 'Enviar denúncia',
 			'planner.sent' => 'Agradecemos. Recebemos sua denúncia.',
 			'planner.sendError' => 'A denúncia não foi enviada. Confira a conexão e tente novamente.',
+			'world.title' => 'Mundo do Haze',
+			'world.home' => 'Voltar ao Haze',
+			'world.kids' => 'Voltar ao modo infantil',
+			'world.pause' => 'Pausar o jardim',
+			'world.resume' => 'Continuar no jardim',
+			'world.toss' => 'Jogar a bola para o Pingo',
+			'world.pingo' => 'Brincar com o Pingo',
+			'world.butterfly' => 'Seguir a borboleta',
+			'world.duck' => 'Brincar com o patinho',
+			'world.dance' => 'Dançar com o Haze',
+			'world.day' => 'Mostrar o dia',
+			'world.night' => 'Mostrar a noite',
 			_ => null,
 		};
 	}

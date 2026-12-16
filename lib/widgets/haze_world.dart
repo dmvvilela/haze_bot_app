@@ -1,0 +1,395 @@
+import 'dart:math' as math;
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../aurea/haze_turn.dart';
+import '../cubits/robot_face_cubit.dart';
+import '../i18n/strings.g.dart';
+import '../models/haze_world.dart';
+import 'world_friends.dart';
+import 'world_garden.dart';
+
+/// Sits in the same bounds as the original face. Capture its position before
+/// pushing the route, so zooming also works with the split landscape layout.
+class WorldButton extends StatelessWidget {
+  const WorldButton({super.key});
+
+  Future<void> _open(BuildContext context) async {
+    final robot = context.read<RobotFaceCubit>();
+    final panel = context.findRenderObject()! as RenderBox;
+    final source = panel.localToGlobal(Offset.zero) & panel.size;
+    final still =
+        robot.state.config.gentleMotion ||
+        MediaQuery.disableAnimationsOf(context);
+    final route = PageRouteBuilder<void>(
+      transitionDuration: still
+          ? Duration.zero
+          : const Duration(milliseconds: 880),
+      reverseTransitionDuration: still
+          ? Duration.zero
+          : const Duration(milliseconds: 670),
+      pageBuilder: (_, animation, _) => BlocProvider.value(
+        value: robot,
+        child: WorldScreen(source: source, zoom: animation),
+      ),
+    );
+    robot.enterBoard();
+    try {
+      await Navigator.of(context).push(route);
+    } finally {
+      robot.leaveBoard();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Align(
+      alignment: Alignment.topRight,
+      child: Padding(
+        padding: const EdgeInsets.only(right: 12),
+        child: LayoutBuilder(
+          builder: (_, bounds) {
+            final compact =
+                bounds.maxHeight < 260 ||
+                MediaQuery.textScalerOf(context).scale(14) > 19;
+            if (compact) {
+              return IconButton(
+                enableFeedback: false,
+                tooltip: t.world.title,
+                icon: const Icon(Icons.landscape_rounded),
+                color: colors.primary,
+                onPressed: () => _open(context),
+              );
+            }
+            return TextButton.icon(
+              style: TextButton.styleFrom(
+                enableFeedback: false,
+                minimumSize: const Size(48, 48),
+              ),
+              onPressed: () => _open(context),
+              icon: const Icon(Icons.landscape_rounded),
+              label: Text(t.world.title),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class WorldScreen extends StatefulWidget {
+  const WorldScreen({super.key, required this.source, required this.zoom});
+  final Rect source;
+  final Animation<double> zoom;
+
+  @override
+  State<WorldScreen> createState() => _WorldScreenState();
+}
+
+class _WorldScreenState extends State<WorldScreen>
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+  late final RobotFaceCubit _robot;
+  late final Ticker _ticker;
+  Duration _last = Duration.zero;
+  WorldLife? _life;
+  bool _paused = false;
+  bool _background = false;
+  bool? _previewNight;
+  bool _night = _isNight();
+
+  static bool _isNight() {
+    final hour = DateTime.now().hour;
+    return hour < 6 || hour >= 19;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _robot = context.read<RobotFaceCubit>();
+    _ticker = createTicker(_frame);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final layout = WorldLayout(MediaQuery.sizeOf(context));
+    final config = _robot.state.config;
+    final still =
+        config.gentleMotion || MediaQuery.disableAnimationsOf(context);
+    if (_life?.still != still) {
+      _life = WorldLife(layout, still: still, neverSleep: config.neverSleep);
+    } else {
+      _life!.resize(layout);
+    }
+    _sync();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    setState(() {
+      _background = state != AppLifecycleState.resumed;
+      _night = _isNight();
+      _sync();
+    });
+  }
+
+  void _sync() {
+    if (_paused || _background || _life!.still) {
+      _ticker.stop();
+      _life!.release(Offset.zero);
+      if (_paused || _background) _robot.stopBoardSpeech();
+    } else if (!_ticker.isActive) {
+      _last = Duration.zero;
+      _ticker.start();
+    }
+  }
+
+  void _frame(Duration elapsed) {
+    final dt = elapsed - _last;
+    if (dt.inMicroseconds < 32000) return;
+    if (elapsed.inMinutes != _last.inMinutes) _night = _isNight();
+    _last = elapsed;
+    setState(() => _life!.advance(math.min(.1, dt.inMicroseconds / 1e6)));
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _ticker.dispose();
+    super.dispose();
+  }
+
+  void _play(WorldMoment choice) {
+    final reaction = switch (choice) {
+      WorldMoment.hug => HazeReaction.hug,
+      WorldMoment.butterfly => HazeReaction.curious,
+      _ => HazeReaction.playful,
+    };
+    setState(() => _life!.play(choice));
+    // Only a direct gesture can play a hum. The idle garden is silent.
+    _robot.playDayReaction(
+      reaction.label(_robot.state.config.language),
+      reaction,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final life = _life!;
+    final l = life.layout;
+    final night = _previewNight ?? _night;
+    final frozen = _paused || _background;
+    final leave = _robot.inKidsMode ? t.world.kids : t.world.home;
+    void close() => Navigator.of(context).maybePop();
+    Widget target(
+      Offset center,
+      Size size,
+      String label,
+      VoidCallback tap, {
+      bool ball = false,
+    }) {
+      final min = 48 / l.scale;
+      return Positioned.fromRect(
+        rect: Rect.fromCenter(
+          center: center,
+          width: math.max(min, size.width),
+          height: math.max(min, size.height),
+        ),
+        child: Semantics(
+          button: true,
+          label: label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: tap,
+            onPanStart: ball ? (_) => setState(life.grab) : null,
+            onPanUpdate: ball
+                ? (event) => setState(() => life.drag(event.delta))
+                : null,
+            onPanEnd: ball
+                ? (event) => setState(
+                    () =>
+                        life.release(event.velocity.pixelsPerSecond / l.scale),
+                  )
+                : null,
+            onPanCancel: ball
+                ? () => setState(() => life.release(Offset.zero))
+                : null,
+          ),
+        ),
+      );
+    }
+
+    final scene = SizedBox.expand(
+      child: FittedBox(
+        child: SizedBox.fromSize(
+          size: l.size,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              RepaintBoundary(
+                child: CustomPaint(painter: WorldGarden(l, night)),
+              ),
+              TickerMode(
+                enabled: !frozen && !life.still,
+                child: WorldFriends(
+                  life: life,
+                  config: _robot.state.config,
+                  look: _robot.plus.look,
+                  night: night,
+                ),
+              ),
+              Positioned.fromRect(
+                rect: Rect.fromCircle(
+                  center: life.ball,
+                  radius: WorldLife.radius,
+                ),
+                child: WorldBall(life),
+              ),
+              target(l.face, const Size(135, 126), leave, close),
+              if (!frozen) ...[
+                target(
+                  l.swing,
+                  const Size(70, 56),
+                  t.world.dance,
+                  () => _play(WorldMoment.dance),
+                ),
+                target(
+                  l.feet - const Offset(0, 12),
+                  const Size(94, 54),
+                  t.world.dance,
+                  () => _play(WorldMoment.dance),
+                ),
+                target(
+                  l.sun,
+                  const Size.square(77),
+                  night ? t.world.day : t.world.night,
+                  () {
+                    setState(
+                      () => _previewNight = night == _night ? !night : null,
+                    );
+                  },
+                ),
+                target(
+                  life.bear,
+                  const Size(67, 80),
+                  t.family.hug,
+                  () => _play(WorldMoment.hug),
+                ),
+                target(
+                  l.dog - const Offset(0, 38),
+                  const Size(143, 99),
+                  t.world.pingo,
+                  () => _play(WorldMoment.fetch),
+                ),
+                target(
+                  l.duck,
+                  const Size(84, 64),
+                  t.world.duck,
+                  () => _play(WorldMoment.duck),
+                ),
+                target(
+                  life.butterfly,
+                  const Size.square(56),
+                  t.world.butterfly,
+                  () => _play(WorldMoment.butterfly),
+                ),
+                target(
+                  life.ball,
+                  const Size.square(58),
+                  t.world.toss,
+                  () => _play(WorldMoment.fetch),
+                  ball: true,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+    final controls = SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            IconButton.filled(
+              tooltip: leave,
+              onPressed: close,
+              icon: const Icon(Icons.arrow_back_rounded),
+            ),
+            if (!life.still)
+              IconButton.filled(
+                tooltip: _paused ? t.world.resume : t.world.pause,
+                onPressed: () => setState(() {
+                  _paused = !_paused;
+                  _sync();
+                }),
+                icon: Icon(
+                  _paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    return Material(
+      type: MaterialType.transparency,
+      child: AnimatedBuilder(
+        animation: widget.zoom,
+        child: scene,
+        builder: (_, child) {
+          final progress = life.still
+              ? 1.0
+              : Curves.easeInOutCubic.transform(widget.zoom.value);
+          final source = widget.source;
+          final ratio =
+              math.min(
+                math.min(source.width * .94, 540) / 104,
+                math.min(source.height * .94, 640) / 74,
+              ) /
+              l.scale;
+          final pivot = l.face * l.scale;
+          final offset = (source.center - pivot) * (1 - progress);
+          return IgnorePointer(
+            ignoring: progress < 1,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Opacity(
+                  opacity: (progress * 3.5).clamp(0, 1),
+                  child: Transform.translate(
+                    offset: offset,
+                    child: Transform.scale(
+                      alignment: Alignment.topLeft,
+                      origin: pivot,
+                      scale: 1 + (ratio - 1) * (1 - progress),
+                      child: child,
+                    ),
+                  ),
+                ),
+                Opacity(
+                  opacity: ((progress - .75) * 4).clamp(0, 1),
+                  child: IconButtonTheme(
+                    data: IconButtonThemeData(
+                      style: IconButton.styleFrom(
+                        backgroundColor: const Color(0xb219314b),
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.square(48),
+                        enableFeedback: false,
+                      ),
+                    ),
+                    child: controls,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

@@ -56,6 +56,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$plus$en plus = Translations$plus$en.internal(_root);
 	late final Translations$planner$en planner = Translations$planner$en.internal(_root);
+	late final Translations$world$en world = Translations$world$en.internal(_root);
 }
 
 // Path: app
@@ -162,8 +163,8 @@ class Translations$family$en {
 	/// en: 'Start Kids mode'
 	String get start => 'Start Kids mode';
 
-	/// en: 'Choose from My day, the board, stories and Teddy. Hold the lock button and confirm to leave Kids mode.'
-	String get intro => 'Choose from My day, the board, stories and Teddy. Hold the lock button and confirm to leave Kids mode.';
+	/// en: 'Choose from My day, the board, stories, Teddy and Haze’s World. Hold the lock button and confirm to leave Kids mode.'
+	String get intro => 'Choose from My day, the board, stories, Teddy and Haze’s World. Hold the lock button and confirm to leave Kids mode.';
 
 	/// en: 'To keep this device in Haze, use Guided Access in Accessibility settings.'
 	String get guided => 'To keep this device in Haze, use Guided Access in Accessibility settings.';
@@ -1425,6 +1426,51 @@ class Translations$planner$en {
 	String get sendError => 'Report not sent. Check your connection and try again.';
 }
 
+// Path: world
+class Translations$world$en {
+	Translations$world$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Haze’s World'
+	String get title => 'Haze’s World';
+
+	/// en: 'Back to Haze'
+	String get home => 'Back to Haze';
+
+	/// en: 'Back to Kids mode'
+	String get kids => 'Back to Kids mode';
+
+	/// en: 'Pause the garden'
+	String get pause => 'Pause the garden';
+
+	/// en: 'Resume the garden'
+	String get resume => 'Resume the garden';
+
+	/// en: 'Toss the ball to Pingo'
+	String get toss => 'Toss the ball to Pingo';
+
+	/// en: 'Play with Pingo'
+	String get pingo => 'Play with Pingo';
+
+	/// en: 'Follow the butterfly'
+	String get butterfly => 'Follow the butterfly';
+
+	/// en: 'Splash with the duck'
+	String get duck => 'Splash with the duck';
+
+	/// en: 'Dance with Haze'
+	String get dance => 'Dance with Haze';
+
+	/// en: 'Show daytime'
+	String get day => 'Show daytime';
+
+	/// en: 'Show nighttime'
+	String get night => 'Show nighttime';
+}
+
 // Path: lab.references
 class Translations$lab$references$en {
 	Translations$lab$references$en.internal(this._root);
@@ -1725,7 +1771,7 @@ extension on Translations {
 			'emotion_names.scared' => 'Scared',
 			'family.kids' => 'Kids mode',
 			'family.start' => 'Start Kids mode',
-			'family.intro' => 'Choose from My day, the board, stories and Teddy. Hold the lock button and confirm to leave Kids mode.',
+			'family.intro' => 'Choose from My day, the board, stories, Teddy and Haze’s World. Hold the lock button and confirm to leave Kids mode.',
 			'family.guided' => 'To keep this device in Haze, use Guided Access in Accessibility settings.',
 			'family.awake' => 'Keep the screen on',
 			'family.silentTimer' => 'Your timer will keep running. If it ends in Kids mode, it will be silent.',
@@ -2185,6 +2231,18 @@ extension on Translations {
 			'planner.send' => 'Send report',
 			'planner.sent' => 'Thanks. Your report was received.',
 			'planner.sendError' => 'Report not sent. Check your connection and try again.',
+			'world.title' => 'Haze’s World',
+			'world.home' => 'Back to Haze',
+			'world.kids' => 'Back to Kids mode',
+			'world.pause' => 'Pause the garden',
+			'world.resume' => 'Resume the garden',
+			'world.toss' => 'Toss the ball to Pingo',
+			'world.pingo' => 'Play with Pingo',
+			'world.butterfly' => 'Follow the butterfly',
+			'world.duck' => 'Splash with the duck',
+			'world.dance' => 'Dance with Haze',
+			'world.day' => 'Show daytime',
+			'world.night' => 'Show nighttime',
 			_ => null,
 		};
 	}

@@ -1,0 +1,264 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../cubits/robot_face_cubit.dart';
+import '../models/haze_look.dart';
+import '../models/haze_world.dart';
+import '../models/robot_config.dart';
+import 'haze_body.dart';
+import 'haze_face.dart';
+import 'pingo_scene.dart';
+import 'teddy_art.dart';
+
+/// Everything here uses the same garden coordinates as the hit targets.
+/// The real face stays mounted as the head turns and the bear passes over it.
+class WorldFriends extends StatelessWidget {
+  const WorldFriends({
+    super.key,
+    required this.life,
+    required this.config,
+    required this.look,
+    required this.night,
+  });
+  final WorldLife life;
+  final RobotConfig config;
+  final HazeLook look;
+  final bool night;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = life.layout;
+    final face = l.face + Offset(0, life.dip);
+    return ExcludeSemantics(
+      child: CustomPaint(
+        painter: _Movement(life, night),
+        foregroundPainter: _Cuddle(life),
+        child: Stack(
+          children: [
+            Positioned.fromRect(
+              rect: Rect.fromCenter(center: face, width: 104, height: 74),
+              child: Transform.rotate(
+                angle: life.tilt,
+                child: HazeFace(
+                  key: ValueKey(life.still ? life.expression : null),
+                  framed: false,
+                  look: look,
+                  state: RobotFaceState(
+                    config: config.copyWith(expression: life.expression),
+                    isBlinking: life.time % 4.7 < .16 && life.time > 1,
+                    lookTarget: life.gaze,
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: l.dog.dx - (life.resting ? 546 : 524) * .49,
+              top: l.dog.dy - 294 * .49,
+              width: 760 * .49,
+              height: 345 * .49,
+              child: FittedBox(
+                child: SizedBox(width: 760, height: 345, child: _Puppy(life)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Use the layered Pingo story art. Pin each joint to its illustrated pivot.
+class _Puppy extends StatelessWidget {
+  const _Puppy(this.life);
+  final WorldLife life;
+  static Widget _layer(String name) => RepaintBoundary(
+    child: SvgPicture.asset(
+      'assets/pingo/$name.svg',
+      excludeFromSemantics: true,
+    ),
+  );
+  @override
+  Widget build(BuildContext context) {
+    if (life.resting) return _layer('rest');
+    final paw = life.nudge;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Transform.rotate(
+          alignment: Alignment.topLeft,
+          origin: const Offset(581, 172),
+          angle: life.wag,
+          child: _layer('tail'),
+        ),
+        _layer('bow'),
+        Transform.translate(
+          offset: Offset(-34 * paw, 0),
+          child: _layer('nudge'),
+        ),
+        Transform.translate(
+          offset: Offset(-18 * paw, 13 * paw),
+          child: Transform.rotate(
+            alignment: Alignment.topLeft,
+            origin: const Offset(469, 210),
+            angle: .045 * math.sin(life.time * 3) - .1 * paw,
+            child: _layer('doghead'),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class WorldBall extends StatelessWidget {
+  const WorldBall(this.life, {super.key});
+  final WorldLife life;
+
+  @override
+  Widget build(BuildContext context) => Transform.rotate(
+    angle: life.spin,
+    child: PingoScene.ball(WorldLife.radius * 2),
+  );
+}
+
+class _Movement extends CustomPainter {
+  const _Movement(this.life, this.night);
+  final WorldLife life;
+  final bool night;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final a = HazeBody(canvas);
+    final l = life.layout;
+    final t = life.time;
+    final dance = life.dance;
+    final hug = life.hug;
+    final fetch = life.moment == WorldMoment.fetch;
+    final reach = fetch
+        ? (1 - (life.ball - l.feet).distance / 145).clamp(0.0, 1.0)
+        : 0.0;
+    a.at(l.feet.dx - 95, l.feet.dy - 176, 0, () {
+      a.robot(
+        headTilt: life.tilt,
+        headDip: life.dip,
+        left: Offset(
+          48 - 18 * dance,
+          144 - 37 * dance - 20 * life.bob + 5 * hug,
+        ),
+        right: Offset(
+          142 + 19 * dance + 19 * reach - 31 * hug,
+          144 - 37 * dance + 20 * life.bob + 11 * reach,
+        ),
+        leftTurn: .36 + .71 * dance,
+        rightTurn: -.36 - .71 * dance,
+        liftLeft: math.max(0, life.bob) * 11,
+        liftRight: math.max(0, -life.bob) * 11,
+      );
+    });
+    if (night) {
+      for (int i = 0; i < 15; i++) {
+        final x = (i * 127) % l.w + 6 * math.cos(t + i);
+        final y =
+            l.hill + 20 + 30 * math.cos(i * 5) + 6 * math.sin(t * 1.1 + i * 7);
+        final glow = .5 + .5 * math.cos(t * 2 + i);
+        a.dot(x, y, 4 + 3 * glow, const Color(0x29ffeb80));
+        a.dot(x, y, 1.5 + glow, cream);
+      }
+    }
+    _duck(a, l.duck, life.splash, t);
+    final height = l.floor - life.ball.dy;
+    a.oval(
+      life.ball.dx,
+      l.floor + 19,
+      22,
+      5,
+      shade.withValues(alpha: 18 / (height + 85)),
+    );
+  }
+
+  void _duck(HazeBody a, Offset p, double splash, double t) {
+    a.at(p.dx + math.sin(t * .83) * 9, p.dy, 0, () {
+      a.oval(0, 5, 35, 6, const Color(0x44485da4));
+      a.oval(0, 3, 34, 4, const Color(0xabc8ffff));
+      final dive = math.sin(splash * math.pi / 2);
+      a.at(0, -9 + math.sin(t * 3) + 8 * dive, -1.04 * dive, () {
+        a.oval(0, 1, 23, 14, const Color(0xfff49937));
+        a.oval(0, -2, 23, 14, gold);
+        a.oval(9, -1, 11, 7, const Color(0xffffbc39));
+        a.oval(10, -3, 10, 6, const Color(0xffffe78a));
+        a.oval(20, -10, 7, 5, gold);
+        if (dive < .84) {
+          a.oval(-26, -13, 11, 4, peach);
+          a.dot(-14, -15, 13, gold);
+          a.dot(-18, -17, 2.3, ink);
+          a.oval(-13, -12, 3, 1.6, peach);
+        }
+      });
+      if (dive > 0) {
+        a.oval(-14, 6, 21 * dive, 6, const Color(0xffaceddc));
+        for (int i = 0; i < 6; i++) {
+          final v = (i * .42 + t * 1.6) % 1;
+          a.dot(
+            (i.isEven ? -1 : 1) * (18 + 15 * v),
+            -18 * math.sin(v * math.pi) * dive,
+            2.6 * dive,
+            cream,
+          );
+        }
+      }
+      a.line(-30, 8, -7, 8, cream, 2);
+      a.line(10, 7, 26, 7, cream, 2);
+    });
+  }
+
+  @override
+  bool shouldRepaint(_Movement oldDelegate) => true;
+}
+
+class _Cuddle extends CustomPainter {
+  const _Cuddle(this.life);
+  final WorldLife life;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final a = HazeBody(canvas);
+    final t = life.hug;
+    final pos = life.bear;
+    a.oval(life.layout.teddy.dx, life.layout.lawn + 29, 32 * (1 - t), 6, shade);
+    a.at(pos.dx, pos.dy, -.11 + .16 * t, () {
+      canvas.scale(.5 + .045 * t);
+      a.teddy(t);
+    });
+    if (t > 0) {
+      final feet = life.layout.feet;
+      for (final side in [-1.0, 1.0]) {
+        a.at(feet.dx - 30 + 28 * side, feet.dy - 28, side * .82, () {
+          canvas.scale(t);
+          a.box(-10, -14, 20, 28, 10, white, const Color(0xffa2c4e1));
+          a.oval(-3, -4, 3, 6, white);
+        });
+      }
+    }
+    final p = life.butterfly;
+    final flap =
+        .68 + .32 * math.cos(life.time * (life.landing > .95 ? 5 : 15));
+    a.at(p.dx, p.dy, life.landing * .38 - .2, () {
+      for (final side in [-1.0, 1.0]) {
+        a.at(0, 0, side * .44, () {
+          canvas.scale(flap * side, 1);
+          a.oval(8, 4, 7, 7, const Color(0xff994886));
+          a.oval(9, 4, 5, 5, const Color(0xffffa685));
+          a.oval(9, -6, 9, 11, const Color(0xff853f86));
+          a.oval(9, -6, 7, 9, const Color(0xffff7493));
+          a.dot(12, -10, 2, cream);
+        });
+        a.line(0, -5, side * 5, -11, ink, 1.5);
+      }
+      a.oval(0, 1, 2.3, 8, ink);
+    });
+  }
+
+  @override
+  bool shouldRepaint(_Cuddle oldDelegate) => true;
+}

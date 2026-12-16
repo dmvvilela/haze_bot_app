@@ -28,7 +28,7 @@ emotion_names:
 family:
   kids: Modo infantil
   start: Iniciar modo infantil
-  intro: "A criança pode escolher Meu dia, a prancha, as histórias ou o Ursinho. Para sair, segure o cadeado e confirme."
+  intro: "A criança pode escolher Meu dia, a prancha, as histórias, o Ursinho ou o Mundo do Haze. Para sair, segure o cadeado e confirme."
   guided: "Para manter o aparelho no Haze, use o Acesso Guiado em Ajustes de Acessibilidade."
   awake: Manter a tela ligada
   silentTimer: "O temporizador vai continuar contando. Se terminar no modo infantil, não vai tocar."
@@ -502,3 +502,17 @@ planner:
   send: Enviar denúncia
   sent: "Agradecemos. Recebemos sua denúncia."
   sendError: "A denúncia não foi enviada. Confira a conexão e tente novamente."
+
+world:
+  title: Mundo do Haze
+  home: Voltar ao Haze
+  kids: Voltar ao modo infantil
+  pause: Pausar o jardim
+  resume: Continuar no jardim
+  toss: Jogar a bola para o Pingo
+  pingo: Brincar com o Pingo
+  butterfly: Seguir a borboleta
+  duck: Brincar com o patinho
+  dance: Dançar com o Haze
+  day: Mostrar o dia
+  night: Mostrar a noite
