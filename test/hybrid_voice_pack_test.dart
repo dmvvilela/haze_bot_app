@@ -2,10 +2,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haze_bot_app/aurea/haze_turn.dart';
 import 'package:haze_bot_app/i18n/strings.g.dart';
+import 'package:haze_bot_app/models/board_word.dart';
+import 'package:haze_bot_app/models/day_plan.dart';
 import 'package:haze_bot_app/models/feeling_story.dart';
 import 'package:haze_bot_app/models/pingo_story.dart';
 import 'package:haze_bot_app/models/robot_config.dart';
 import 'package:haze_bot_app/services/hybrid_voice_pack.dart';
+import 'package:haze_bot_app/widgets/day_picture.dart';
+import 'package:haze_bot_app/widgets/day_scene.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -43,6 +47,27 @@ void main() {
         for (final face in RobotExpression.values)
           t['expressions.${face.name}'] as String,
       };
+      // The happy check-in and the corresponding chat reply share a take.
+      final day = t.day;
+      lines.addAll({
+        day.prompt,
+        day.pick,
+        day.pickNext,
+        day.unsureReply,
+        day.restOffer,
+        day.sideBySide,
+        day.win,
+        day.finish,
+        for (final word in BoardWord.values)
+          if (word.group == BoardGroup.feelings && word != BoardWord.sleepy)
+            word.text(language).reply,
+        for (final task in DayTask.values) ...{
+          task.demonstration(DemoBeat.trying),
+          task.demonstration(DemoBeat.finish),
+          task.praise,
+        },
+      });
+      expect(await pack.lookup(day.quiet, language), isNull);
       final files = <String>{};
       for (final line in lines) {
         final clip = await pack.lookup(line, language);
@@ -55,7 +80,7 @@ void main() {
         // At 64 kb/s, each 30 ms window accounts for about 240 bytes.
         expect(bytes.lengthInBytes, closeTo(levels.length * 240, 1400));
       }
-      expect(files, hasLength(52));
+      expect(files, hasLength(82));
       for (final phrase in ['quiet', 'i need space']) {
         final turn = HazeTurn.interpret(phrase, language);
         expect(turn.silent, isTrue);

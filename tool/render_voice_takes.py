@@ -21,8 +21,12 @@ def pronunciation(text, language):
     if language == "pt":
         return (text.replace("Haze", "Reize")
                 .replace("Quer uma pausa?", "Quer... uma pausa?")
-                .replace("bochechas", "bochêchas"))
-    return text.replace("bows", "boughs")
+                .replace("bochechas", "bochêchas")
+                .replace("Zíííp!", "Zípe!")
+                .replace("Um gole", "Um góle")
+                .replace("Croc!", "Cróc!")
+                .replace("Poc!", "Póc!"))
+    return text.replace("bows", "boughs").replace("Ziiiip!", "Zip!")
 
 
 def render(args):

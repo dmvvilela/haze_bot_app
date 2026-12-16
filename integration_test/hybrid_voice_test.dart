@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haze_bot_app/aurea/haze_turn.dart';
+import 'package:haze_bot_app/i18n/strings.g.dart';
 import 'package:haze_bot_app/models/pingo_story.dart';
 import 'package:haze_bot_app/services/chat_samples.dart';
 import 'package:haze_bot_app/services/robot_voice_service.dart';
@@ -40,6 +41,15 @@ void main() {
         final comfort = HazeTurn.interpret('im sad', language).localReply!;
         expect(
           await voice.playRecordedLine(comfort, language).timeout(timeout),
+          isTrue,
+        );
+        expect(changes, greaterThan(10));
+        expect(voice.level.value, 0);
+        changes = 0;
+        final locale = language == 'pt-BR' ? AppLocale.pt : AppLocale.en;
+        final demo = locale.translations.day.teethTry;
+        expect(
+          await voice.playRecordedLine(demo, language).timeout(timeout),
           isTrue,
         );
         expect(changes, greaterThan(10));

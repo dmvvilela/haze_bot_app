@@ -230,5 +230,125 @@
   "face_scared": {
     "text": "Eek! That is scary!",
     "levels": "ADF0xvT3+v+2Uw4DJT08HQcCBQgJCAcGBQMDAgIBAAUVa6Vyep2DNgYCN2VDPDAwMS4mAzmrvKyphYWIkY9aNSYdFQwCAAAA"
+  },
+  "day_shoesTry": {
+    "text": "This strap is tricky. I can ask for help.",
+    "levels": "AAYNL5aTMyUjIigVFUWVrMW5uw4LfbsvKBsPNy0ltswhBx5etnMmEw4FAQEBAQEBAAAAAAAAAAEHJkBsh2QJJ4i/koWYtbCFOCoeFxMLYtWAW1pYV4P/14FWHAoCBgwFAgAAAA=="
+  },
+  "day_shoesEnd": {
+    "text": "We did the straps together. Tap, tap!",
+    "levels": "AAo2QyARIWZGFg04KB0WGAgSUWl5ilsHDRgRBCZDEzZwVEgRKTg7LxMEAQEBAQEBAAAABiIuZ5W2vGgJBAQCAQAAAAAAAAAFHkdZhLHc/5lLFAMBAA=="
+  },
+  "day_bagTry": {
+    "text": "My book goes in first.",
+    "levels": "AAI8hpFvIQkPmN2rDgYBEGG1t5NVJCeG3qahRAwIBgm3//zecjEhHyUkEBESAg=="
+  },
+  "day_bagEnd": {
+    "text": "Ziiiip! My book is safe inside.",
+    "levels": "AAkYGhwiaczNNxACAAIDAgAAAAAAAAAAAAAhTWuEfHxdKRUSfv99JwUNR20xGBwaGRYbR5OtYWATBgZQo3mGWBgaFjGLlnhuXU8tJBsICwYBAQE="
+  },
+  "day_teethTry": {
+    "text": "Brush, brush… Is that a bubble on my antenna?",
+    "levels": "AB6048q6j2xgZV9nShQDAgMCAgEBAQEAAAAAAAAAABlKWW2aytqQeW55fHFfEQUGCAYGBAMDWs1ULw1Gv8GxnPm9ThsEOKzY/71Mwfe1z/nSybOpzOzPtcLNt8Ljjg5GL1tnoKbSzsWrgiMDAQA="
+  },
+  "day_teethEnd": {
+    "text": "Pop! Now my smile sparkles.",
+    "levels": "ABI2Xqitk1QNAw0KAgEDBAQDAwICAgEBAQEBAAAAAAAAAAEoZIGKmcjq/8qhtuTwsJg4PDk2K4rm1tCpmoJ1YCUvKyoKAm3FsoU1BhcrPygXDyEhKCITAg=="
+  },
+  "day_clothesTry": {
+    "text": "Oops! My shirt is over my eyes.",
+    "levels": "AEhnsfuSDgUYHyIlIRMDAgMDAgIBAQAAADNiuauTgUAzMzI2X7fJrFgUO6RcKLHc5NQ1fOWQlJq97f/xv6SbyeDl65ZhVB4eGhcEAQEB"
+  },
+  "day_clothesEnd": {
+    "text": "There I am! I found the sleeves.",
+    "levels": "AA0wI3mdinp8vLX/rZqMlJKLkY2RgIVaIQQCAgMDAgIBAQEAAAAAAAAAAAAAAAAbOTIOCAg3Y3Fua3F4fz4lJCMeKkxuXmhqYE8gHB4gHRQGAQAA"
+  },
+  "day_breakfastTry": {
+    "text": "I’ll start with a little bite. Crunch!",
+    "levels": "ABJWVDsuLC0ZMYaIhlULIWtWCh6cmGWKvmC6414jCGqkioVlQBILHgYBAQEBAAAAAAAAAAAAHDMmp//3w5V/JydJSj8mAwEA"
+  },
+  "day_breakfastEnd": {
+    "text": "A sip of water. I can take my time.",
+    "levels": "AA0tLEJFR0hEq/9UCw623VAlIkt8zr3O4Oicr/nbv4lpMQYCAgMDAgICAQEBAQAAAAAAACRtXwYsX6fFZS0wUqBfCwtEj31oTQY2KmeRjXt0YlVVTCsJAgAA"
+  },
+  "day_tidyTry": {
+    "text": "In goes the ball. One toy at a time.",
+    "levels": "AB1lirPNvrW2rZ9FFhJopqjl/7A2HgwR0nkkC2qbm7SuraygckcoGw8RDgIBAQEBAQAAAAAAAAAAAAETKjI9qLzg79Owyr24WBY0FCFChr3LxaqrvKSRl2F6qEEIGR8sL0l2goyAYlAuIiAdFBEEAA=="
+  },
+  "day_tidyEnd": {
+    "text": "My rocket landed right beside it!",
+    "levels": "AA9Un7izwmU1c8Dx/81RDAQnllgKCCtKeol5gZOPcSmFcSYlJhkumqSnpxUGASChPB8cISM9Z0dheYBxO1AmIRUCEhIEAQA="
+  },
+  "day_restOffer": {
+    "text": "A break or one small step?",
+    "levels": "AEm8OyIHFS9SeYyNn8dZCwMKDgsHAQAAAAAAAT5HQjEnMJngybSsSTs6NDFusdz/79OHKy8rMhMWnrq/xVIIAw=="
+  },
+  "day_prompt": {
+    "text": "How are you feeling?",
+    "levels": "AAUoao7p27rr/7Nl9PqNJQ0JELLg2Liyyu7Xjk4uIx0YEQQBAAA="
+  },
+  "day_unsureReply": {
+    "text": "It’s okay not to know.",
+    "levels": "ADJ5DRRAaf/8dwofI0NvjLq6onyEi42Mag8EGyNWkr3AsL3E0ciefWFCMiYQAwEAAA=="
+  },
+  "day_pick": {
+    "text": "Where shall we start?",
+    "levels": "AARBa3B/eFtlVVuZ8PFaoItIRkhJJi7f7//MjUYvEQIiGAUBAAA="
+  },
+  "day_pickNext": {
+    "text": "What would you like to do next?",
+    "levels": "AAohmP+jDwkuf2gfK0aApV9k5suRDQUPO0EcFTmAlZ+gpZmqx7hhEQQNISUeGQYPAQAA"
+  },
+  "day_finish": {
+    "text": "That’s your whole routine!",
+    "levels": "AAhJW1wzBygyM0iRq4c8Kx8ZVqDd//hrQHTCw3YSDS0yHmWarqiZclk4JBwNBQEA"
+  },
+  "day_teethWin": {
+    "text": "You brushed your teeth!",
+    "levels": "AAcjSqbPaiIEI//d5IxFNxsKPI7MQwoCNjFDmqOtvXE1DQgIBgIAAA=="
+  },
+  "day_clothesWin": {
+    "text": "You got dressed!",
+    "levels": "AAMMbr1TJ9HJyJAsCQIhKnr/+eK7mj4/QCwEERICAQA="
+  },
+  "day_breakfastWin": {
+    "text": "You made time for breakfast!",
+    "levels": "AAoeV7Ws//LKwcuaGQc7LUlbx8qasKcsCwtdsDcZEHy2nI4+BgwLCCdfIxceIiEXAxYP"
+  },
+  "day_shoesWin": {
+    "text": "You got your shoes on!",
+    "levels": "AAUWarotKsizmWMnJHOhikIyMTAuLbjXzP+qNCM15s28x8O8lo1wHAQB"
+  },
+  "day_bagWin": {
+    "text": "You packed your bag!",
+    "levels": "AAMnVb+4LgYbW2Fzic7RQwgDCTlGpP+wLhIWr9Tn0+zyyIpROSgKDgsFAQAA"
+  },
+  "day_tidyWin": {
+    "text": "You put your toys away!",
+    "levels": "ABVr/8MdBxRh04gbCyiTmTkPAjwrYIGFv66jhTYzkLVoPZvTqm5SOScXDgYBAAAA"
+  },
+  "day_win": {
+    "text": "You did that step!",
+    "levels": "AAUUMYq6TRMmjv/NMBhbw6pRGg0kLy0XLIRJOhkDAQUGAQAA"
+  },
+  "day_sideBySide": {
+    "text": "One step at a time.",
+    "levels": "AAYgNIjq2sfAtz4xMSYGff/PVgknxjSARBEaNU1dgI6isqx7aywcFw8KAQA="
+  },
+  "day_sad": {
+    "text": "I’m here with you.",
+    "levels": "ABtYmIJ8im4bFx9Vtdixq4hq/7JZCwgbMGCJiVtWLyUZDQgBAAA="
+  },
+  "day_angry": {
+    "text": "It’s okay to feel angry.",
+    "levels": "AFX/nAkXLETt8ZwTCBgnKExpvK+hnERMkTgOCApajO7JqT4PAi5FZISw8feiI1BxcE0+LCANBQEAAAA="
+  },
+  "day_scared": {
+    "text": "We can go slowly.",
+    "levels": "AAUbe5dyFAYXgqmhnUIVW5Cmof+kgmIpHyIjHh0/mq7P+HxxRjhMVCgcEwwLAwA="
+  },
+  "day_excited": {
+    "text": "Look at my starry eyes!",
+    "levels": "ABBVxyxAjxgnhr56RDk4Mi0Npev/+OPQ2cTLscKu2eLQ2KFbIxgSDw8lKy4iCAEA"
   }
 }

@@ -230,5 +230,125 @@
   "face_scared": {
     "text": "Ai! Que medo!",
     "levels": "ABBGiaPFv7rLs4l7SUkfEwYBAAAAAAAAAAAAAAAAAAAAAAAAAAUIR2hVMR0fJCQmVn+YopWe5P/tXhQLCjdYW1RAHgwEAQAA"
+  },
+  "day_shoesTry": {
+    "text": "Essa tira é difícil de fechar. Posso pedir ajuda.",
+    "levels": "AAcgRlxrUxcOFHdziCgFAwYPQWdbO0PNcmqBmaIeETRcXhoGBAQbUE5fYBkQEBxPPzMPEk1EEQUQUVtLJiEfG3Cnqq27wa6TUyATBwEAAAAAAAAAAAAAAAAARLzl/4shDQ0wRhQCLGJQOxceVWdoWzlO0J6sUCYkI1BgXGxgIhRN3Mx4ZycSBAEAAAA="
+  },
+  "day_shoesEnd": {
+    "text": "Fechamos juntos. Agora é só bater os pés!",
+    "levels": "AQIDRFBUQSMgHBouhoRlSyEjNzc8NB8YIExSUkc4FgkDBy9XTTkkFwwHBQMBAAAAAAAAAAAAAAAAAAAAAAAAAAACJFFwbjcWDzG5orTh/+fETKJ/clklBwIAAAAAADJPko4mEAsLF7XVqRM6rpOKKQUEN0JziChBPTMNBgEAAJt0XWydsI9uJBUNBwQBAAA="
+  },
+  "day_bagTry": {
+    "text": "O livro vai primeiro.",
+    "levels": "AAUbL0xXYVdSS2qCmKF5JBlSXnl2YRgPTv/MrPquEQY7SU9GHBw+kZGFjZK20k9sf1EuFgwDAQAA"
+  },
+  "day_bagEnd": {
+    "text": "Zíííp! Meu livro está guardadinho.",
+    "levels": "AAkXHhghO15weHJlHwQCD0BDPzgxMSgQBgIAAAAAAAAAAAAAAAAAAgYVJ0xzg3p+hEcdGh8xPkpQUjIUDiksS1VNTUFEWDwYCwIAcJC1ujkPEoT/57uTFw+ZnaytRQ8LETtdWVBJQTQnIzE/WWM8KhgOBgIAAAA="
+  },
+  "day_teethTry": {
+    "text": "Escova, escova… Tem uma bolha na minha antena?",
+    "levels": "AAIGCxAVFgQBCBBirrjIzse9UBoSULiujWQvGgkBAQAAAAABBQsQCAEABQg6b6DMyLiaShkTO495aEMeDAMBAQAAAAAAAAAAAAAAAAAAAAAAAAAEJVFFSD8sH2DaoMVrHxYRTWdmdoBialeX/34oa4mJaSktQzo9T3NvcGgZBwEgTE5y6sVdIVdsY0ouGQ8EAQEA"
+  },
+  "day_teethEnd": {
+    "text": "Poc! Meu sorriso ficou brilhando.",
+    "levels": "AAeV3dPn/9ejOwcCAAcJBgQCAAAAAAAAAAAAAAAAAAYYI1CFp7bGmW43DQ4QPFhWXU1IVWRBQFFdVyoZPVkxDAUcTDMGARRijW1DERs5aWVYQEpEOHLBbm13dmcjHxZHf3NHJRADAQAA"
+  },
+  "day_clothesTry": {
+    "text": "Opa! Minha camiseta cobriu meus olhos.",
+    "levels": "ABhjlOf//e+SDAUAKu3BsIA6GwsDAQAAAAAAAAAAAAAAAwsSJysuLSw4gHsOBRaUgjYfLzs2HRIPL0Nbh3ANBD2wWgcDCUJOMw0aKD5FQkg7FiE+TFthVR0RHnfBlpunh4ouJihLdFVAHgsIBgMBAAAA"
+  },
+  "day_clothesEnd": {
+    "text": "Achei as mangas! Olha eu aqui.",
+    "levels": "AApDil4qKzI4VUZQdNq8RhwSHydIjX6PloRjLRpqgHFbORoPDAkFAQAAAAAAAAAAAAAAAAAAAAAAAAAKQ4qupre8NjJ1nF6T4+D/tb2up4xlDQQDCSxCVWpoUSMWBAEAAAA="
+  },
+  "day_breakfastTry": {
+    "text": "Vou começar com uma mordidinha. Croc!",
+    "levels": "AAYODhVLcXVjGAQBGFZKIStcXjARCwoNZ36Qhi0FAgs/SkM5HBt6oUMdKUtNS0EMHE43DwkJHz86OTQsJyAnTVFSRB0MAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoLZdXM4v/093EPBAAKBQIBAAA="
+  },
+  "day_breakfastEnd": {
+    "text": "Um gole de água. Posso ir com calma.",
+    "levels": "AAk9SVdXTT0rHBJ3qaGwo5mFLkVVKxIvdX7P09Tg18KMOhUVYXpkMxUKAgAAAAAAAAAAAAAAAAAAAAAAAAAAACNrk6qyr5ksERAODiNBR01QX2UaBQtDdGk/EAIRYa3/797KiCklTmlQKBABAAAA"
+  },
+  "day_tidyTry": {
+    "text": "Lá vai a bola. Um brinquedo de cada vez.",
+    "levels": "AAolRGyMmainmTAUD26fj5CIom2iohAGAkCwk5Spu7y2f15JXWxoYT0kDwcCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFp1dVZCQSyWU29nUj0sDwIJHGNngPPLMhMyVUcZI1s6BwIACh1038DdIRFp/9I3FxETQGpmcH2m4X85HQ0PDQoGAgAAAA=="
+  },
+  "day_tidyEnd": {
+    "text": "Meu foguete pousou do ladinho dela!",
+    "levels": "AAYeRXOa86gtCgcPUFoqFxEibmtuf3xODQMSahkJAiKAq62bYiQXJn65jlk2EzJSRD6pm49rFRE4Qz80Kjc/SSoUG5T/nqOw29yAelNXUEYkDwUBAAAA"
+  },
+  "day_restOffer": {
+    "text": "Uma pausa ou um passinho?",
+    "levels": "ABcwP0ojH4TeoEwKAwB2s9+wrsfihzEYGFn/iouPz7GYcWFiU1ZCGAkBi8WSo20UDQkKETU+OTQtJyEpMkE9RUEkCwMAAAA="
+  },
+  "day_prompt": {
+    "text": "Como você está se sentindo?",
+    "levels": "AAdDgoOVbBoeUmk1GE//7psmDw0hX1RiWyMMAwJvlaWsURAKEiYXDA1CWT43IgwBBR02My80NjUbI2VoQCMNBAEAAA=="
+  },
+  "day_unsureReply": {
+    "text": "Tudo bem não saber.",
+    "levels": "AAVXbG1oPAxGWE0VETPH/2A5KRcsSUU6FAkKVKx6DAhBVlZjk2JJGQ4DAQAA"
+  },
+  "day_pick": {
+    "text": "Por onde vamos começar?",
+    "levels": "AAYrdHlbRIX/v5aQYS4VP45pIRUW19mqmiAmQhwNCwETS0AVO0lTKAsKCR+nr8DGrpBfJgsDAQAAAA=="
+  },
+  "day_pickNext": {
+    "text": "O que você quer fazer agora?",
+    "levels": "ABxRZRUVUcB0NTrl35okGhsapNEmByPHzLtZDQg8srZjIBhP/e+NfbegcRkQuuvb8/3/hri9omgyDAEAAAA="
+  },
+  "day_finish": {
+    "text": "Você terminou sua rotina!",
+    "levels": "AAQVIYzv//M/FQ4NU1hpJQUDMGN7ZTpDT0gpL2uLkFkXEAsMSVCou0tUXlgpBAYWHUBHSlxJKzdUW1E2HxEDAAAA"
+  },
+  "day_teethWin": {
+    "text": "Você escovou os dentes!",
+    "levels": "AAsdH13/1cB2IxAPFERziWQnHAYFPGtAKR4hfJSEeGdbaD8mExE7irSNdHtOKwsDEz5pazMZGg4GAQAAAA=="
+  },
+  "day_clothesWin": {
+    "text": "Você se vestiu!",
+    "levels": "AAcbIIT03/93GhMQFDphep5oGwwNEEVUHxpnj4JQKSEYBAIUIk9dWn60n5VqMRMJAQAAAA=="
+  },
+  "day_breakfastWin": {
+    "text": "Você tomou seu café!",
+    "levels": "AAIZi9z/Zh0QDxNQUGAlBQlmens5JCZ0rsqCWy0TEQ8QGkVVf3xfEwMXgZ2SSQcDAgNDppeYk5GNgj8QAwEAAA=="
+  },
+  "day_shoesWin": {
+    "text": "Você calçou os tênis!",
+    "levels": "AAUPEkT/8dCMHRMRER1w0oUSBRWxuZnQcicOEA4MUI+BVFROTlxlPBUQBgECJWie3saNMy1DSk5HKxMOCgUBAAAA"
+  },
+  "day_bagWin": {
+    "text": "Você arrumou a mochila!",
+    "levels": "AAgTj7i1n1IVEQwOO1WT/7q5SzRgWS8nMprEq8LYxORMJix3mXEwKi0sTm9iU0tURG2Wu8d4RSULAgEAAA=="
+  },
+  "day_tidyWin": {
+    "text": "Você guardou os brinquedos!",
+    "levels": "AAcSQ9jikiIVEhMPT2ZgThcMUuHU7XxWGAweaXpncIZfIRUfRHFSMB4EByhbR02s/84jFC50W0s3HRIMCQUBAAAA"
+  },
+  "day_win": {
+    "text": "Você conseguiu esse passo!",
+    "levels": "AAMKJY+GjIE0DwsMQaeqFwcPSWhpSA4LD0YzFhMiYFheWFhdY2UzDg87PgkCA7eYzOX/7rNmFwwJCgwyNhwPBgEAAAA="
+  },
+  "day_sideBySide": {
+    "text": "Um passo de cada vez.",
+    "levels": "ABY0VFlfNRADAV3/vc3HsFgRCwoKGjw9HA0XVU0OAwELGY2QyMehERuA7t+pFhARMUhUb6jhunpQKxAKBgQDAQAA"
+  },
+  "day_sad": {
+    "text": "Estou aqui com você.",
+    "levels": "AAIGBwEES4upd2p4/7lsDgQFCTpVTSADAxZDUUgkGk2Xm14VDw0NFU2Rn2lBMh0NAwEAAA=="
+  },
+  "day_angry": {
+    "text": "Tudo bem sentir raiva.",
+    "levels": "AAk8X3p2SA8KT1QmGhUUJPXX/4NlW1UfEhE0TEQ7OA8DEBlMWWKCWUVQtb/Ux8t+licPDjx4UiwRCwMBAAA="
+  },
+  "day_scared": {
+    "text": "Podemos ir devagar.",
+    "levels": "AAdOk5Z7Fg0lgff/iCohJD5BLBgRFSpBQjojDgo1TBUOjeGddBUKEoyNmbHLpp5IIg0FAQAA"
+  },
+  "day_excited": {
+    "text": "Meus olhos até brilharam!",
+    "levels": "AAMPJ115hpV2YS8fIV3/yOHC3k1VWm04H2nxfw8FC7fY5XoTOV+Jdk1QT6K86+ru0lrLyaSMZUAnDQUBAAA="
   }
 }
