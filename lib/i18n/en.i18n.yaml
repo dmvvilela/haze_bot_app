@@ -40,7 +40,7 @@ family:
   sounds: Sound effects
   mainHint: Chirps when you play with Haze
   soft: Soft play sounds
-  softHint: "Little notes for Teddy, stories and routines"
+  softHint: "Hums and spoken demos in My Day, plus soft notes for Teddy and stories."
   muted: Turn on Sound effects in Settings first.
   touch: Gentle taps
   touchHint: Light touch feedback on this device
@@ -279,6 +279,8 @@ cards:
   photoError: Couldn’t open that photo. Try a different one or choose a picture.
 
 day:
+  mute: Mute My Day sounds
+  unmute: Turn on My Day sounds
   watch: "Show me"
   continueDemo: "Then what?"
   replayDemo: "Play again"

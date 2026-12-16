@@ -198,8 +198,8 @@ class Translations$family$en {
 	/// en: 'Soft play sounds'
 	String get soft => 'Soft play sounds';
 
-	/// en: 'Little notes for Teddy, stories and routines'
-	String get softHint => 'Little notes for Teddy, stories and routines';
+	/// en: 'Hums and spoken demos in My Day, plus soft notes for Teddy and stories.'
+	String get softHint => 'Hums and spoken demos in My Day, plus soft notes for Teddy and stories.';
 
 	/// en: 'Turn on Sound effects in Settings first.'
 	String get muted => 'Turn on Sound effects in Settings first.';
@@ -741,6 +741,12 @@ class Translations$day$en {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+
+	/// en: 'Mute My Day sounds'
+	String get mute => 'Mute My Day sounds';
+
+	/// en: 'Turn on My Day sounds'
+	String get unmute => 'Turn on My Day sounds';
 
 	/// en: 'Show me'
 	String get watch => 'Show me';
@@ -1731,7 +1737,7 @@ extension on Translations {
 			'family.sounds' => 'Sound effects',
 			'family.mainHint' => 'Chirps when you play with Haze',
 			'family.soft' => 'Soft play sounds',
-			'family.softHint' => 'Little notes for Teddy, stories and routines',
+			'family.softHint' => 'Hums and spoken demos in My Day, plus soft notes for Teddy and stories.',
 			'family.muted' => 'Turn on Sound effects in Settings first.',
 			'family.touch' => 'Gentle taps',
 			'family.touchHint' => 'Light touch feedback on this device',
@@ -1947,6 +1953,8 @@ extension on Translations {
 			'cards.readError' => 'Couldn’t open your cards.',
 			'cards.writeError' => 'Couldn’t save this change. Please try again.',
 			'cards.photoError' => 'Couldn’t open that photo. Try a different one or choose a picture.',
+			'day.mute' => 'Mute My Day sounds',
+			'day.unmute' => 'Turn on My Day sounds',
 			'day.watch' => 'Show me',
 			'day.continueDemo' => 'Then what?',
 			'day.replayDemo' => 'Play again',

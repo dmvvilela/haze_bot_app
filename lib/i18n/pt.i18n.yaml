@@ -40,7 +40,7 @@ family:
   sounds: Efeitos sonoros
   mainHint: Sons ao brincar com o Haze
   soft: Sons suaves
-  softHint: "Notinhas nas histórias, nas rotinas e com o Ursinho"
+  softHint: "Sons e demonstrações com voz no Meu dia e notinhas suaves nas histórias e com o Ursinho."
   muted: Ative Efeitos sonoros nos ajustes primeiro.
   touch: Toques suaves
   touchHint: Vibração leve ao tocar neste aparelho
@@ -279,6 +279,8 @@ cards:
   photoError: Não foi possível abrir a foto. Tente outra ou escolha uma figura.
 
 day:
+  mute: Silenciar os sons do Meu dia
+  unmute: Ativar os sons do Meu dia
   watch: "Me mostra"
   continueDemo: "E depois?"
   replayDemo: "De novo"

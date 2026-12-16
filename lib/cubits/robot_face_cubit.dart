@@ -29,7 +29,7 @@ part 'robot_face_cubit.freezed.dart';
 
 enum ReplyAudio { none, recorded, device }
 
-enum _SpeechSource { dynamicText, device, story, reaction }
+enum _SpeechSource { dynamicText, device, story, reaction, dayCue }
 
 @immutable
 class TtsVoiceOption {
@@ -69,7 +69,8 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   final SoundService sounds;
   final RobotVoiceService voice;
   final _chatSamples = ChatSamples();
-  bool _playingChatSample = false;
+  final _daySamples = ChatSamples();
+  bool _playingEffect = false;
   final HazePlusController plus;
   late final Future<void> _ttsReady;
   late final Future<void> _preferencesReady;
@@ -333,9 +334,40 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     await _speak(text, ignoreSpeechEnabled: true, source: _SpeechSource.device);
   }
 
+  /// The user explicitly asked to hear Haze's caption, even in quiet mode.
   Future<void> readStoryText(String text) async {
     if (!_boardActive || isClosed) return;
     await _speak(text, ignoreSpeechEnabled: true, source: _SpeechSource.story);
+  }
+
+  bool get canEnableDaySounds =>
+      state.config.soundEnabled && (!inKidsMode || state.config.playSounds);
+
+  /// Family activities are opt-in. A missing automatic cue must never
+  /// surprise the child with the device voice.
+  Future<void> playDayReaction(
+    String caption,
+    HazeReaction reaction, {
+    bool? sessionSounds,
+    bool narrate = false,
+  }) async {
+    if (!_boardActive ||
+        isClosed ||
+        state.isSpeaking ||
+        state.mimicStatus != MimicStatus.idle) {
+      return;
+    }
+    unawaited(touch());
+    final config = state.config;
+    if (!canEnableDaySounds || !(sessionSounds ?? config.playSounds)) return;
+    await _speak(
+      caption,
+      ignoreSpeechEnabled: true,
+      source: _SpeechSource.dayCue,
+      sampleAsset: narrate && config.robotVoiceEnabled
+          ? null
+          : _daySamples.hum(reaction),
+    );
   }
 
   void stopBoardSpeech() {
@@ -552,7 +584,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   void stopSpeaking() {
     _speechRequest++;
     voice.unmeteredSpeech.value = false;
-    _playingChatSample = false;
+    _playingEffect = false;
     if (state.isSpeaking) {
       emit(state.copyWith(isSpeaking: false, readingReply: false));
     }
@@ -655,7 +687,10 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   }
 
   void setPlaySounds(bool enabled) {
-    if (!enabled) unawaited(sounds.stopCue());
+    if (!enabled) {
+      unawaited(sounds.stopCue());
+      if (_boardActive && _playingEffect) stopSpeaking();
+    }
     emit(state.copyWith(config: state.config.copyWith(playSounds: enabled)));
   }
 
@@ -701,7 +736,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   }
 
   void toggleSound() {
-    if (_playingChatSample) stopSpeaking();
+    if (_playingEffect) stopSpeaking();
     if (state.config.soundEnabled) unawaited(sounds.stopCue());
     final newConfig = state.config.copyWith(
       soundEnabled: !state.config.soundEnabled,
@@ -1038,7 +1073,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     bool ignoreSpeechEnabled = false,
     _SpeechSource source = _SpeechSource.dynamicText,
     String? characterClipId,
-    String? chatSample,
+    String? sampleAsset,
     bool readingReply = false,
   }) async {
     final line = text.trim();
@@ -1046,7 +1081,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       return;
     }
     final request = ++_speechRequest;
-    _playingChatSample = chatSample != null;
+    _playingEffect = sampleAsset != null || source == _SpeechSource.dayCue;
     bool current() => !isClosed && request == _speechRequest;
     try {
       await Future.wait([
@@ -1058,10 +1093,14 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       if (!current()) return;
       voice.unmeteredSpeech.value = false;
       emit(state.copyWith(isSpeaking: true, readingReply: readingReply));
-      if (chatSample != null) {
+      if (sampleAsset != null) {
         // Missing or interrupted reactions stay quiet. Reading the complete
         // message out loud is a separate, deliberate action.
-        await voice.playChatSample(chatSample);
+        await voice.playChatSample(sampleAsset);
+        return;
+      }
+      if (source == _SpeechSource.dayCue) {
+        await voice.playRecordedLine(line, state.config.language);
         return;
       }
       // Only authored speech is eligible, even when a card or a generated
@@ -1123,7 +1162,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
       debugPrint('Haze TTS: failed to speak: $e');
     } finally {
       if (current()) {
-        _playingChatSample = false;
+        _playingEffect = false;
         voice.unmeteredSpeech.value = false;
         emit(state.copyWith(isSpeaking: false, readingReply: false));
       }
@@ -1681,7 +1720,7 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
           }
           final sample = _chatSamples.choose(turn, state.config.language);
           if (sample != null) {
-            await _speak(reply, ignoreSpeechEnabled: true, chatSample: sample);
+            await _speak(reply, ignoreSpeechEnabled: true, sampleAsset: sample);
           }
           return;
         }

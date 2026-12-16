@@ -15,7 +15,6 @@ import '../services/family_access.dart';
 import 'family_screen.dart';
 import 'adult.dart';
 import '../services/haze_brain.dart';
-import '../services/sound_service.dart';
 import '../theme/haze_theme.dart';
 import 'board_card_editor.dart';
 import 'board_picture.dart';
@@ -121,6 +120,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
   BoardWord? _feeling;
   _Moment _moment = _Moment.routine;
   bool _checking = false;
+  bool? _sessionSounds;
   DemoBeat _beat = DemoBeat.ready;
   bool _shared = false;
   Support? _helped;
@@ -174,6 +174,10 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      context.read<RobotFaceCubit>().stopBoardSpeech();
+    }
     if (state == AppLifecycleState.resumed &&
         _store != null &&
         !_saving &&
@@ -182,14 +186,35 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     }
   }
 
-  void _showNext() {
-    final robot = context.read<RobotFaceCubit>();
-    robot.stopBoardSpeech();
-    robot.playCue(HazeSound.turn);
+  // A save may finish after the child has left or opened another screen.
+  // React once at the point of the choice, never from a rebuild or restore.
+  void _react(HazeReaction reaction, String line, {bool narrate = false}) {
+    if (ModalRoute.of(context)?.isCurrent != true ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed ||
+        _stage == DayStage.resting) {
+      return;
+    }
+    unawaited(
+      context.read<RobotFaceCubit>().playDayReaction(
+        line,
+        reaction,
+        sessionSounds: _sessionSounds,
+        narrate: narrate,
+      ),
+    );
+  }
+
+  void _showNext(DayTask task) {
+    context.read<RobotFaceCubit>().stopBoardSpeech();
     setState(() {
       _moment = _Moment.routine;
       _beat = _beat == DemoBeat.trying ? DemoBeat.finish : DemoBeat.trying;
     });
+    _react(
+      _beat == DemoBeat.trying ? HazeReaction.curious : HazeReaction.playful,
+      task.demonstration(_beat),
+      narrate: true,
+    );
   }
 
   void _clearMoment() {
@@ -280,11 +305,14 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
         _feeling = feeling;
         _moment = unsure ? _Moment.unsure : _Moment.feeling;
         _shared = false;
+        final (reaction, reply) = _greeting(_stage);
+        _react(reaction, reply);
       }
     });
   }
 
   Future<void> _share(BuildContext context) async {
+    context.read<RobotFaceCubit>().stopBoardSpeech();
     final date = _plan.date;
     final copy = t.day;
     final note = DayNote(feeling: _feeling, helped: _helped);
@@ -363,7 +391,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
       return (HazeReaction.proud, last?.praise ?? copy.win);
     }
     if (_moment == _Moment.unsure) {
-      return (HazeReaction.caring, copy.unsureReply);
+      return (HazeReaction.curious, copy.unsureReply);
     }
     final feeling = _feeling;
     if (_moment == _Moment.feeling && feeling != null) {
@@ -384,15 +412,31 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final state = context.watch<RobotFaceCubit>().state;
+    final robot = context.watch<RobotFaceCubit>();
+    final state = robot.state;
+    final sounds = _sessionSounds ?? state.config.playSounds;
     return Theme(
       data: HazeTheme.of(state.config.isDarkTheme),
       child: Builder(
         builder: (context) => Scaffold(
           appBar: AppBar(
-            title: Text(t.day.title),
+            title: Text(t.day.title, maxLines: 1),
             centerTitle: true,
+            titleSpacing: 4,
             actions: [
+              if (robot.canEnableDaySounds)
+                IconButton(
+                  tooltip: sounds ? t.day.mute : t.day.unmute,
+                  onPressed: () {
+                    if (sounds) robot.stopBoardSpeech();
+                    setState(() => _sessionSounds = !sounds);
+                  },
+                  icon: Icon(
+                    sounds
+                        ? Icons.volume_up_rounded
+                        : Icons.volume_off_outlined,
+                  ),
+                ),
               IconButton(
                 tooltip: t.board.open,
                 onPressed: _loading || _saving ? null : _board,
@@ -490,10 +534,11 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
             next: tasks[_plan.next],
             beat: _beat,
             caption: caption,
-            demonstrate: task == null ? null : _showNext,
+            demonstrate: task == null ? null : () => _showNext(task),
             done: () => _change((p) => p.finishStep(), () {
-              robot.playCue(HazeSound.softWin);
               _moment = _Moment.celebrate;
+              final (reaction, reply) = _greeting(_stage);
+              _react(reaction, reply, narrate: _stage == DayStage.finished);
             }),
             change: () =>
                 _change((p) => p.choose(), () => _moment = _Moment.routine),
@@ -501,10 +546,13 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
         else if (finished)
           _Reflection(
             selected: _helped,
-            choose: (v) => setState(() {
-              _helped = _helped == v ? null : v;
-              _shared = false;
-            }),
+            choose: (v) {
+              robot.stopBoardSpeech();
+              setState(() {
+                _helped = _helped == v ? null : v;
+                _shared = false;
+              });
+            },
           )
         else if (_plan.steps.isEmpty) ...[
           Text(copy.empty, textAlign: TextAlign.center),

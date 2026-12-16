@@ -12,6 +12,8 @@ class ChatSamples {
     return 'assets/voices/chat/${name}_${index + 1}.wav';
   }
 
+  String hum(HazeReaction? reaction) => _take(reaction?.name ?? 'listening', 5);
+
   String? choose(HazeTurn turn, String language) {
     if (turn.silent) return null;
     final phrase = turn.phrase;
@@ -28,6 +30,6 @@ class ChatSamples {
       return _take('$locale/${phrase.name}', 4);
     }
     if (_wordlessTurnsLeft > 0) _wordlessTurnsLeft--;
-    return _take(turn.reaction?.name ?? 'listening', 5);
+    return hum(turn.reaction);
   }
 }

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../cubits/robot_face_cubit.dart';
@@ -12,6 +13,8 @@ class HazeStage extends StatelessWidget {
   const HazeStage({
     super.key,
     required this.face,
+    this.voiceLevel,
+    this.unmeteredSpeech,
     required this.painter,
     this.foreground,
     this.origin = Offset.zero,
@@ -20,6 +23,8 @@ class HazeStage extends StatelessWidget {
   });
 
   final RobotFaceState face;
+  final ValueListenable<double>? voiceLevel;
+  final ValueListenable<bool>? unmeteredSpeech;
   final CustomPainter painter;
   final CustomPainter? foreground;
   final Offset origin;
@@ -53,6 +58,8 @@ class HazeStage extends StatelessWidget {
                         child: RepaintBoundary(
                           child: HazeFace(
                             state: face,
+                            voiceLevel: voiceLevel,
+                            unmeteredSpeech: unmeteredSpeech,
                             framed: false,
                             look: look,
                           ),

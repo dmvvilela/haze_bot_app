@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,11 +14,39 @@ import 'package:haze_bot_app/models/board_word.dart';
 import 'package:haze_bot_app/models/day_plan.dart';
 import 'package:haze_bot_app/services/board_card_store.dart';
 import 'package:haze_bot_app/services/day_store.dart';
+import 'package:haze_bot_app/services/robot_voice_service.dart';
 import 'package:haze_bot_app/widgets/communication_board.dart';
 import 'package:haze_bot_app/widgets/day_picture.dart';
 import 'package:haze_bot_app/widgets/day_scene.dart';
 import 'package:haze_bot_app/widgets/haze_face.dart';
 import 'package:haze_bot_app/widgets/my_day.dart';
+
+class _DayVoice extends RobotVoiceService {
+  final words = <(String, String)>[];
+  final samples = <String>[];
+  bool available = true;
+  bool hold = false;
+  Completer<bool>? playback;
+
+  @override
+  Future<bool> playRecordedLine(String text, String language) async {
+    words.add((text, language));
+    if (!hold) return available;
+    playback = Completer<bool>();
+    return playback!.future;
+  }
+
+  @override
+  Future<void> playChatSample(String asset) async {
+    samples.add(asset);
+  }
+
+  @override
+  Future<void> stopPlayback() async {
+    playback?.complete(true);
+    playback = null;
+  }
+}
 
 class _Cards implements BoardCardStore {
   @override
@@ -69,6 +99,9 @@ void main() {
   late RobotFaceCubit robot;
   final spoken = <String>[];
   setUp(() {
+    TestWidgetsFlutterBinding.instance.handleAppLifecycleStateChanged(
+      AppLifecycleState.resumed,
+    );
     day = _Day();
     spoken.clear();
     SharedPreferences.setMockInitialValues({});
@@ -92,11 +125,14 @@ void main() {
     Size size = const Size(390, 844),
     bool failRead = false,
     bool kids = false,
+    _DayVoice? voice,
+    bool cues = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    robot = RobotFaceCubit()..startSecretInteractions();
+    robot = RobotFaceCubit(voice: voice ?? (_DayVoice()..available = false))
+      ..startSecretInteractions();
     addTearDown(robot.close);
     await tester.pump();
     LocaleSettings.setLocaleSync(pt ? AppLocale.pt : AppLocale.en);
@@ -105,6 +141,7 @@ void main() {
       robot.toggleTheme();
       robot.setGentleMotion(true);
     }
+    robot.setPlaySounds(cues);
     if (kids) {
       robot.beginKidsMode();
     } else {
@@ -147,11 +184,135 @@ void main() {
     await tap(tester, find.text('Open'));
   }
 
+  testWidgets(
+    'play reads the exact Haze caption, separate from a step or a card',
+    (tester) async {
+      final voice = _DayVoice();
+      await start(tester, pt: true, voice: voice);
+      final copy = t.day;
+      await tap(tester, find.byTooltip(copy.readDemo));
+      await tap(tester, find.text('Sono'));
+      await tap(tester, find.byTooltip(copy.readDemo));
+      await tap(tester, find.text(copy.shoes));
+      await tap(tester, find.byTooltip(copy.readStep));
+      await tap(tester, find.text(copy.watch));
+      expect(voice.samples, isEmpty);
+      expect(voice.words, [(copy.prompt, 'pt-BR'), (copy.restOffer, 'pt-BR')]);
+      expect(spoken, [copy.shoes]);
+      await tap(tester, find.byTooltip(copy.readDemo));
+      expect(voice.words.last, (copy.shoesTry, 'pt-BR'));
+      await tap(tester, find.text('Pausa'));
+      expect(find.byTooltip(copy.readDemo), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('opted-in reactions only follow choices and successful saves', (
+    tester,
+  ) async {
+    final voice = _DayVoice();
+    await start(tester, voice: voice, cues: true);
+    expect(voice.samples, isEmpty);
+    await tap(tester, find.text('Sad'));
+    expect(voice.samples.single, endsWith('caring_1.wav'));
+    await tap(tester, find.text(t.day.shoes));
+    await tap(tester, find.text(t.day.watch));
+    expect(voice.words.single, (t.day.shoesTry, 'en-US'));
+    await tap(tester, find.text(t.day.continueDemo));
+    expect(voice.words.last, (t.day.shoesEnd, 'en-US'));
+    await tap(tester, find.text(t.day.done));
+    expect(voice.samples.last, endsWith('proud_1.wav'));
+    await tap(tester, find.text(t.day.bag));
+    day.fail = true;
+    await tap(tester, find.text(t.day.done));
+    expect(voice.words, hasLength(2));
+    day.fail = false;
+    await tester.pump(const Duration(seconds: 6));
+    await tap(tester, find.text(t.day.done));
+    await tester.pump(const Duration(seconds: 8));
+    expect(voice.words, hasLength(3));
+    expect(voice.words.last, (t.day.bagWin, 'en-US'));
+    expect(voice.samples, hasLength(2));
+    expect(spoken, isEmpty);
+    expect(robot.state.aiMessage, isEmpty);
+    expect(day.plan.notes, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    'skip, break, muted and missing cues never trigger fallback speech',
+    (tester) async {
+      final voice = _DayVoice()..available = false;
+      await start(tester, voice: voice, cues: true);
+      await tap(tester, find.text(t.day.skip));
+      await tap(tester, find.text(t.day.shoes));
+      await tap(tester, find.text(t.day.watch));
+      expect(voice.words, hasLength(1));
+      expect(spoken, isEmpty);
+      robot.toggleSound();
+      await tap(tester, find.text(t.day.continueDemo));
+      await tap(tester, find.text('Break'));
+      await tester.pump(const Duration(seconds: 30));
+      expect(voice.samples, isEmpty);
+      expect(voice.words, hasLength(1));
+      expect(spoken, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('a playing demo yields to stop, mute, a break and the board', (
+    tester,
+  ) async {
+    final voice = _DayVoice()..hold = true;
+    day.plan = day.plan.plan(['teeth']).start('teeth');
+    await start(tester, voice: voice, cues: true);
+    await tap(tester, find.text(t.day.watch));
+    expect(voice.playback, isNotNull);
+    await tap(tester, find.byTooltip(t.board.stopVoice));
+    expect(voice.playback, isNull);
+    await tap(tester, find.text(t.day.continueDemo));
+    expect(voice.playback, isNotNull);
+    robot.setPlaySounds(false);
+    await settle(tester);
+    expect(voice.playback, isNull);
+    await tap(tester, find.byTooltip(t.day.readDemo));
+    expect(voice.playback, isNotNull);
+    await tap(tester, find.text('Break'));
+    expect(voice.playback, isNull);
+    await tap(tester, find.text(t.day.resume));
+    await tap(tester, find.byTooltip(t.day.readDemo));
+    expect(voice.playback, isNotNull);
+    await tap(tester, find.text('Help'));
+    expect(voice.playback, isNull);
+    expect(spoken, isEmpty);
+    await tap(tester, find.text(t.board.say));
+    expect(spoken, [t.day.teethHelp]);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a visit can have sound without changing family preferences', (
+    tester,
+  ) async {
+    final voice = _DayVoice();
+    await start(tester, voice: voice);
+    await tap(tester, find.byTooltip(t.day.unmute));
+    await tap(tester, find.text(t.day.unsure));
+    expect(voice.samples.single, endsWith('curious_1.wav'));
+    expect(robot.state.config.playSounds, isFalse);
+    await tap(tester, find.byTooltip(t.day.mute));
+    await tap(tester, find.text(t.day.shoes));
+    await tap(tester, find.text(t.day.watch));
+    expect(voice.words, isEmpty);
+    expect(voice.samples, hasLength(1));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('Kids mode keeps the family plan and journal private', (
     tester,
   ) async {
     await start(tester, kids: true, size: const Size(1180, 820));
     expect(find.byTooltip(t.day.family), findsNothing);
+    expect(find.byTooltip(t.day.unmute), findsNothing);
     await tap(tester, find.text('Sad'));
     expect(find.text(t.day.share), findsNothing);
     await tap(tester, find.text(t.day.shoes));

@@ -30,6 +30,46 @@ Map<String, _Step> _steps(DayStore store) => {
     ),
 };
 
+/// The button next to Haze always reads Haze's exact words. A step label
+/// and the child's board remain separate device-voice actions.
+class _DayCaption extends StatelessWidget {
+  const _DayCaption(this.line, this.style, {this.align = TextAlign.center});
+  final String line;
+  final TextStyle? style;
+  final TextAlign align;
+
+  @override
+  Widget build(BuildContext context) {
+    final robot = context.read<RobotFaceCubit>();
+    final speaking = context.select((RobotFaceCubit c) => c.state.isSpeaking);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: Semantics(
+            liveRegion: true,
+            child: Text(line, textAlign: align, style: style),
+          ),
+        ),
+        const SizedBox(width: 4),
+        IconButton(
+          color: Theme.of(context).colorScheme.primary,
+          tooltip: speaking ? t.board.stopVoice : t.day.readDemo,
+          onPressed: speaking
+              ? robot.stopBoardSpeech
+              : () => robot.readStoryText(line),
+          icon: Icon(
+            speaking
+                ? Icons.stop_circle_outlined
+                : Icons.play_circle_outline_rounded,
+            size: 30,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _DayFace extends StatelessWidget {
   const _DayFace({
     required this.state,
@@ -50,6 +90,7 @@ class _DayFace extends StatelessWidget {
         framed: false,
         look: robot.plus.look,
         state: state,
+        voiceLevel: robot.voice.level,
         unmeteredSpeech: robot.voice.unmeteredSpeech,
       ),
     );
@@ -59,12 +100,13 @@ class _DayFace extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 6),
         child: Row(
           children: [
-            SizedBox(width: size.width * .32, height: 76, child: face),
+            SizedBox(width: size.width * .27, height: 70, child: face),
             const SizedBox(width: 8),
             Expanded(
-              child: Semantics(
-                liveRegion: true,
-                child: Text(reply, style: theme.textTheme.titleMedium),
+              child: _DayCaption(
+                reply,
+                theme.textTheme.titleMedium,
+                align: TextAlign.start,
               ),
             ),
           ],
@@ -75,16 +117,10 @@ class _DayFace extends StatelessWidget {
       children: [
         SizedBox(height: height, width: height * 1.65, child: face),
         Padding(
-          padding: const EdgeInsets.fromLTRB(8, 4, 8, 20),
-          child: Semantics(
-            liveRegion: true,
-            child: Text(
-              reply,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+          padding: const EdgeInsets.fromLTRB(8, 2, 8, 10),
+          child: _DayCaption(
+            reply,
+            theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
           ),
         ),
       ],
@@ -160,7 +196,8 @@ class _CheckIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final small = MediaQuery.sizeOf(context).shortestSide < 360;
-    final largeText = MediaQuery.textScalerOf(context).scale(15) > 20;
+    final choicesFirst =
+        small || MediaQuery.textScalerOf(context).scale(15) > 20;
     final alternatives = Wrap(
       alignment: WrapAlignment.spaceEvenly,
       spacing: 8,
@@ -180,7 +217,7 @@ class _CheckIn extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (largeText) ...[alternatives, const SizedBox(height: 10)],
+        if (choicesFirst) ...[alternatives, const SizedBox(height: 10)],
         _Grid([
           for (final word in BoardWord.values.where(
             (w) => w.group == BoardGroup.feelings,
@@ -200,7 +237,7 @@ class _CheckIn extends StatelessWidget {
               () => respond(feeling: word),
             ),
         ], 3),
-        if (!largeText) ...[SizedBox(height: small ? 6 : 16), alternatives],
+        if (!choicesFirst) ...[const SizedBox(height: 16), alternatives],
       ],
     );
   }
@@ -255,6 +292,11 @@ class _CompanionScene extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final compact = MediaQuery.sizeOf(context).height < 660;
+    final robot = context.read<RobotFaceCubit>();
+    final style = theme.textTheme.titleMedium?.copyWith(
+      fontSize: compact ? 16 : 18,
+      height: 1.25,
+    );
     return Column(
       children: [
         ConstrainedBox(
@@ -263,7 +305,9 @@ class _CompanionScene extends StatelessWidget {
             task: task,
             beat: beat,
             face: face,
-            look: context.read<RobotFaceCubit>().plus.look,
+            look: robot.plus.look,
+            voiceLevel: robot.voice.level,
+            unmeteredSpeech: robot.voice.unmeteredSpeech,
           ),
         ),
         Padding(
@@ -271,22 +315,12 @@ class _CompanionScene extends StatelessWidget {
             horizontal: 6,
             vertical: compact ? 6 : 12,
           ),
-          child: Semantics(
-            liveRegion: true,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: compact ? 40 : 46),
-              child: Center(
-                child: Text(
-                  reply,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontSize: compact ? 16 : 18,
-                    height: 1.25,
-                  ),
-                ),
-              ),
-            ),
-          ),
+          child: task == null
+              ? Semantics(
+                  liveRegion: true,
+                  child: Text(reply, textAlign: TextAlign.center, style: style),
+                )
+              : _DayCaption(reply, style),
         ),
       ],
     );
@@ -316,22 +350,12 @@ class _Doing extends StatelessWidget {
     final theme = Theme.of(context);
     final small = MediaQuery.sizeOf(context).shortestSide < 360;
     final robot = context.read<RobotFaceCubit>();
-    final speaking = context.select<RobotFaceCubit, bool>(
-      (c) => c.state.isSpeaking,
-    );
+
     final copy = t.day;
     final read = IconButton(
-      onPressed: speaking
-          ? robot.stopBoardSpeech
-          : () => robot.readBoardText(caption ?? current.label),
-      tooltip: speaking
-          ? t.board.stopVoice
-          : caption == null
-          ? copy.readStep
-          : copy.readDemo,
-      icon: Icon(
-        speaking ? Icons.stop_circle_outlined : Icons.volume_up_outlined,
-      ),
+      onPressed: () => robot.readBoardText(current.label),
+      tooltip: copy.readStep,
+      icon: const Icon(Icons.volume_up_outlined),
     );
     final label = Text(
       current.label,
@@ -384,7 +408,7 @@ class _Doing extends StatelessWidget {
                     current.draw(small ? 42 : 54),
                     const SizedBox(width: 6),
                     Expanded(child: Column(children: [now, label])),
-                    read,
+                    if (caption == null) read,
                   ],
                 ),
                 SizedBox(height: small ? 8 : 14),

@@ -125,7 +125,7 @@ class _Translations$family$pt extends Translations$family$en {
 	@override String get sounds => 'Efeitos sonoros';
 	@override String get mainHint => 'Sons ao brincar com o Haze';
 	@override String get soft => 'Sons suaves';
-	@override String get softHint => 'Notinhas nas histórias, nas rotinas e com o Ursinho';
+	@override String get softHint => 'Sons e demonstrações com voz no Meu dia e notinhas suaves nas histórias e com o Ursinho.';
 	@override String get muted => 'Ative Efeitos sonoros nos ajustes primeiro.';
 	@override String get touch => 'Toques suaves';
 	@override String get touchHint => 'Vibração leve ao tocar neste aparelho';
@@ -367,6 +367,8 @@ class _Translations$day$pt extends Translations$day$en {
 	final TranslationsPt _root; // ignore: unused_field
 
 	// Translations
+	@override String get mute => 'Silenciar os sons do Meu dia';
+	@override String get unmute => 'Ativar os sons do Meu dia';
 	@override String get watch => 'Me mostra';
 	@override String get continueDemo => 'E depois?';
 	@override String get replayDemo => 'De novo';
@@ -855,7 +857,7 @@ extension on TranslationsPt {
 			'family.sounds' => 'Efeitos sonoros',
 			'family.mainHint' => 'Sons ao brincar com o Haze',
 			'family.soft' => 'Sons suaves',
-			'family.softHint' => 'Notinhas nas histórias, nas rotinas e com o Ursinho',
+			'family.softHint' => 'Sons e demonstrações com voz no Meu dia e notinhas suaves nas histórias e com o Ursinho.',
 			'family.muted' => 'Ative Efeitos sonoros nos ajustes primeiro.',
 			'family.touch' => 'Toques suaves',
 			'family.touchHint' => 'Vibração leve ao tocar neste aparelho',
@@ -1071,6 +1073,8 @@ extension on TranslationsPt {
 			'cards.readError' => 'Não foi possível abrir seus cartões.',
 			'cards.writeError' => 'Não foi possível salvar a alteração. Tente de novo.',
 			'cards.photoError' => 'Não foi possível abrir a foto. Tente outra ou escolha uma figura.',
+			'day.mute' => 'Silenciar os sons do Meu dia',
+			'day.unmute' => 'Ativar os sons do Meu dia',
 			'day.watch' => 'Me mostra',
 			'day.continueDemo' => 'E depois?',
 			'day.replayDemo' => 'De novo',

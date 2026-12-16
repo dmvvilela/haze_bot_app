@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../cubits/robot_face_cubit.dart';
@@ -22,6 +23,8 @@ class DayScene extends StatelessWidget {
     super.key,
     required this.task,
     required this.face,
+    this.voiceLevel,
+    this.unmeteredSpeech,
     required this.look,
     this.beat = DemoBeat.ready,
   });
@@ -29,6 +32,8 @@ class DayScene extends StatelessWidget {
   /// A break is its own quiet scene regardless of the current task.
   final DayTask? task;
   final RobotFaceState face;
+  final ValueListenable<double>? voiceLevel;
+  final ValueListenable<bool>? unmeteredSpeech;
   final HazeLook look;
   final DemoBeat beat;
 
@@ -66,6 +71,8 @@ class DayScene extends StatelessWidget {
           : const Duration(milliseconds: 1700),
       builder: (_, frame, _) => HazeStage(
         face: acting,
+        voiceLevel: voiceLevel,
+        unmeteredSpeech: unmeteredSpeech,
         look: look,
         origin: origin,
         painter: _DayPainter(task, frame, origin),
