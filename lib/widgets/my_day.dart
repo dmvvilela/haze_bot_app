@@ -627,7 +627,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
           final sceneWidth = switch (bounds.maxHeight) {
             final h when wide => (h - 150) * 1.8,
             final h when h < 525 && !resting => (h - 335) * 1.8,
-            final h => h * .63,
+            final h => h * (tablet ? .68 : .63),
           };
           final face = task != null || resting || gesture != null
               ? _CompanionScene(
@@ -643,13 +643,17 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
                         ? reaction
                         : null,
                   ),
-                  maxWidth: sceneWidth.clamp(195.0, tablet ? 680.0 : 460.0),
+                  maxWidth: sceneWidth.clamp(195.0, tablet ? 820.0 : 460.0),
                 )
               : _DayFace(
-                  height: (bounds.maxHeight * (wide ? .39 : .21)).clamp(
-                    90.0,
-                    tablet ? 340.0 : 190.0,
-                  ),
+                  height:
+                      (bounds.maxHeight *
+                              (wide
+                                  ? .39
+                                  : tablet
+                                  ? .26
+                                  : .21))
+                          .clamp(90.0, tablet ? 340.0 : 190.0),
                   state: state.copyWith(
                     brainStatus: BrainStatus.idle,
                     reaction: reaction,
@@ -677,7 +681,7 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
               );
             }
             return ListView(
-              shrinkWrap: tablet && wide,
+              shrinkWrap: tablet,
               key: ValueKey((stage, _plan.done.length)),
               padding: insets,
               children: [if (withFace) face, ...children],
@@ -687,7 +691,11 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
           return Align(
             alignment: Alignment.topCenter,
             child: SizedBox(
-              width: wide ? 1220 : 740,
+              width: wide
+                  ? 1220
+                  : tablet
+                  ? 860
+                  : 740,
               child: wide
                   ? Row(
                       children: [
@@ -708,7 +716,14 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
                     )
                   : Column(
                       children: [
-                        Expanded(child: list(true)),
+                        Expanded(
+                          child: tablet
+                              ? Align(
+                                  alignment: const Alignment(0, -.16),
+                                  child: list(true),
+                                )
+                              : list(true),
+                        ),
                         actions,
                       ],
                     ),

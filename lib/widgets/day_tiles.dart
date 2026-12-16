@@ -294,9 +294,14 @@ class _CompanionScene extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final compact = MediaQuery.sizeOf(context).height < 660;
+    final tablet = MediaQuery.sizeOf(context).shortestSide >= 700;
     final robot = context.read<RobotFaceCubit>();
     final style = theme.textTheme.titleMedium?.copyWith(
-      fontSize: compact ? 16 : 18,
+      fontSize: compact
+          ? 16
+          : tablet
+          ? 22
+          : 18,
       height: 1.25,
     );
     return Column(
@@ -571,6 +576,7 @@ class _Boundaries extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final language = context.read<RobotFaceCubit>().state.config.language;
+    final tablet = MediaQuery.sizeOf(context).shortestSide >= 700;
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
       child: Row(
@@ -595,7 +601,7 @@ class _Boundaries extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      CardArt(picture: word, size: 32),
+                      CardArt(picture: word, size: tablet ? 44 : 32),
                       Text(
                         word.text(language).label,
                         textAlign: TextAlign.center,
