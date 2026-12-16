@@ -13,6 +13,7 @@ import 'haze_body.dart';
 import 'teddy_art.dart';
 
 part 'day_art.dart';
+part 'day_reaction.dart';
 
 /// Each tap moves Haze to one new pose. The child's progress lives in DayPlan
 /// and is independent of this short demonstration.
@@ -27,9 +28,11 @@ class DayScene extends StatelessWidget {
     this.unmeteredSpeech,
     required this.look,
     this.beat = DemoBeat.ready,
+    this.gesture,
   });
 
-  /// A break is its own quiet scene regardless of the current task.
+  /// A gesture takes precedence over the task. With neither, Haze rests.
+  final DayGesture? gesture;
   final DayTask? task;
   final RobotFaceState face;
   final ValueListenable<double>? voiceLevel;
@@ -53,7 +56,11 @@ class DayScene extends StatelessWidget {
   Widget build(BuildContext context) {
     final still =
         face.config.gentleMotion || MediaQuery.disableAnimationsOf(context);
-    final target = beat.index.toDouble();
+    if (gesture case final move?) {
+      return _dayReaction(this, move, still);
+    }
+    final resting = task == null;
+    final target = resting ? 1.0 : beat.index.toDouble();
     final acting = face.copyWith(
       config: face.config.copyWith(expression: _expression),
       reaction: beat == DemoBeat.ready ? face.reaction : null,
@@ -66,11 +73,12 @@ class DayScene extends StatelessWidget {
         begin: still ? target : math.max(0.0, target - 1),
         end: target,
       ),
-      duration: still || beat == DemoBeat.ready
+      duration: still || (!resting && beat == DemoBeat.ready)
           ? Duration.zero
           : const Duration(milliseconds: 1700),
       builder: (_, frame, _) => HazeStage(
         face: acting,
+        headDip: resting ? _nod(frame) : 0,
         voiceLevel: voiceLevel,
         unmeteredSpeech: unmeteredSpeech,
         look: look,

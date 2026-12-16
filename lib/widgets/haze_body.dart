@@ -18,6 +18,9 @@ class HazeStage extends StatelessWidget {
     required this.painter,
     this.foreground,
     this.origin = Offset.zero,
+    this.headTilt = 0,
+    this.headDip = 0,
+    this.yawning = false,
     this.look = const HazeLook(),
     this.thumbnail = false,
   });
@@ -28,6 +31,9 @@ class HazeStage extends StatelessWidget {
   final CustomPainter painter;
   final CustomPainter? foreground;
   final Offset origin;
+  final double headTilt;
+  final double headDip;
+  final bool yawning;
   final HazeLook look;
   final bool thumbnail;
 
@@ -50,18 +56,22 @@ class HazeStage extends StatelessWidget {
                   children: [
                     Positioned(
                       left: origin.dx + 43,
-                      top: origin.dy + 56,
+                      top: origin.dy + 56 + headDip,
                       width: 104,
                       height: 74,
                       child: TickerMode(
                         enabled: !thumbnail,
                         child: RepaintBoundary(
-                          child: HazeFace(
-                            state: face,
-                            voiceLevel: voiceLevel,
-                            unmeteredSpeech: unmeteredSpeech,
-                            framed: false,
-                            look: look,
+                          child: Transform.rotate(
+                            angle: headTilt,
+                            child: HazeFace(
+                              state: face,
+                              yawning: yawning,
+                              voiceLevel: voiceLevel,
+                              unmeteredSpeech: unmeteredSpeech,
+                              framed: false,
+                              look: look,
+                            ),
                           ),
                         ),
                       ),
@@ -176,6 +186,8 @@ class HazeBody {
     double liftLeft = 0,
     double liftRight = 0,
     double? cushion,
+    double headTilt = 0,
+    double headDip = 0,
     double? earmuffs,
   }) {
     oval(95, 176, 65, 9, shade);
@@ -204,6 +216,11 @@ class HazeBody {
         box(-8, -12, 7, 14, 5, white);
       });
     }
+    // Rotate the shell around the same display center as HazeStage.
+    c.save();
+    c.translate(95, 93 + headDip);
+    c.rotate(headTilt);
+    c.translate(-95, -93);
     // Little antenna and two ceramic shells around the real Haze display.
     line(95, 52, 95, 32, ink, 5);
     dot(95, 30, 10, const Color(0xffdc7256));
@@ -235,5 +252,6 @@ class HazeBody {
         }
       });
     }
+    c.restore();
   }
 }

@@ -20,6 +20,16 @@ const _listeningPose = _FacePose(
   blush: .49,
   energy: .4,
 );
+const _yawnPose = _FacePose(
+  left: _EyePose(arc: 1),
+  right: _EyePose(arc: 1),
+  mouthO: 1,
+  mouthOpen: .84,
+  mouthWide: .53,
+  mouthCurve: .06,
+  energy: .12,
+  blush: .75,
+);
 const _reactionPoses = {
   HazeReaction.welcome: _FacePose(
     left: _EyePose(smile: .33, round: .85),

@@ -53,6 +53,7 @@ class HazeFace extends StatefulWidget {
   final AureaExpression? affect;
   final AureaCompanion? companion;
   final bool framed;
+  final bool yawning;
   final HazeLook look;
 
   const HazeFace({
@@ -64,6 +65,7 @@ class HazeFace extends StatefulWidget {
     this.affect,
     this.companion,
     this.framed = true,
+    this.yawning = false,
     this.look = const HazeLook(),
   });
 
@@ -161,6 +163,8 @@ class _HazeFaceState extends State<HazeFace>
         ? _thinkingPose
         : _listening
         ? _listeningPose
+        : widget.yawning && !_reducedMotion
+        ? _yawnPose
         : reaction != null
         ? _reactionPoses[reaction]!
         : _affectTarget() ??

@@ -511,6 +511,14 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
     final checking = stage == DayStage.checkIn;
     final resting = stage == DayStage.resting;
     final finished = stage == DayStage.finished;
+    final gesture = checking || resting
+        ? null
+        : switch (_moment) {
+            _Moment.feeling => DayGesture.forFeeling(_feeling!),
+            _Moment.unsure => DayGesture.wonder,
+            _Moment.celebrate => DayGesture.dance,
+            _Moment.routine => null,
+          };
     final tasks = _pictures;
     final task = stage == DayStage.doing
         ? DayTask.values.asNameMap()[_plan.current]
@@ -621,8 +629,9 @@ class _MyDayState extends State<MyDay> with WidgetsBindingObserver {
             final h when h < 525 && !resting => (h - 335) * 1.8,
             final h => h * .63,
           };
-          final face = task != null || resting
+          final face = task != null || resting || gesture != null
               ? _CompanionScene(
+                  gesture: gesture,
                   task: task,
                   beat: _beat,
                   reply: caption ?? reply,

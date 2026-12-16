@@ -165,7 +165,11 @@ class _RoutineArt extends HazeBody {
       oval(95, 176, 106, 23, const Color(0xffb45489));
       oval(95, 171, 106, 22, const Color(0xffffa6be));
       oval(95, 165, 93, 17, const Color(0xffffccd2));
-      robot(left: const Offset(70, 145), right: const Offset(120, 145));
+      robot(
+        left: const Offset(70, 145),
+        right: const Offset(120, 145),
+        headDip: _nod(time),
+      );
       return;
     }
     // Feet turned forward, holding a little sleepy bear.

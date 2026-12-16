@@ -274,7 +274,9 @@ class _Choices extends StatelessWidget {
 }
 
 class _CompanionScene extends StatelessWidget {
+  final DayGesture? gesture;
   const _CompanionScene({
+    required this.gesture,
     required this.task,
     required this.beat,
     required this.reply,
@@ -303,6 +305,7 @@ class _CompanionScene extends StatelessWidget {
           constraints: BoxConstraints(maxWidth: maxWidth),
           child: DayScene(
             task: task,
+            gesture: gesture,
             beat: beat,
             face: face,
             look: robot.plus.look,
@@ -315,7 +318,7 @@ class _CompanionScene extends StatelessWidget {
             horizontal: 6,
             vertical: compact ? 6 : 12,
           ),
-          child: task == null
+          child: task == null && gesture == null
               ? Semantics(
                   liveRegion: true,
                   child: Text(reply, textAlign: TextAlign.center, style: style),
