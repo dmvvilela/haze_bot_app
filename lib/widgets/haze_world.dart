@@ -137,6 +137,7 @@ class _WorldScreenState extends State<WorldScreen>
   }
 
   void _sync() {
+    if (_life!.still) _paused = false;
     if (_paused || _background || _life!.still) {
       _ticker.stop();
       _life!.release(Offset.zero);
@@ -234,11 +235,19 @@ class _WorldScreenState extends State<WorldScreen>
               ),
               TickerMode(
                 enabled: !frozen && !life.still,
-                child: WorldFriends(
-                  life: life,
-                  config: _robot.state.config,
-                  look: _robot.plus.look,
-                  night: night,
+                child: AnimatedBuilder(
+                  animation: widget.zoom,
+                  builder: (_, _) => WorldFriends(
+                    life: life,
+                    config: _robot.state.config,
+                    look: _robot.plus.look,
+                    night: night,
+                    stride:
+                        life.still ||
+                            widget.zoom.status != AnimationStatus.reverse
+                        ? 0
+                        : math.sin((1 - widget.zoom.value) * math.pi * 4),
+                  ),
                 ),
               ),
               Positioned.fromRect(
@@ -251,7 +260,13 @@ class _WorldScreenState extends State<WorldScreen>
               target(l.face, const Size(135, 126), leave, close),
               if (!frozen) ...[
                 target(
-                  l.swing,
+                  l.window + const Offset(0, 29),
+                  Size(144 * l.cottageScale, 114 * l.cottageScale),
+                  t.world.blocks,
+                  () => _play(WorldMoment.blocks),
+                ),
+                target(
+                  life.seat,
                   const Size(70, 56),
                   t.world.dance,
                   () => _play(WorldMoment.dance),
@@ -279,7 +294,7 @@ class _WorldScreenState extends State<WorldScreen>
                   () => _play(WorldMoment.hug),
                 ),
                 target(
-                  l.dog - const Offset(0, 38),
+                  Offset(life.dogX, l.dog.dy - 38),
                   const Size(143, 99),
                   t.world.pingo,
                   () => _play(WorldMoment.fetch),

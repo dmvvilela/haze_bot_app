@@ -60,6 +60,22 @@ void main() {
   }
 
   final layout = WorldLayout(const Size(390, 844));
+  test('Pingo reaches the tower, knocks it down and wears the top block', () {
+    final life = WorldLife(layout)
+      ..play(WorldMoment.blocks)
+      ..advance(3.1);
+    expect(life.block(3), life.tower - const Offset(0, 69));
+    life.advance(1.2);
+    expect(life.bump, closeTo(1, .01));
+    expect(life.expression, RobotExpression.surprised);
+    expect(life.dogX, lessThan(layout.dog.dx));
+    life.advance(2.7);
+    expect(life.dogX, layout.dog.dx);
+    expect(life.block(3).dx, closeTo(layout.dog.dx - 30, .01));
+    expect(life.expression, RobotExpression.winking);
+    life.advance(2.5);
+    expect(life.moment, WorldMoment.watch);
+  });
   test(
     'still pictures respond to a choice and never advance by themselves',
     () {

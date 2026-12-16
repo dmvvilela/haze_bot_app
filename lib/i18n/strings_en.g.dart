@@ -1469,6 +1469,9 @@ class Translations$world$en {
 
 	/// en: 'Show nighttime'
 	String get night => 'Show nighttime';
+
+	/// en: 'Build a tower with Pingo'
+	String get blocks => 'Build a tower with Pingo';
 }
 
 // Path: lab.references
@@ -2243,6 +2246,7 @@ extension on Translations {
 			'world.dance' => 'Dance with Haze',
 			'world.day' => 'Show daytime',
 			'world.night' => 'Show nighttime',
+			'world.blocks' => 'Build a tower with Pingo',
 			_ => null,
 		};
 	}

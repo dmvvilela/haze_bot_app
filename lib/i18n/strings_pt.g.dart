@@ -658,6 +658,7 @@ class _Translations$world$pt extends Translations$world$en {
 	@override String get dance => 'Dançar com o Haze';
 	@override String get day => 'Mostrar o dia';
 	@override String get night => 'Mostrar a noite';
+	@override String get blocks => 'Montar uma torre com o Pingo';
 }
 
 // Path: lab.references
@@ -1339,6 +1340,7 @@ extension on TranslationsPt {
 			'world.dance' => 'Dançar com o Haze',
 			'world.day' => 'Mostrar o dia',
 			'world.night' => 'Mostrar a noite',
+			'world.blocks' => 'Montar uma torre com o Pingo',
 			_ => null,
 		};
 	}

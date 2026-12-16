@@ -163,6 +163,7 @@ void main() {
           (t.world.pingo, WorldMoment.fetch),
           (t.world.butterfly, WorldMoment.butterfly),
           (t.world.duck, WorldMoment.duck),
+          (t.world.blocks, WorldMoment.blocks),
           (t.family.hug, WorldMoment.hug),
         ]) {
           await tester.tap(find.bySemanticsLabel(label));

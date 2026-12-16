@@ -21,19 +21,21 @@ class WorldFriends extends StatelessWidget {
     required this.config,
     required this.look,
     required this.night,
+    this.stride = 0,
   });
   final WorldLife life;
   final RobotConfig config;
   final HazeLook look;
   final bool night;
+  final double stride;
 
   @override
   Widget build(BuildContext context) {
     final l = life.layout;
-    final face = l.face + Offset(0, life.dip);
+    final face = l.face + Offset(0, life.dip - 4 * stride.abs());
     return ExcludeSemantics(
       child: CustomPaint(
-        painter: _Movement(life, night),
+        painter: _Movement(life, night, stride),
         foregroundPainter: _Cuddle(life),
         child: Stack(
           children: [
@@ -54,7 +56,7 @@ class WorldFriends extends StatelessWidget {
               ),
             ),
             Positioned(
-              left: l.dog.dx - (life.resting ? 546 : 524) * .49,
+              left: life.dogX - (life.resting ? 546 : 524) * .49,
               top: l.dog.dy - 294 * .49,
               width: 760 * .49,
               height: 345 * .49,
@@ -73,15 +75,18 @@ class WorldFriends extends StatelessWidget {
 class _Puppy extends StatelessWidget {
   const _Puppy(this.life);
   final WorldLife life;
-  static Widget _layer(String name) => RepaintBoundary(
-    child: SvgPicture.asset(
-      'assets/pingo/$name.svg',
-      excludeFromSemantics: true,
-    ),
-  );
+  static final _layers = {
+    for (final name in ['bow', 'tail', 'nudge', 'doghead', 'rest'])
+      name: RepaintBoundary(
+        child: SvgPicture.asset(
+          'assets/pingo/$name.svg',
+          excludeFromSemantics: true,
+        ),
+      ),
+  };
   @override
   Widget build(BuildContext context) {
-    if (life.resting) return _layer('rest');
+    if (life.resting) return _layers['rest']!;
     final paw = life.nudge;
     return Stack(
       fit: StackFit.expand,
@@ -90,12 +95,12 @@ class _Puppy extends StatelessWidget {
           alignment: Alignment.topLeft,
           origin: const Offset(581, 172),
           angle: life.wag,
-          child: _layer('tail'),
+          child: _layers['tail'],
         ),
-        _layer('bow'),
+        _layers['bow']!,
         Transform.translate(
           offset: Offset(-34 * paw, 0),
-          child: _layer('nudge'),
+          child: _layers['nudge'],
         ),
         Transform.translate(
           offset: Offset(-18 * paw, 13 * paw),
@@ -103,7 +108,7 @@ class _Puppy extends StatelessWidget {
             alignment: Alignment.topLeft,
             origin: const Offset(469, 210),
             angle: .045 * math.sin(life.time * 3) - .1 * paw,
-            child: _layer('doghead'),
+            child: _layers['doghead'],
           ),
         ),
       ],
@@ -114,16 +119,18 @@ class _Puppy extends StatelessWidget {
 class WorldBall extends StatelessWidget {
   const WorldBall(this.life, {super.key});
   final WorldLife life;
-
-  @override
-  Widget build(BuildContext context) => Transform.rotate(
-    angle: life.spin,
+  static final _ball = RepaintBoundary(
     child: PingoScene.ball(WorldLife.radius * 2),
   );
+
+  @override
+  Widget build(BuildContext context) =>
+      Transform.rotate(angle: life.spin, child: _ball);
 }
 
 class _Movement extends CustomPainter {
-  const _Movement(this.life, this.night);
+  const _Movement(this.life, this.night, this.stride);
+  final double stride;
   final WorldLife life;
   final bool night;
 
@@ -134,6 +141,18 @@ class _Movement extends CustomPainter {
     final t = life.time;
     final dance = life.dance;
     final hug = life.hug;
+    final seat = life.seat;
+    const wood = Color(0xff885040);
+    for (final side in [-20, 20]) {
+      final x = seat.dx + side;
+      final pivot = l.swing.dx + side;
+      final y = l.swing.dy - l.rope;
+      a.line(pivot, y, x, seat.dy, wood, 4.7);
+      a.line(pivot, y, x, seat.dy, cream, 2.5);
+      a.box(x - 4, seat.dy - 10, 8, 10, 4, gold);
+    }
+    a.box(seat.dx - 30, seat.dy, 60, 10, 4, wood);
+    a.box(seat.dx - 30, seat.dy - 2, 60, 8, 4, peach);
     final fetch = life.moment == WorldMoment.fetch;
     final reach = fetch
         ? (1 - (life.ball - l.feet).distance / 145).clamp(0.0, 1.0)
@@ -141,19 +160,21 @@ class _Movement extends CustomPainter {
     a.at(l.feet.dx - 95, l.feet.dy - 176, 0, () {
       a.robot(
         headTilt: life.tilt,
-        headDip: life.dip,
+        headDip: life.dip - 4 * stride.abs(),
         left: Offset(
-          48 - 18 * dance,
-          144 - 37 * dance - 20 * life.bob + 5 * hug,
+          48 - 18 * dance - 11 * hug,
+          144 - 37 * dance - 20 * life.bob + 5 * hug + 8 * stride,
         ),
-        right: Offset(
-          142 + 19 * dance + 19 * reach - 31 * hug,
-          144 - 37 * dance + 20 * life.bob + 11 * reach,
-        ),
+        right: life.building
+            ? life.hand
+            : Offset(
+                142 + 19 * dance + 19 * reach - 52 * hug,
+                144 - 37 * dance + 20 * life.bob + 11 * reach - 8 * stride,
+              ),
         leftTurn: .36 + .71 * dance,
         rightTurn: -.36 - .71 * dance,
-        liftLeft: math.max(0, life.bob) * 11,
-        liftRight: math.max(0, -life.bob) * 11,
+        liftLeft: math.max(0, life.bob + stride) * 11,
+        liftRight: math.max(0, -life.bob - stride) * 11,
       );
     });
     if (night) {
@@ -225,6 +246,25 @@ class _Cuddle extends CustomPainter {
     final a = HazeBody(canvas);
     final t = life.hug;
     final pos = life.bear;
+    if (life.building) {
+      for (var i = 0; i < 4; i++) {
+        final size = math.min(life.stack(i) * 4, 1.0) * life.blockSize;
+        if (size == 0) continue;
+        final center = life.block(i);
+        a.at(
+          center.dx,
+          center.dy,
+          math.pi * life.fall(i) * (i.isEven ? -2 : 2),
+          () {
+            canvas.scale(size);
+            a.box(-11, -11, 22, 23, 4, ink);
+            a.box(-11, -12, 22, 22, 4, [peach, teal, violet, gold][i]);
+            a.line(-6, -9, 4, -9, const Color(0x82ffffff), 1.6);
+            a.star(0, 0, 7, cream);
+          },
+        );
+      }
+    }
     a.oval(life.layout.teddy.dx, life.layout.lawn + 29, 32 * (1 - t), 6, shade);
     a.at(pos.dx, pos.dy, -.11 + .16 * t, () {
       canvas.scale(.5 + .045 * t);

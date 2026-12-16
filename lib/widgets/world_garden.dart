@@ -244,7 +244,7 @@ class _Garden extends HazeBody {
     final trunk = tone(0xff98604a, 0xff513860);
     final bark = tone(0xffc77c52, 0xff70507b);
     final base = y + 25;
-    final branch = l.swing.dy - math.min(110, y * .38);
+    final branch = l.swing.dy - l.rope;
     oval(.083 * w, base, .127 * w, 12, shade);
     final body = Path()
       ..moveTo(-14, base + 4)
@@ -267,18 +267,11 @@ class _Garden extends HazeBody {
       trunk,
       19,
     );
-    final p = l.swing;
-    for (final side in [-20, 20]) {
-      final x = p.dx + side;
-      line(x, branch - 15, x, p.dy, trunk, 4.7);
-      line(x, branch - 15, x, p.dy, cream, 2.5);
-      box(x - 4, p.dy - 10, 8, 10, 4, gold);
-    }
-    box(p.dx - 30, p.dy, 60, 10, 4, trunk);
-    box(p.dx - 30, p.dy - 2, 60, 8, 4, peach);
     final rand = math.Random(8);
     at(0, branch - 16, 0, () {
-      c.scale((w / 500).clamp(1, 1.65), (h / 525).clamp(1, 2.1));
+      final sx = (w / 500).clamp(1.0, 1.65);
+      final sy = (h / 525).clamp(1.0, 1.75);
+      c.scale(sx, sy);
       for (final (x, top, r) in [
         (5.0, -60.0, 81.0),
         (73.0, -45.0, 52.0),
@@ -302,10 +295,13 @@ class _Garden extends HazeBody {
         (127.0, -24.0),
         (59.0, -42.0),
       ]) {
-        dot(x, top, 7, const Color(0xffc94f55));
-        dot(x, top - 2, 6.5, peach);
-        dot(x - 2, top - 4, 2, cream);
-        oval(x + 3, top - 10, 5, 2.4, teal);
+        at(x, top, 0, () {
+          c.scale(1 / sx, 1 / sy);
+          dot(0, 0, 8, const Color(0xffc94f55));
+          dot(0, -2, 7.5, peach);
+          dot(-2, -4, 2, cream);
+          oval(3, -11, 5, 2.4, teal);
+        });
       }
     });
     tuft(.04 * w, base + 3, .95);
@@ -315,7 +311,11 @@ class _Garden extends HazeBody {
     for (int i = 0; i <= n; i++) {
       final t = i / n;
       final x = w * (.22 + .57 * t);
-      final top = branch - 33 + 48 * math.sin(math.pi * t);
+      final top =
+          branch -
+          33 +
+          48 * math.sin(math.pi * t) +
+          math.max(0.0, l.window.dy - branch + 12) * t;
       if (i == 0) {
         path.moveTo(x, top);
       } else {
@@ -348,7 +348,7 @@ class _Garden extends HazeBody {
     final tile = tone(0xffff8359, 0xffad5576);
     final trim = tone(0xffffc078, 0xffe79670);
     at(.782 * w, y + 30, 0, () {
-      c.scale(math.min(w / 543, 1.21));
+      c.scale(l.cottageScale);
       oval(0, 0, 114, 13, shade);
       box(24, -138, 28, 53, 6, timber);
       box(18, -142, 40, 11, 4, trim);
