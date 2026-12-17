@@ -4,9 +4,37 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haze_bot_app/models/haze_world.dart';
 
+import '../tool/render_episode.dart' show musicBreaks;
 import '../tool/shorts/episode.dart';
 
 void main() {
+  test('music breaks must fit the cut and are optional for older scripts', () {
+    expect(musicBreaks({}, 16), isEmpty);
+    expect(
+      musicBreaks({
+        'musicBreaks': [
+          [4.52, 5.7],
+        ],
+      }, 16),
+      isNotEmpty,
+    );
+    for (final invalid in [
+      [-1, 2],
+      [2, 2],
+      [4, 3],
+      [1, 17],
+      [1],
+      ['1', 2],
+    ]) {
+      expect(
+        () => musicBreaks({
+          'musicBreaks': [invalid],
+        }, 16),
+        throwsFormatException,
+      );
+    }
+  });
+
   test(
     'the Teddy cut has two languages, four live footsteps and 15 seconds',
     () {

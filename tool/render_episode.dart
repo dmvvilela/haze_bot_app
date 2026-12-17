@@ -121,6 +121,25 @@ String soundPath(String name) {
 
 const ff = ['-v', 'error', '-nostdin', '-y'];
 
+/// Briefly mute only the song. Keep its playhead moving underneath the
+/// action and ramp the edges at sample resolution so the cut doesn't click.
+String musicBreaks(Json episode, num duration) {
+  final breaks = StringBuffer();
+  for (final range in episode['musicBreaks'] ?? []) {
+    if (range case [
+      num start,
+      num end,
+    ] when start >= 0 && start < end && end <= duration) {
+      breaks.write(
+        ",aeval='val(ch)*(clip(($start-t)/0.08,0,1)+clip((t-$end)/0.15,0,1))':c=same",
+      );
+    } else {
+      throw FormatException('Expected [start, end] inside the episode: $range');
+    }
+  }
+  return breaks.toString();
+}
+
 /// Mix once. Both cuts share the music, robot hums and frame-locked effects.
 Future<void> mix(String dir, Json episode, Json track) async {
   final song = episode['night'] == true ? 'moon' : 'sun';
@@ -128,7 +147,7 @@ Future<void> mix(String dir, Json episode, Json track) async {
   final inputs = ['-stream_loop', '-1', '-i', 'assets/sounds/world/$song.ogg'];
   final music = level(episode['music'] ?? .44);
   final filters = [
-    '[0:a]aresample=48000,atrim=duration=$duration,volume=$music,'
+    '[0:a]aresample=48000,atrim=duration=$duration,volume=$music${musicBreaks(episode, duration)},'
         'afade=t=in:d=0.08,afade=t=out:st=${duration * .95}:d=${duration * .05}[song]',
   ];
   final stems = StringBuffer('[song]');
