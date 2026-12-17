@@ -111,7 +111,11 @@ Future<void> render(List<String> args) async {
 
 String soundPath(String name) {
   if (RegExp(r'^[a-z0-9_]+$').hasMatch(name)) {
-    for (final folder in ['assets/sounds/world', 'assets/voices/chat']) {
+    for (final folder in [
+      'assets/sounds/world',
+      'assets/voices/chat',
+      'tool/shorts/sounds',
+    ]) {
       final f = File('$folder/$name.wav');
       if (f.existsSync()) return f.path;
     }
