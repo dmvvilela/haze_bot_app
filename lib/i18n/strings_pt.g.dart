@@ -654,6 +654,7 @@ class _Translations$world$pt extends Translations$world$en {
 	@override String get teddyHint => 'Arraste o ursinho até o Haze, o balanço ou o Pingo';
 	@override String get swing => 'Colocar o ursinho no balanço';
 	@override String get nap => 'Tirar uma soneca com o Pingo';
+	@override String get fish => 'Pescar com o Haze';
 	@override String get shareTeddy => 'Dar o ursinho ao Pingo';
 	@override String get toss => 'Jogar a bola para o Pingo';
 	@override String get pingo => 'Brincar com o Pingo';
@@ -1346,6 +1347,7 @@ extension on TranslationsPt {
 			'world.teddyHint' => 'Arraste o ursinho até o Haze, o balanço ou o Pingo',
 			'world.swing' => 'Colocar o ursinho no balanço',
 			'world.nap' => 'Tirar uma soneca com o Pingo',
+			'world.fish' => 'Pescar com o Haze',
 			'world.shareTeddy' => 'Dar o ursinho ao Pingo',
 			'world.toss' => 'Jogar a bola para o Pingo',
 			'world.pingo' => 'Brincar com o Pingo',

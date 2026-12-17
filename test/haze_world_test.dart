@@ -173,6 +173,7 @@ void main() {
           (t.world.butterfly, WorldMoment.butterfly),
           (t.world.duck, WorldMoment.duck),
           (t.world.nap, WorldMoment.nap),
+          (t.world.fish, WorldMoment.fishing),
           (t.world.blocks, WorldMoment.blocks),
           (t.family.hug, WorldMoment.hug),
         ]) {

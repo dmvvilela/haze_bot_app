@@ -396,6 +396,12 @@ class _WorldScreenState extends State<WorldScreen>
                   () => _play(WorldMoment.fetch),
                 ),
                 target(
+                  l.lily,
+                  const Size(79, 64),
+                  t.world.fish,
+                  () => _play(WorldMoment.fishing),
+                ),
+                target(
                   l.duck,
                   const Size(84, 64),
                   t.world.duck,

@@ -28,6 +28,7 @@ class WorldLayout {
   Offset get dog => Offset(.787 * w, lawn + 6);
   Offset get flower => Offset(.275 * w, lawn + .58 * (h - lawn));
   Offset get duck => Offset(.788 * w, lawn + .63 * (h - lawn));
+  Offset get lily => duck + Offset(-.21 * w, .19 * (h - lawn));
   Offset get sun => Offset(w * .53, h * .182);
   Offset get swing => Offset(w * .17, hill + 16);
   double get rope => math.min(110, hill * .38);
@@ -51,6 +52,7 @@ enum WorldMoment {
   blocks,
   ride,
   chase,
+  fishing,
 }
 
 enum WorldCue { bounce, paw, wood, tumble, splash, wings, step }
@@ -130,6 +132,7 @@ class WorldLife {
         ? switch (choice) {
             WorldMoment.blocks => 7,
             WorldMoment.chase => 1.25,
+            WorldMoment.fishing => 6.7,
             _ => 2.7,
           }
         : 0;
@@ -137,7 +140,7 @@ class WorldLife {
       WorldMoment.watch => 6,
       WorldMoment.nap => 14,
       WorldMoment.blocks => 13,
-      WorldMoment.chase => 9,
+      WorldMoment.chase || WorldMoment.fishing => 9,
       WorldMoment.ride => 8,
       WorldMoment.hug || WorldMoment.butterfly => 7,
       _ => 5,
@@ -162,7 +165,7 @@ class WorldLife {
         WorldMoment.fetch || WorldMoment.chase => WorldCue.paw,
         WorldMoment.ride => WorldCue.wood,
         WorldMoment.blocks => WorldCue.wood,
-        WorldMoment.duck => WorldCue.splash,
+        WorldMoment.duck || WorldMoment.fishing => WorldCue.splash,
         WorldMoment.butterfly => WorldCue.wings,
         _ => null,
       };
@@ -323,6 +326,10 @@ class WorldLife {
         if (crossed(_achoo)) onCue!(WorldCue.wings, .83, 1.6);
       case WorldMoment.duck:
         if (crossed(.37)) onCue!(WorldCue.splash, 1, 1);
+      case WorldMoment.fishing:
+        if (crossed(_plop)) onCue!(WorldCue.splash, .59, 1.27);
+        if (crossed(_bite)) onCue!(WorldCue.splash, .78, .92);
+        if (crossed(_peek)) onCue!(WorldCue.bounce, .53, 1.56);
       case WorldMoment.ride:
         if (crossed(_arrival)) onCue!(WorldCue.wood, .6, 1.4);
       case WorldMoment.chase:
@@ -417,7 +424,8 @@ class WorldLife {
       6 * steps.abs() +
       13 * sneeze -
       7 * inhale -
-      5 * wiggle;
+      5 * wiggle +
+      6 * tug;
   double get tilt =>
       -.12 * hug +
       .13 * nap +
@@ -426,7 +434,8 @@ class WorldLife {
       .10 * landing -
       .18 * inhale +
       .29 * sneeze +
-      .10 * wiggle;
+      .10 * wiggle -
+      .19 * tug;
   double get splash => _pose(WorldMoment.duck, .85);
   double get wag => still
       ? 0
@@ -485,6 +494,7 @@ class WorldLife {
             WorldMoment.hug || WorldMoment.ride || WorldMoment.chase => bear,
             WorldMoment.nap => Offset(dogX - 30, layout.dog.dy),
             WorldMoment.duck => layout.duck,
+            WorldMoment.fishing => bobber,
             WorldMoment.blocks =>
               age < 4.3 || age >= 7.3
                   ? tower
@@ -507,6 +517,9 @@ class WorldLife {
     WorldMoment.chase when age < 4.55 => RobotExpression.confused,
     WorldMoment.hug || WorldMoment.chase => RobotExpression.love,
     WorldMoment.ride => RobotExpression.excited,
+    WorldMoment.fishing when age >= _peek => RobotExpression.excited,
+    WorldMoment.fishing when age >= 5.1 => RobotExpression.confused,
+    WorldMoment.fishing when age >= _bite - .4 => RobotExpression.surprised,
     WorldMoment.duck => RobotExpression.winking,
     WorldMoment.dance => RobotExpression.excited,
     WorldMoment.nap when age < 2.2 => RobotExpression.happy,

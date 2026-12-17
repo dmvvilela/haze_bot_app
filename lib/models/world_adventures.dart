@@ -95,3 +95,42 @@ extension WorldAdventures on WorldLife {
     )!;
   }
 }
+
+const _plop = 1.55;
+const _bite = 3.85;
+const _peek = 6.1;
+
+extension PondAdventure on WorldLife {
+  bool get fishing => moment == WorldMoment.fishing;
+  double get rod => _pose(WorldMoment.fishing, .69);
+  double get tug => fishing ? _ease(3.29, _bite) - _ease(_bite, 4.48) : 0;
+  double get _haul => _ease(_bite, 4.86);
+  double get boot => _ease(_bite, 4.27) * rod;
+  double get frog => _ease(_peek, _peek + .39) - _ease(7.8, 8.27);
+  double get ripple =>
+      age < _bite ? _ease(_plop, _plop + .68) : _ease(_bite, _bite + .77);
+  double get sway => still
+      ? 0
+      : .25 * math.sin((age - 4.8) * 5) * _haul * (1 - _ease(4.9, 6.95));
+  Offset get water =>
+      layout.duck + Offset(-.15 * layout.w, .04 * (layout.h - layout.lawn));
+  Offset get grip =>
+      feet + Offset(47 + 16 * rod, -32 - 14 * rod + 9 * tug - 9 * _haul * rod);
+  Offset get tip {
+    final angle = -1.29 + .73 * _ease(.5, 1.15) + .26 * tug - .63 * _haul;
+    return grip + Offset.fromDirection(angle, 111 * rod);
+  }
+
+  Offset get bobber {
+    final cast = _ease(.68, _plop);
+    final bob = Offset(0, 2.6 * math.sin(age * 6) + 7 * tug);
+    final float =
+        Offset.lerp(tip, water + bob, cast)! -
+        Offset(0, 43 * math.sin(cast * math.pi));
+    return Offset.lerp(
+      float,
+      tip + Offset(66 * math.sin(sway), 62) * rod,
+      _haul,
+    )!;
+  }
+}

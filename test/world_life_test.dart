@@ -276,6 +276,50 @@ void main() {
     expect(life.moment, WorldMoment.watch);
   });
 
+  test('a tug brings up a boot, then a frog peeks out, unless interrupted', () {
+    final sounds = <WorldCue>[];
+    final life = WorldLife(layout, onCue: (cue, _, _) => sounds.add(cue))
+      ..play(WorldMoment.fishing)
+      ..advance(1.7);
+    expect((life.bobber - life.water).distance, lessThan(3));
+    expect(life.boot, 0);
+    expect(sounds, [WorldCue.splash]);
+    life.advance(3.6);
+    expect(life.bobber.dy, lessThan(layout.lawn));
+    expect(life.boot, 1);
+    expect(life.frog, 0);
+    expect(life.expression, RobotExpression.confused);
+    life.advance(1.4);
+    expect(life.frog, 1);
+    expect(sounds, [WorldCue.splash, WorldCue.splash, WorldCue.bounce]);
+    life.play(WorldMoment.fishing);
+    life.advance(.8);
+    life.pickUpBear();
+    life.advance(60);
+    expect(sounds, hasLength(3));
+    expect(life.rod, 0);
+  });
+
+  test('the new choices each show a complete still picture', () {
+    final sounds = <WorldCue>[];
+    final life = WorldLife(
+      layout,
+      still: true,
+      onCue: (cue, _, _) => sounds.add(cue),
+    );
+    life.play(WorldMoment.ride);
+    expect(life.bear, layout.swing - const Offset(0, 29));
+    life.play(WorldMoment.chase);
+    expect((life.bear - layout.dog).distance, lessThan(80));
+    life.play(WorldMoment.nap);
+    expect(life.asleep, isTrue);
+    life.play(WorldMoment.fishing);
+    life.advance(120);
+    expect(life.frog, 1);
+    expect(sounds, [WorldCue.wood, WorldCue.paw, WorldCue.splash]);
+    expect(life.time, 0);
+  });
+
   test('the ambient sequence leaves space and respects never sleep', () {
     for (final awake in [true, false]) {
       final life = WorldLife(layout, neverSleep: awake);

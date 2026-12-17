@@ -11,6 +11,7 @@ import 'haze_body.dart';
 import 'haze_face.dart';
 import 'pingo_scene.dart';
 import 'teddy_art.dart';
+import 'world_fishing.dart';
 
 /// Everything here uses the same garden coordinates as the hit targets.
 /// The real face stays mounted as the head turns and the bear passes over it.
@@ -184,17 +185,19 @@ class _Movement extends CustomPainter {
               48 * catchIt -
               37 * life.wiggle,
         ),
-        right: life.building
-            ? life.hand
-            : Offset(
-                142 + 19 * dance + 19 * reach - 52 * hug,
-                144 -
-                    37 * dance +
-                    20 * life.bob +
-                    11 * reach -
-                    13 * step -
-                    36 * life.wiggle,
-              ),
+        right: switch (life.moment) {
+          WorldMoment.blocks => life.hand,
+          WorldMoment.fishing => life.grip - life.feet + const Offset(95, 176),
+          _ => Offset(
+            142 + 19 * dance + 19 * reach - 52 * hug,
+            144 -
+                37 * dance +
+                20 * life.bob +
+                11 * reach -
+                13 * step -
+                36 * life.wiggle,
+          ),
+        },
         leftTurn: .36 + .71 * dance + catchIt,
         rightTurn: -.36 - .71 * dance,
         liftLeft: math.max(0, life.bob + step) * 11,
@@ -315,6 +318,7 @@ class _Cuddle extends CustomPainter {
         });
       }
     }
+    if (life.fishing) a.fishing(life);
     if (life.asleep) _snooze(a);
     if (life.puff > 0 && life.puff < 1) _puff(a);
     final p = life.butterfly;
