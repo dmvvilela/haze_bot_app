@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,6 +9,7 @@ import '../aurea/haze_turn.dart';
 import '../cubits/robot_face_cubit.dart';
 import '../i18n/strings.g.dart';
 import '../models/haze_world.dart';
+import '../services/world_audio.dart';
 import 'world_friends.dart';
 import 'world_garden.dart';
 
@@ -91,6 +94,7 @@ class WorldScreen extends StatefulWidget {
 class _WorldScreenState extends State<WorldScreen>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final RobotFaceCubit _robot;
+  late final WorldAudio _audio;
   late final Ticker _ticker;
   Duration _last = Duration.zero;
   WorldLife? _life;
@@ -98,6 +102,15 @@ class _WorldScreenState extends State<WorldScreen>
   bool _background = false;
   bool? _previewNight;
   bool _night = _isNight();
+  bool? _visitMusic, _visitEffects;
+  bool get _allowMusic =>
+      _robot.state.config.soundEnabled &&
+      (!_robot.inKidsMode || _robot.state.config.worldMusic);
+  bool get _music =>
+      _allowMusic && (_visitMusic ?? _robot.state.config.worldMusic);
+  bool get _effects =>
+      _robot.canEnableDaySounds &&
+      (_visitEffects ?? _robot.state.config.playSounds);
 
   static bool _isNight() {
     final hour = DateTime.now().hour;
@@ -108,6 +121,8 @@ class _WorldScreenState extends State<WorldScreen>
   void initState() {
     super.initState();
     _robot = context.read<RobotFaceCubit>();
+    _audio = WorldAudio(_robot.voice);
+    widget.zoom.addStatusListener(_routeStatus);
     _ticker = createTicker(_frame);
     WidgetsBinding.instance.addObserver(this);
   }
@@ -120,7 +135,12 @@ class _WorldScreenState extends State<WorldScreen>
     final still =
         config.gentleMotion || MediaQuery.disableAnimationsOf(context);
     if (_life?.still != still) {
-      _life = WorldLife(layout, still: still, neverSleep: config.neverSleep);
+      _life = WorldLife(
+        layout,
+        still: still,
+        neverSleep: config.neverSleep,
+        onCue: _audio.cue,
+      );
     } else {
       _life!.resize(layout);
     }
@@ -138,6 +158,7 @@ class _WorldScreenState extends State<WorldScreen>
 
   void _sync() {
     if (_life!.still) _paused = false;
+    _syncAudio();
     if (_paused || _background || _life!.still) {
       _ticker.stop();
       _life!.release(Offset.zero);
@@ -148,32 +169,59 @@ class _WorldScreenState extends State<WorldScreen>
     }
   }
 
+  void _routeStatus(AnimationStatus status) {
+    if (status == AnimationStatus.reverse ||
+        status == AnimationStatus.dismissed) {
+      unawaited(_audio.dispose());
+    }
+  }
+
+  void _syncAudio() {
+    _audio.update(
+      music: _music,
+      night: _previewNight ?? _night,
+      effects: _effects,
+      paused: _paused || _background,
+    );
+  }
+
   void _frame(Duration elapsed) {
     final dt = elapsed - _last;
     if (dt.inMicroseconds < 32000) return;
-    if (elapsed.inMinutes != _last.inMinutes) _night = _isNight();
+    if (elapsed.inMinutes != _last.inMinutes) {
+      _night = _isNight();
+      _syncAudio();
+    }
     _last = elapsed;
     setState(() => _life!.advance(math.min(.1, dt.inMicroseconds / 1e6)));
   }
 
   @override
   void dispose() {
+    widget.zoom.removeStatusListener(_routeStatus);
+    unawaited(_audio.dispose());
     WidgetsBinding.instance.removeObserver(this);
     _ticker.dispose();
     super.dispose();
   }
 
   void _play(WorldMoment choice) {
+    _audio.cancelEffect();
+    setState(() => _life!.play(choice));
     final reaction = switch (choice) {
       WorldMoment.hug => HazeReaction.hug,
-      WorldMoment.butterfly => HazeReaction.curious,
-      _ => HazeReaction.playful,
+      WorldMoment.butterfly when !_life!.still => HazeReaction.curious,
+      WorldMoment.dance => HazeReaction.playful,
+      _ => null,
     };
-    setState(() => _life!.play(choice));
-    // Only a direct gesture can play a hum. The idle garden is silent.
+    if (reaction == null) {
+      unawaited(_robot.touch());
+      return;
+    }
     _robot.playDayReaction(
       reaction.label(_robot.state.config.language),
       reaction,
+      sessionSounds: _effects,
     );
   }
 
@@ -285,6 +333,7 @@ class _WorldScreenState extends State<WorldScreen>
                     setState(
                       () => _previewNight = night == _night ? !night : null,
                     );
+                    _syncAudio();
                   },
                 ),
                 target(
@@ -328,7 +377,6 @@ class _WorldScreenState extends State<WorldScreen>
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             IconButton.filled(
@@ -336,6 +384,42 @@ class _WorldScreenState extends State<WorldScreen>
               onPressed: close,
               icon: const Icon(Icons.arrow_back_rounded),
             ),
+            if (_allowMusic) ...[
+              const SizedBox(width: 8),
+              IconButton.filled(
+                tooltip: _music ? t.world.muteMusic : t.world.playMusic,
+                icon: Icon(
+                  _music ? Icons.music_note_rounded : Icons.music_off_rounded,
+                ),
+                onPressed: () {
+                  setState(() => _visitMusic = !_music);
+                  _syncAudio();
+                },
+              ),
+            ],
+            const Spacer(),
+            if (_robot.canEnableDaySounds) ...[
+              IconButton.filled(
+                tooltip: _effects ? t.world.muteEffects : t.world.playEffects,
+                icon: Icon(
+                  _effects ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+                ),
+                onPressed: () {
+                  setState(() => _visitEffects = !_effects);
+                  if (!_effects) {
+                    _robot.stopBoardSpeech();
+                  } else if (!frozen) {
+                    _robot.playDayReaction(
+                      t.world.playEffects,
+                      HazeReaction.welcome,
+                      sessionSounds: true,
+                    );
+                  }
+                  _syncAudio();
+                },
+              ),
+              if (!life.still) const SizedBox(width: 8),
+            ],
             if (!life.still)
               IconButton.filled(
                 tooltip: _paused ? t.world.resume : t.world.pause,
@@ -351,59 +435,70 @@ class _WorldScreenState extends State<WorldScreen>
         ),
       ),
     );
-    return Material(
-      type: MaterialType.transparency,
-      child: AnimatedBuilder(
-        animation: widget.zoom,
-        child: scene,
-        builder: (_, child) {
-          final progress = life.still
-              ? 1.0
-              : Curves.easeInOutCubic.transform(widget.zoom.value);
-          final source = widget.source;
-          final ratio =
-              math.min(
-                math.min(source.width * .94, 540) / 104,
-                math.min(source.height * .94, 640) / 74,
-              ) /
-              l.scale;
-          final pivot = l.face * l.scale;
-          final offset = (source.center - pivot) * (1 - progress);
-          return IgnorePointer(
-            ignoring: progress < 1,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Opacity(
-                  opacity: (progress * 3.5).clamp(0, 1),
-                  child: Transform.translate(
-                    offset: offset,
-                    child: Transform.scale(
-                      alignment: Alignment.topLeft,
-                      origin: pivot,
-                      scale: 1 + (ratio - 1) * (1 - progress),
-                      child: child,
-                    ),
-                  ),
-                ),
-                Opacity(
-                  opacity: ((progress - .75) * 4).clamp(0, 1),
-                  child: IconButtonTheme(
-                    data: IconButtonThemeData(
-                      style: IconButton.styleFrom(
-                        backgroundColor: const Color(0xb219314b),
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size.square(48),
-                        enableFeedback: false,
+    return BlocListener<RobotFaceCubit, RobotFaceState>(
+      listenWhen: (old, next) =>
+          old.config.soundEnabled != next.config.soundEnabled ||
+          old.config.worldMusic != next.config.worldMusic ||
+          old.config.playSounds != next.config.playSounds,
+      listener: (_, _) {
+        // Unrelated face changes must never undo a child's mute.
+        setState(() {});
+        _syncAudio();
+      },
+      child: Material(
+        type: MaterialType.transparency,
+        child: AnimatedBuilder(
+          animation: widget.zoom,
+          child: scene,
+          builder: (_, child) {
+            final progress = life.still
+                ? 1.0
+                : Curves.easeInOutCubic.transform(widget.zoom.value);
+            final source = widget.source;
+            final ratio =
+                math.min(
+                  math.min(source.width * .94, 540) / 104,
+                  math.min(source.height * .94, 640) / 74,
+                ) /
+                l.scale;
+            final pivot = l.face * l.scale;
+            final offset = (source.center - pivot) * (1 - progress);
+            return IgnorePointer(
+              ignoring: progress < 1,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Opacity(
+                    opacity: (progress * 3.5).clamp(0, 1),
+                    child: Transform.translate(
+                      offset: offset,
+                      child: Transform.scale(
+                        alignment: Alignment.topLeft,
+                        origin: pivot,
+                        scale: 1 + (ratio - 1) * (1 - progress),
+                        child: child,
                       ),
                     ),
-                    child: controls,
                   ),
-                ),
-              ],
-            ),
-          );
-        },
+                  Opacity(
+                    opacity: ((progress - .75) * 4).clamp(0, 1),
+                    child: IconButtonTheme(
+                      data: IconButtonThemeData(
+                        style: IconButton.styleFrom(
+                          backgroundColor: const Color(0xb219314b),
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size.square(48),
+                          enableFeedback: false,
+                        ),
+                      ),
+                      child: controls,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

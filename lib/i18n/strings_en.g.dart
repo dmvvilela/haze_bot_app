@@ -199,8 +199,8 @@ class Translations$family$en {
 	/// en: 'Soft play sounds'
 	String get soft => 'Soft play sounds';
 
-	/// en: 'Hums and spoken demos in My Day, plus soft notes for Teddy and stories.'
-	String get softHint => 'Hums and spoken demos in My Day, plus soft notes for Teddy and stories.';
+	/// en: 'Hums, My Day demos and gentle sounds for stories, Teddy and garden play.'
+	String get softHint => 'Hums, My Day demos and gentle sounds for stories, Teddy and garden play.';
 
 	/// en: 'Turn on Sound effects in Settings first.'
 	String get muted => 'Turn on Sound effects in Settings first.';
@@ -1472,6 +1472,24 @@ class Translations$world$en {
 
 	/// en: 'Build a tower with Pingo'
 	String get blocks => 'Build a tower with Pingo';
+
+	/// en: 'Garden music'
+	String get music => 'Garden music';
+
+	/// en: 'Play music in Haze’s World, with a quieter tune at night.'
+	String get musicHint => 'Play music in Haze’s World, with a quieter tune at night.';
+
+	/// en: 'Play garden music'
+	String get playMusic => 'Play garden music';
+
+	/// en: 'Mute garden music'
+	String get muteMusic => 'Mute garden music';
+
+	/// en: 'Turn on play sounds'
+	String get playEffects => 'Turn on play sounds';
+
+	/// en: 'Mute play sounds'
+	String get muteEffects => 'Mute play sounds';
 }
 
 // Path: lab.references
@@ -1786,7 +1804,7 @@ extension on Translations {
 			'family.sounds' => 'Sound effects',
 			'family.mainHint' => 'Chirps when you play with Haze',
 			'family.soft' => 'Soft play sounds',
-			'family.softHint' => 'Hums and spoken demos in My Day, plus soft notes for Teddy and stories.',
+			'family.softHint' => 'Hums, My Day demos and gentle sounds for stories, Teddy and garden play.',
 			'family.muted' => 'Turn on Sound effects in Settings first.',
 			'family.touch' => 'Gentle taps',
 			'family.touchHint' => 'Light touch feedback on this device',
@@ -2247,6 +2265,12 @@ extension on Translations {
 			'world.day' => 'Show daytime',
 			'world.night' => 'Show nighttime',
 			'world.blocks' => 'Build a tower with Pingo',
+			'world.music' => 'Garden music',
+			'world.musicHint' => 'Play music in Haze’s World, with a quieter tune at night.',
+			'world.playMusic' => 'Play garden music',
+			'world.muteMusic' => 'Mute garden music',
+			'world.playEffects' => 'Turn on play sounds',
+			'world.muteEffects' => 'Mute play sounds',
 			_ => null,
 		};
 	}

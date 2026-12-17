@@ -29,6 +29,13 @@ class FeedbackSettings extends StatelessWidget {
                   if (enabled) robot.sounds.cue(HazeSound.turn);
                 },
         ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(t.world.music),
+          subtitle: Text(config.soundEnabled ? t.world.musicHint : copy.muted),
+          value: config.soundEnabled && config.worldMusic,
+          onChanged: config.soundEnabled ? robot.setWorldMusic : null,
+        ),
         FutureBuilder<bool>(
           future: robot.supportsHaptics,
           builder: (context, snapshot) => snapshot.data == true

@@ -14,6 +14,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class _Voice extends RobotVoiceService {
   final hums = <String>[];
+  int audioLoads = 0;
+  @override
+  Future<bool> get playbackReady async {
+    audioLoads++;
+    return false;
+  }
+
   @override
   Future<void> playChatSample(String asset) async => hums.add(asset);
 }
@@ -159,6 +166,8 @@ void main() {
         expect(state.still, isTrue);
         expect(find.byTooltip(t.world.pause), findsNothing);
         expect(find.byTooltip(t.world.kids), findsOneWidget);
+        expect(find.byTooltip(t.world.playMusic), findsNothing);
+        expect(find.byTooltip(t.world.playEffects), findsNothing);
         for (final (label, moment) in [
           (t.world.pingo, WorldMoment.fetch),
           (t.world.butterfly, WorldMoment.butterfly),
@@ -185,6 +194,7 @@ void main() {
         await tester.pump(const Duration(minutes: 3));
         expect(state.time, 0);
         expect(voice.hums, isEmpty);
+        expect(voice.audioLoads, 0);
         await tester.binding.handlePopRoute();
         await tester.pump();
         expect(robot.inKidsMode, isTrue);
@@ -194,6 +204,68 @@ void main() {
       },
     );
   }
+
+  testWidgets('music and effects can be tried separately and reset on exit', (
+    tester,
+  ) async {
+    final voice = _Voice();
+    final robot = await setup(tester, const Size(320, 568), voice: voice);
+    await enter(tester);
+    Future<void> press(String tooltip) async {
+      await tester.tap(find.byTooltip(tooltip));
+      await tester.pump();
+    }
+
+    expect(voice.audioLoads, 0);
+    await press(t.world.playMusic);
+    expect(voice.audioLoads, 1);
+    await tester.tap(find.bySemanticsLabel(t.family.hug));
+    await tester.pump();
+    expect(voice.hums, isEmpty);
+    await press(t.world.playEffects);
+    expect(voice.hums, hasLength(1));
+    expect(find.byTooltip(t.world.muteMusic), findsOneWidget);
+    expect(robot.state.config.worldMusic, isFalse);
+    expect(robot.state.config.playSounds, isFalse);
+    await press(t.world.muteEffects);
+    await press(t.world.home);
+    await tester.pump(const Duration(seconds: 1));
+    await enter(tester);
+    expect(find.byTooltip(t.world.playMusic), findsOneWidget);
+    expect(find.byTooltip(t.world.playEffects), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    'the handoff can allow only music and master mute takes priority',
+    (tester) async {
+      final voice = _Voice();
+      final robot = await setup(
+        tester,
+        const Size(844, 390),
+        voice: voice,
+        kids: true,
+        gentle: true,
+      );
+      robot.setWorldMusic(true);
+      await enter(tester);
+      expect(voice.audioLoads, 1);
+      expect(find.byTooltip(t.world.muteMusic), findsOneWidget);
+      expect(find.byTooltip(t.world.playEffects), findsNothing);
+      await tester.tap(find.byTooltip(t.world.muteMusic));
+      await tester.pump();
+      expect(robot.state.config.worldMusic, isTrue);
+      robot.toggleSound();
+      await tester.pump();
+      await tester.pump();
+      expect(find.byTooltip(t.world.playMusic), findsNothing);
+      expect(find.byTooltip(t.world.muteMusic), findsNothing);
+      await tester.tap(find.bySemanticsLabel(t.family.hug));
+      await tester.pump();
+      expect(voice.hums, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 
   testWidgets('a running timer or an open chat keeps the home controls', (
     tester,

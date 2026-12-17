@@ -40,7 +40,7 @@ family:
   sounds: Sound effects
   mainHint: Chirps when you play with Haze
   soft: Soft play sounds
-  softHint: "Hums and spoken demos in My Day, plus soft notes for Teddy and stories."
+  softHint: "Hums, My Day demos and gentle sounds for stories, Teddy and garden play."
   muted: Turn on Sound effects in Settings first.
   touch: Gentle taps
   touchHint: Light touch feedback on this device
@@ -517,3 +517,9 @@ world:
   day: Show daytime
   night: Show nighttime
   blocks: Build a tower with Pingo
+  music: Garden music
+  musicHint: "Play music in Haze’s World, with a quieter tune at night."
+  playMusic: Play garden music
+  muteMusic: Mute garden music
+  playEffects: Turn on play sounds
+  muteEffects: Mute play sounds

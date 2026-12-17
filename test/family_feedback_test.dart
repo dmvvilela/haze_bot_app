@@ -25,6 +25,13 @@ void main() {
   test('older preferences keep the family cues opt-in', () {
     final config = RobotConfig.fromJson({'soundEnabled': true});
     expect(config.playSounds, isFalse);
+    expect(config.worldMusic, isFalse);
+    expect(
+      RobotConfig.fromJson(
+        config.copyWith(worldMusic: true).toJson(),
+      ).worldMusic,
+      isTrue,
+    );
     expect(config.touchFeedback, isFalse);
     expect(
       RobotConfig.fromJson(

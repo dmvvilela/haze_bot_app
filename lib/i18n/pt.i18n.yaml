@@ -40,7 +40,7 @@ family:
   sounds: Efeitos sonoros
   mainHint: Sons ao brincar com o Haze
   soft: Sons suaves
-  softHint: "Sons e demonstrações com voz no Meu dia e notinhas suaves nas histórias e com o Ursinho."
+  softHint: "Sons do Haze, exemplos falados no Meu dia e sons suaves nas histórias, com o Ursinho e no jardim."
   muted: Ative Efeitos sonoros nos ajustes primeiro.
   touch: Toques suaves
   touchHint: Vibração leve ao tocar neste aparelho
@@ -517,3 +517,9 @@ world:
   day: Mostrar o dia
   night: Mostrar a noite
   blocks: Montar uma torre com o Pingo
+  music: Música do jardim
+  musicHint: "Tocar música no Mundo do Haze, com uma melodia mais tranquila à noite."
+  playMusic: Tocar a música do jardim
+  muteMusic: Silenciar a música do jardim
+  playEffects: Ativar os sons das brincadeiras
+  muteEffects: Silenciar os sons das brincadeiras

@@ -694,6 +694,10 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
     emit(state.copyWith(config: state.config.copyWith(playSounds: enabled)));
   }
 
+  void setWorldMusic(bool enabled) {
+    emit(state.copyWith(config: state.config.copyWith(worldMusic: enabled)));
+  }
+
   void setTouchFeedback(bool enabled) {
     emit(state.copyWith(config: state.config.copyWith(touchFeedback: enabled)));
   }

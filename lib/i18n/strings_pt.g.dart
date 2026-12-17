@@ -126,7 +126,7 @@ class _Translations$family$pt extends Translations$family$en {
 	@override String get sounds => 'Efeitos sonoros';
 	@override String get mainHint => 'Sons ao brincar com o Haze';
 	@override String get soft => 'Sons suaves';
-	@override String get softHint => 'Sons e demonstrações com voz no Meu dia e notinhas suaves nas histórias e com o Ursinho.';
+	@override String get softHint => 'Sons do Haze, exemplos falados no Meu dia e sons suaves nas histórias, com o Ursinho e no jardim.';
 	@override String get muted => 'Ative Efeitos sonoros nos ajustes primeiro.';
 	@override String get touch => 'Toques suaves';
 	@override String get touchHint => 'Vibração leve ao tocar neste aparelho';
@@ -659,6 +659,12 @@ class _Translations$world$pt extends Translations$world$en {
 	@override String get day => 'Mostrar o dia';
 	@override String get night => 'Mostrar a noite';
 	@override String get blocks => 'Montar uma torre com o Pingo';
+	@override String get music => 'Música do jardim';
+	@override String get musicHint => 'Tocar música no Mundo do Haze, com uma melodia mais tranquila à noite.';
+	@override String get playMusic => 'Tocar a música do jardim';
+	@override String get muteMusic => 'Silenciar a música do jardim';
+	@override String get playEffects => 'Ativar os sons das brincadeiras';
+	@override String get muteEffects => 'Silenciar os sons das brincadeiras';
 }
 
 // Path: lab.references
@@ -880,7 +886,7 @@ extension on TranslationsPt {
 			'family.sounds' => 'Efeitos sonoros',
 			'family.mainHint' => 'Sons ao brincar com o Haze',
 			'family.soft' => 'Sons suaves',
-			'family.softHint' => 'Sons e demonstrações com voz no Meu dia e notinhas suaves nas histórias e com o Ursinho.',
+			'family.softHint' => 'Sons do Haze, exemplos falados no Meu dia e sons suaves nas histórias, com o Ursinho e no jardim.',
 			'family.muted' => 'Ative Efeitos sonoros nos ajustes primeiro.',
 			'family.touch' => 'Toques suaves',
 			'family.touchHint' => 'Vibração leve ao tocar neste aparelho',
@@ -1341,6 +1347,12 @@ extension on TranslationsPt {
 			'world.day' => 'Mostrar o dia',
 			'world.night' => 'Mostrar a noite',
 			'world.blocks' => 'Montar uma torre com o Pingo',
+			'world.music' => 'Música do jardim',
+			'world.musicHint' => 'Tocar música no Mundo do Haze, com uma melodia mais tranquila à noite.',
+			'world.playMusic' => 'Tocar a música do jardim',
+			'world.muteMusic' => 'Silenciar a música do jardim',
+			'world.playEffects' => 'Ativar os sons das brincadeiras',
+			'world.muteEffects' => 'Silenciar os sons das brincadeiras',
 			_ => null,
 		};
 	}
