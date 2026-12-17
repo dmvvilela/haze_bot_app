@@ -445,6 +445,8 @@ class WorldLife {
   double get dogX => switch (moment) {
     WorldMoment.chase => layout.dog.dx + (_meeting - 97 - layout.dog.dx) * _run,
     WorldMoment.nap => layout.dog.dx + (feet.dx + 8 - layout.dog.dx) * nap,
+    WorldMoment.fishing =>
+      layout.dog.dx + (570 - layout.w).clamp(0, 70) * .24 * rod,
     WorldMoment.blocks =>
       layout.dog.dx - (layout.paw - layout.feet.dx - 96) * approach,
     _ => layout.dog.dx,

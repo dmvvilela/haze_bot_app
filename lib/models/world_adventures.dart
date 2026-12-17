@@ -118,7 +118,11 @@ extension PondAdventure on WorldLife {
       feet + Offset(47 + 16 * rod, -32 - 14 * rod + 9 * tug - 9 * _haul * rod);
   Offset get tip {
     final angle = -1.29 + .73 * _ease(.5, 1.15) + .26 * tug - .63 * _haul;
-    return grip + Offset.fromDirection(angle, 111 * rod);
+    // Keep the line clear of Pingo's face in portrait. Cast higher when
+    // space is tight, keeping the length of the pole constant.
+    final space = (dogX - grip.dx - 80) / 111;
+    final limit = -math.acos(space.clamp(0.0, 1.0));
+    return grip + Offset.fromDirection(math.min(angle, limit), 111 * rod);
   }
 
   Offset get bobber {

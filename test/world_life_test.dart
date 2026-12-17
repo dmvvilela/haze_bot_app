@@ -12,6 +12,16 @@ void main() {
   ]) {
     final layout = WorldLayout(size);
 
+    test('the cast clears Pingo at $size', () {
+      final life = WorldLife(layout)..play(WorldMoment.fishing);
+      for (int i = 0; i < 150; i++) {
+        life.advance(1 / 30);
+        expect(life.tip.dx, lessThanOrEqualTo(life.dogX - 79.99));
+        expect(life.bobber.dx, lessThan(life.dogX - 70));
+        expect((life.tip - life.grip).distance, closeTo(111 * life.rod, .01));
+      }
+    });
+
     test('Pingo sends the ball back unprompted at $size', () {
       final life = WorldLife(layout)..advance(2.6);
       expect(life.moment, WorldMoment.fetch);
