@@ -38,15 +38,25 @@ class WorldLayout {
 
 enum WorldMoment { watch, fetch, butterfly, hug, dance, duck, nap, blocks }
 
+enum WorldCue { bounce, paw, wood, tumble, splash, wings, step }
+
+typedef CueListener = void Function(WorldCue cue, double gain, double rate);
+
 /// One visit. Time advances only on foreground frames. No progress, scores,
 /// care tasks or alerts to come back.
 class WorldLife {
-  WorldLife(this.layout, {this.still = false, this.neverSleep = false})
-    : ball = layout.start;
+  WorldLife(
+    this.layout, {
+    this.still = false,
+    this.neverSleep = false,
+    this.onCue,
+  }) : ball = layout.start;
 
   WorldLayout layout;
   final bool still;
   final bool neverSleep;
+  final CueListener? onCue;
+  bool _interactive = false;
   double time = 0;
   WorldMoment moment = WorldMoment.watch;
   double age = 0;
@@ -81,7 +91,8 @@ class WorldLife {
     ball = next.start;
   }
 
-  void play(WorldMoment choice) {
+  void play(WorldMoment choice, {bool automatic = false}) {
+    _interactive = !automatic;
     moment = choice;
     age = still ? (choice == WorldMoment.blocks ? 7 : 2.7) : 0;
     _next = switch (choice) {
@@ -105,6 +116,17 @@ class WorldLife {
         );
       }
     }
+    // In reduced motion, one sound describes the chosen still picture.
+    if (still && !held) {
+      final cue = switch (choice) {
+        WorldMoment.fetch => WorldCue.paw,
+        WorldMoment.blocks => WorldCue.wood,
+        WorldMoment.duck => WorldCue.splash,
+        WorldMoment.butterfly => WorldCue.wings,
+        _ => null,
+      };
+      if (cue != null) onCue?.call(cue, 1, 1);
+    }
   }
 
   void grab() {
@@ -124,6 +146,7 @@ class WorldLife {
     age = still ? 2.7 : 0;
     if (still) {
       ball = Offset(ball.dx, layout.floor);
+      onCue?.call(WorldCue.bounce, .6, 1);
     } else {
       velocity = Offset(speed.dx.clamp(-880, 880), speed.dy.clamp(-880, 880));
     }
@@ -145,6 +168,7 @@ class WorldLife {
     final to = ball + velocity * dt + Offset(0, gravity * dt * dt / 2);
     var dx = velocity.dx;
     var dy = velocity.dy + gravity * dt;
+    final impact = dy;
     if (to.dx < radius || to.dx > layout.w - radius) dx *= -.69;
     if (to.dy < radius) dy *= -.55;
     if (to.dy >= layout.floor) {
@@ -161,6 +185,10 @@ class WorldLife {
       _nudge = time;
       dx = (layout.start.dx - ball.dx) / .87;
       dy = -181;
+      if (_interactive) onCue?.call(WorldCue.paw, 1, 1);
+    } else if (_interactive && to.dy >= layout.floor && impact > 110) {
+      final strength = (impact / 560).clamp(.25, 1.0);
+      onCue?.call(WorldCue.bounce, strength, 1.16 - .24 * strength);
     }
     velocity = Offset(dx, dy);
   }
@@ -173,16 +201,51 @@ class WorldLife {
       time += dt;
       _bounce(dt);
       if (held) continue;
+      final previous = age;
       age += dt;
+      if (_interactive && onCue != null) _contact(previous);
       if (age < _next) continue;
       if (moment != WorldMoment.watch) {
-        play(WorldMoment.watch);
+        play(WorldMoment.watch, automatic: true);
       } else {
         final choice = _scenes[_index++ % _scenes.length];
         play(
           neverSleep && choice == WorldMoment.nap ? WorldMoment.hug : choice,
+          automatic: true,
         );
       }
+    }
+  }
+
+  // Crossings use the same foreground clock as the poses, so pauses, slow
+  // frames and interruptions can't leave delayed sound timers behind.
+  static const _spacing = .77;
+  static const _stackTime = .72;
+  static const _topple = 4.66;
+  void _contact(double previous) {
+    bool crossed(double at) => previous < at && age >= at;
+    switch (moment) {
+      case WorldMoment.blocks:
+        const notes = [1.0, 1.25, 1.5, 1.875];
+        for (int i = 0; i < notes.length; i++) {
+          if (crossed(i * _spacing + _stackTime)) {
+            onCue!(WorldCue.wood, .78, notes[i]);
+          }
+        }
+        if (crossed(_topple)) onCue!(WorldCue.tumble, 1, 1);
+      case WorldMoment.butterfly:
+        if (crossed(2.32)) onCue!(WorldCue.wings, .69, 1);
+      case WorldMoment.duck:
+        if (crossed(.37)) onCue!(WorldCue.splash, 1, 1);
+      case WorldMoment.dance:
+        // Each foot touches down as the bob changes sign.
+        for (int beat = 3; beat <= 8; beat++) {
+          if (crossed(beat * math.pi / 7)) {
+            onCue!(WorldCue.step, .55, beat.isEven ? 1 : 1.33);
+          }
+        }
+      default:
+        break;
     }
   }
 
@@ -229,8 +292,8 @@ class WorldLife {
           : 0);
   Offset get tower => layout.feet + const Offset(96, -10);
   double get blockSize => 1 - _ease(8.1, 8.9);
-  double stack(int i) => _ease(i * .77, i * .77 + .72);
-  double fall(int i) => _ease(4.12 + .062 * i, 4.66 + .17 * i);
+  double stack(int i) => _ease(i * _spacing, i * _spacing + _stackTime);
+  double fall(int i) => _ease(4.12 + .062 * i, _topple + .17 * i);
   Offset block(int i) {
     final lift = stack(i);
     final drop = fall(i);
@@ -247,11 +310,11 @@ class WorldLife {
   }
 
   Offset get hand {
-    final index = (age / .77).floor().clamp(0, 3);
+    final index = (age / _spacing).floor().clamp(0, 3);
     final lift = stack(index);
     final follow =
-        _ease(index * .77, index * .77 + .13) *
-        (1 - _ease(index * .77 + .55, index * .77 + .77));
+        _ease(index * _spacing, index * _spacing + .13) *
+        (1 - _ease(index * _spacing + .55, (index + 1) * _spacing));
     return Offset.lerp(
       const Offset(142, 144),
       block(index) - layout.feet + Offset(84, 176 + lift * 5),

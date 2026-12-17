@@ -44,7 +44,8 @@ class RobotVoiceService {
   // widget tests — and ask the OS for a recorder nobody may ever use.
   AudioRecorder? _recorder;
   bool _engineReady = false;
-  bool _engineUnavailable = false;
+  // The garden and voice share the native mixer, including the first request.
+  late final Future<bool> playbackReady = _ensureEngine();
   final _recordings = HybridVoicePack();
   int _clipCounter = 0;
 
@@ -68,14 +69,11 @@ class RobotVoiceService {
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
   Future<bool> _ensureEngine() async {
-    if (_engineReady) return true;
-    if (_engineUnavailable) return false;
     try {
       await SoLoud.instance.init();
       _engineReady = true;
       return true;
     } catch (e) {
-      _engineUnavailable = true;
       debugPrint('RobotVoice: SoLoud unavailable, using platform audio: $e');
       return false;
     }
@@ -274,7 +272,7 @@ class RobotVoiceService {
     try {
       await _stopPlayback();
       if (!current()) return true;
-      if (!await _ensureEngine()) return false;
+      if (!await playbackReady) return false;
       if (!current()) return true;
 
       final playbackBytes = preset == VoicePreset.robot

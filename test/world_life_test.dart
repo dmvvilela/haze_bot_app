@@ -60,6 +60,84 @@ void main() {
   }
 
   final layout = WorldLayout(const Size(390, 844));
+  test(
+    'watching stays silent, tapping lines up with the first block and the fall',
+    () {
+      final cues = <(WorldCue, double)>[];
+      final life = WorldLife(
+        layout,
+        onCue: (cue, _, rate) => cues.add((cue, rate)),
+      );
+      life.advance(180);
+      expect(cues, isEmpty);
+      life.play(WorldMoment.blocks);
+      life.advance(.71);
+      expect(cues, isEmpty);
+      life.advance(.02);
+      expect(cues, [(WorldCue.wood, 1.0)]);
+      life.advance(3.9);
+      expect(cues.map((c) => c.$2), [1, 1.25, 1.5, 1.875]);
+      life.advance(.05);
+      expect(cues.last.$1, WorldCue.tumble);
+      life.play(WorldMoment.duck);
+      life.advance(.39);
+      expect(cues.last.$1, WorldCue.splash);
+      life.play(WorldMoment.butterfly);
+      life.advance(1.2);
+      life.play(WorldMoment.hug);
+      life.advance(20);
+      expect(cues, hasLength(6));
+    },
+  );
+
+  test('a paw return and softer bounces follow real contact', () {
+    final events = <(WorldCue, double)>[];
+    final life = WorldLife(
+      layout,
+      onCue: (cue, gain, _) => events.add((cue, gain)),
+    );
+    life.play(WorldMoment.fetch);
+    life.advance(.3);
+    expect(events, isEmpty);
+    life.advance(2.5);
+    expect(events.first.$1, WorldCue.paw);
+    expect(events.last.$1, WorldCue.bounce);
+    expect(events.last.$2, lessThan(1));
+    events.clear();
+    life.grab();
+    life.drag(const Offset(0, -280));
+    life.advance(6);
+    expect(events, isEmpty);
+    life.release(Offset.zero);
+    life.advance(4);
+    expect(events.first.$2, greaterThan(events.last.$2));
+    expect(events.length, lessThanOrEqualTo(4));
+  });
+
+  test('a reduced motion choice has one cue and no delayed hits', () {
+    final events = <WorldCue>[];
+    final life = WorldLife(
+      layout,
+      still: true,
+      onCue: (cue, _, _) => events.add(cue),
+    );
+    for (final moment in [
+      WorldMoment.blocks,
+      WorldMoment.duck,
+      WorldMoment.butterfly,
+      WorldMoment.fetch,
+    ]) {
+      life.play(moment);
+      life.advance(16);
+    }
+    expect(events, [
+      WorldCue.wood,
+      WorldCue.splash,
+      WorldCue.wings,
+      WorldCue.paw,
+    ]);
+  });
+
   test('Pingo reaches the tower, knocks it down and wears the top block', () {
     final life = WorldLife(layout)
       ..play(WorldMoment.blocks)
