@@ -1449,6 +1449,15 @@ class Translations$world$en {
 	/// en: 'Resume the garden'
 	String get resume => 'Resume the garden';
 
+	/// en: 'Drag Teddy to Haze, the swing or Pingo'
+	String get teddyHint => 'Drag Teddy to Haze, the swing or Pingo';
+
+	/// en: 'Put Teddy on the swing'
+	String get swing => 'Put Teddy on the swing';
+
+	/// en: 'Give Teddy to Pingo'
+	String get shareTeddy => 'Give Teddy to Pingo';
+
 	/// en: 'Toss the ball to Pingo'
 	String get toss => 'Toss the ball to Pingo';
 
@@ -2257,6 +2266,9 @@ extension on Translations {
 			'world.kids' => 'Back to Kids mode',
 			'world.pause' => 'Pause the garden',
 			'world.resume' => 'Resume the garden',
+			'world.teddyHint' => 'Drag Teddy to Haze, the swing or Pingo',
+			'world.swing' => 'Put Teddy on the swing',
+			'world.shareTeddy' => 'Give Teddy to Pingo',
 			'world.toss' => 'Toss the ball to Pingo',
 			'world.pingo' => 'Play with Pingo',
 			'world.butterfly' => 'Follow the butterfly',

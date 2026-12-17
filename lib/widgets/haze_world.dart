@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../aurea/haze_turn.dart';
@@ -162,6 +164,7 @@ class _WorldScreenState extends State<WorldScreen>
     if (_paused || _background || _life!.still) {
       _ticker.stop();
       _life!.release(Offset.zero);
+      _life!.putDownBear(cancel: true);
       if (_paused || _background) _robot.stopBoardSpeech();
     } else if (!_ticker.isActive) {
       _last = Duration.zero;
@@ -206,8 +209,19 @@ class _WorldScreenState extends State<WorldScreen>
   }
 
   void _play(WorldMoment choice) {
+    if (_life!.carrying || _life!.held) return;
     _audio.cancelEffect();
     setState(() => _life!.play(choice));
+    _react(choice);
+  }
+
+  void _dropBear() {
+    if (!_life!.carrying) return;
+    setState(() => _life!.putDownBear());
+    if (_life!.moment != WorldMoment.watch) _react(_life!.moment);
+  }
+
+  void _react(WorldMoment choice) {
     final reaction = switch (choice) {
       WorldMoment.hug => HazeReaction.hug,
       WorldMoment.butterfly when !_life!.still => HazeReaction.curious,
@@ -239,6 +253,7 @@ class _WorldScreenState extends State<WorldScreen>
       String label,
       VoidCallback tap, {
       bool ball = false,
+      bool teddy = false,
     }) {
       final min = 48 / l.scale;
       return Positioned.fromRect(
@@ -250,20 +265,44 @@ class _WorldScreenState extends State<WorldScreen>
         child: Semantics(
           button: true,
           label: label,
+          hint: teddy ? t.world.teddyHint : null,
+          customSemanticsActions: teddy
+              ? {
+                  CustomSemanticsAction(label: t.world.swing): () =>
+                      _play(WorldMoment.ride),
+                  CustomSemanticsAction(label: t.world.shareTeddy): () =>
+                      _play(WorldMoment.chase),
+                }
+              : null,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: tap,
-            onPanStart: ball ? (_) => setState(life.grab) : null,
-            onPanUpdate: ball
-                ? (event) => setState(() => life.drag(event.delta))
+            dragStartBehavior: DragStartBehavior.down,
+            onPanStart: ball || teddy
+                ? (_) {
+                    if (life.held || life.carrying) return;
+                    _audio.cancelEffect();
+                    setState(teddy ? life.pickUpBear : life.grab);
+                  }
                 : null,
-            onPanEnd: ball
+            onPanUpdate: ball || teddy
+                ? (event) => setState(
+                    () => teddy
+                        ? life.moveBear(event.delta)
+                        : life.drag(event.delta),
+                  )
+                : null,
+            onPanEnd: teddy
+                ? (_) => _dropBear()
+                : ball
                 ? (event) => setState(
                     () =>
                         life.release(event.velocity.pixelsPerSecond / l.scale),
                   )
                 : null,
-            onPanCancel: ball
+            onPanCancel: teddy
+                ? () => setState(() => life.putDownBear(cancel: true))
+                : ball
                 ? () => setState(() => life.release(Offset.zero))
                 : null,
           ),
@@ -305,7 +344,14 @@ class _WorldScreenState extends State<WorldScreen>
                 ),
                 child: WorldBall(life),
               ),
-              target(l.face, const Size(135, 126), leave, close),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: life.carrying
+                      ? CustomPaint(painter: CarriedTeddy(life))
+                      : null,
+                ),
+              ),
+              target(life.face, const Size(135, 126), leave, close),
               if (!frozen) ...[
                 target(
                   l.window + const Offset(0, 29),
@@ -320,7 +366,7 @@ class _WorldScreenState extends State<WorldScreen>
                   () => _play(WorldMoment.dance),
                 ),
                 target(
-                  l.feet - const Offset(0, 12),
+                  life.feet - const Offset(0, 12),
                   const Size(94, 54),
                   t.world.dance,
                   () => _play(WorldMoment.dance),
@@ -335,12 +381,6 @@ class _WorldScreenState extends State<WorldScreen>
                     );
                     _syncAudio();
                   },
-                ),
-                target(
-                  life.bear,
-                  const Size(67, 80),
-                  t.family.hug,
-                  () => _play(WorldMoment.hug),
                 ),
                 target(
                   Offset(life.dogX, l.dog.dy - 38),
@@ -366,6 +406,13 @@ class _WorldScreenState extends State<WorldScreen>
                   t.world.toss,
                   () => _play(WorldMoment.fetch),
                   ball: true,
+                ),
+                target(
+                  life.bear,
+                  const Size(67, 80),
+                  t.family.hug,
+                  () => _play(WorldMoment.hug),
+                  teddy: true,
                 ),
               ],
             ],

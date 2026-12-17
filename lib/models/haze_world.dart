@@ -36,7 +36,18 @@ class WorldLayout {
   Offset get start => Offset(feet.dx + 64, floor);
 }
 
-enum WorldMoment { watch, fetch, butterfly, hug, dance, duck, nap, blocks }
+enum WorldMoment {
+  watch,
+  fetch,
+  butterfly,
+  hug,
+  dance,
+  duck,
+  nap,
+  blocks,
+  ride,
+  chase,
+}
 
 enum WorldCue { bounce, paw, wood, tumble, splash, wings, step }
 
@@ -76,29 +87,42 @@ class WorldLife {
     WorldMoment.hug,
     WorldMoment.duck,
     WorldMoment.dance,
-    WorldMoment.fetch,
+    WorldMoment.chase,
+    WorldMoment.ride,
     WorldMoment.nap,
   ];
 
   void resize(WorldLayout next) {
-    if (layout.size == next.size) {
+    if (layout.size == next.size && layout.scale == next.scale) {
       layout = next;
       return;
     }
     layout = next;
+    _carried = null;
+    _bearOrigin = null;
     held = false;
     velocity = Offset.zero;
     ball = next.start;
   }
 
   void play(WorldMoment choice, {bool automatic = false}) {
+    if (carrying) return;
+    _bearOrigin = bear;
+    _placed = false;
     _interactive = !automatic;
     moment = choice;
-    age = still ? (choice == WorldMoment.blocks ? 7 : 2.7) : 0;
+    age = still
+        ? switch (choice) {
+            WorldMoment.blocks => 7,
+            WorldMoment.chase => 1.25,
+            _ => 2.7,
+          }
+        : 0;
     _next = switch (choice) {
       WorldMoment.watch => 6,
       WorldMoment.nap => 14,
-      WorldMoment.blocks => 9,
+      WorldMoment.blocks || WorldMoment.chase => 9,
+      WorldMoment.ride => 8,
       WorldMoment.hug || WorldMoment.butterfly => 7,
       _ => 5,
     };
@@ -119,7 +143,8 @@ class WorldLife {
     // In reduced motion, one sound describes the chosen still picture.
     if (still && !held) {
       final cue = switch (choice) {
-        WorldMoment.fetch => WorldCue.paw,
+        WorldMoment.fetch || WorldMoment.chase => WorldCue.paw,
+        WorldMoment.ride => WorldCue.wood,
         WorldMoment.blocks => WorldCue.wood,
         WorldMoment.duck => WorldCue.splash,
         WorldMoment.butterfly => WorldCue.wings,
@@ -129,7 +154,54 @@ class WorldLife {
     }
   }
 
+  // Track the unbounded finger so reversing a drag beyond an edge does
+  // not move the bear away from the finger. Only the drawing is clamped.
+  Offset? _carried;
+  Offset? _bearOrigin;
+  bool _placed = false;
+  bool get carrying => _carried != null;
+
+  void pickUpBear() {
+    if (held || carrying) return;
+    final pos = bear;
+    play(WorldMoment.watch, automatic: true);
+    _carried = pos;
+  }
+
+  void moveBear(Offset delta) {
+    if (carrying) _carried = _carried! + delta;
+  }
+
+  WorldMoment get destination {
+    final p = bear;
+    if ((p - (seat - const Offset(0, 17))).distance < 61) {
+      return WorldMoment.ride;
+    }
+    if ((p - (layout.dog - const Offset(8, 37))).distance < 84) {
+      return WorldMoment.chase;
+    }
+    if (Rect.fromCenter(
+      center: layout.face,
+      width: 164,
+      height: 202,
+    ).contains(p)) {
+      return WorldMoment.hug;
+    }
+    return WorldMoment.watch;
+  }
+
+  void putDownBear({bool cancel = false}) {
+    if (!carrying) return;
+    final from = bear;
+    final to = cancel ? WorldMoment.watch : destination;
+    _carried = null;
+    play(to, automatic: to == WorldMoment.watch);
+    _bearOrigin = from;
+    _placed = true;
+  }
+
   void grab() {
+    if (carrying) return;
     held = true;
     velocity = Offset.zero;
     play(WorldMoment.fetch);
@@ -200,7 +272,7 @@ class WorldLife {
       seconds -= dt;
       time += dt;
       _bounce(dt);
-      if (held) continue;
+      if (held || carrying) continue;
       final previous = age;
       age += dt;
       if (_interactive && onCue != null) _contact(previous);
@@ -237,6 +309,13 @@ class WorldLife {
         if (crossed(2.32)) onCue!(WorldCue.wings, .69, 1);
       case WorldMoment.duck:
         if (crossed(.37)) onCue!(WorldCue.splash, 1, 1);
+      case WorldMoment.ride:
+        if (crossed(_arrival)) onCue!(WorldCue.wood, .6, 1.4);
+      case WorldMoment.chase:
+        if (crossed(_arrival)) onCue!(WorldCue.paw, .85, 1);
+        for (final step in [2.15, 2.48, 2.81, 3.14]) {
+          if (crossed(step)) onCue!(WorldCue.step, .53, 1.12);
+        }
       case WorldMoment.dance:
         // Each foot touches down as the bob changes sign.
         for (int beat = 3; beat <= 8; beat++) {
@@ -256,10 +335,56 @@ class WorldLife {
 
   double _pose(WorldMoment which, double reach) =>
       which == moment ? _ease(0, reach) * (1 - _ease(_next - reach, _next)) : 0;
-  double get hug => _pose(WorldMoment.hug, 1.3);
+  double get _arrival => _placed ? .42 : 1.25;
+  double get _settle => _ease(0, _arrival);
+  double get _return => _ease(_next - 1.25, _next);
+  double get hug => switch (moment) {
+    WorldMoment.hug => _settle * (1 - _return),
+    WorldMoment.chase => _handoff * (1 - _return),
+    _ => 0,
+  };
+  double get ride => _pose(WorldMoment.ride, 1.3);
+  bool get chasing => moment == WorldMoment.chase;
+  double get _handoff => _ease(4.35, 5.15);
+  // Pingo bounds left with Teddy, turns, then brings him back for a hug.
+  double get _run => _ease(1.45, 3.72) * (1 - _ease(5.35, 7.6));
+  double get trot =>
+      chasing && !still ? math.sin(age * 14) * math.sin(math.pi * _run) : 0;
+  double get dogLift =>
+      chasing ? 10 * trot.abs() - 18 * math.sin(math.pi * _run) : 0;
+  bool get facingRight => chasing && age >= 3.72 && age < 7.6;
+  double get dogWidth => !chasing
+      ? 1
+      : 1 -
+            .8 *
+                (_ease(3.54, 3.72) -
+                    _ease(3.72, 3.9) +
+                    _ease(7.42, 7.6) -
+                    _ease(7.6, 7.78));
+  double get steps => chasing && !still
+      ? math.sin((age - 2.15) * math.pi / .33) *
+            (_ease(1.7, 2.12) -
+                _ease(3.14, 3.65) +
+                _ease(5.15, 5.6) -
+                _ease(6.5, 7.15))
+      : 0;
+  double get _meeting => math.max(201, layout.feet.dx - 57);
+  Offset get feet => !chasing
+      ? layout.feet
+      : layout.feet +
+            Offset(
+              31 * (_ease(1.3, 2.25) - _ease(2.25, 3.65)) +
+                  (_meeting - layout.feet.dx) *
+                      (_ease(2.25, 3.65) - _ease(5.15, 7.15)),
+              0,
+            );
+  Offset get face => feet - const Offset(0, 83);
   double get nap => _pose(WorldMoment.nap, 1.9);
   double get dance => _pose(WorldMoment.dance, .65);
-  double get swing => .31 * dance * math.sin(age * 4);
+  double get swing => still
+      ? 0
+      : .31 * dance * math.sin(age * 4) +
+            .39 * ride * math.sin((age - _arrival) * 3.25);
   Offset get seat =>
       layout.swing +
       Offset(
@@ -267,29 +392,32 @@ class WorldLife {
         layout.rope * (math.cos(swing) - 1),
       );
   double get bob => math.sin(age * 7) * dance;
-  double get dip => 5 * nap + 2 * math.sin(time * 2) - 5 * bob.abs();
+  double get dip =>
+      5 * nap + 2 * math.sin(time * 2) - 5 * bob.abs() - 6 * steps.abs();
   double get tilt =>
       -.12 * hug +
       .13 * nap +
-      .13 * bob +
+      .13 * (bob + steps) +
       .09 * _pose(WorldMoment.fetch, .7) -
       .10 * landing;
   double get landing => _pose(WorldMoment.butterfly, 2.4);
   double get splash => _pose(WorldMoment.duck, .85);
   double get wag => still
       ? 0
-      : math.sin(time * 12) * (moment == WorldMoment.fetch ? .24 : .045);
+      : math.sin(time * 12) *
+            (moment == WorldMoment.fetch || chasing ? .24 : .045);
   bool get resting => moment == WorldMoment.nap || moment == WorldMoment.hug;
   // Four blocks, one curious nose. The star bounces straight onto Pingo.
   bool get building => moment == WorldMoment.blocks;
   double get bump => building ? _ease(3.7, 4.3) * (1 - _ease(4.3, 4.8)) : 0;
-  double get dogX =>
-      layout.dog.dx -
-      (building
-          ? (layout.paw - layout.feet.dx - 96) *
-                _ease(2.5, 4.25) *
-                (1 - _ease(5.45, 6.8))
-          : 0);
+  double get dogX => chasing
+      ? layout.dog.dx + (_meeting - 97 - layout.dog.dx) * _run
+      : layout.dog.dx -
+            (building
+                ? (layout.paw - layout.feet.dx - 96) *
+                      _ease(2.5, 4.25) *
+                      (1 - _ease(5.45, 6.8))
+                : 0);
   Offset get tower => layout.feet + const Offset(96, -10);
   double get blockSize => 1 - _ease(8.1, 8.9);
   double stack(int i) => _ease(i * _spacing, i * _spacing + _stackTime);
@@ -322,9 +450,41 @@ class WorldLife {
     )!;
   }
 
-  Offset get bear =>
-      Offset.lerp(layout.teddy, layout.feet + const Offset(-33, -39), hug)! -
-      Offset(0, 23 * math.sin(hug * math.pi));
+  Offset get bear {
+    final finger = _carried;
+    if (finger != null) {
+      return Offset(
+        finger.dx.clamp(33, layout.w - 33),
+        finger.dy.clamp(42, layout.h - 34),
+      );
+    }
+    final lawn = layout.teddy;
+    final origin = _bearOrigin ?? lawn;
+    final arms = feet + const Offset(-33, -39);
+    final target = switch (moment) {
+      WorldMoment.hug => arms,
+      WorldMoment.ride =>
+        seat + Offset(29 * math.sin(swing), -29 * math.cos(swing)),
+      WorldMoment.chase => Offset.lerp(
+        Offset(
+          dogX + 71 * dogWidth * (facingRight ? 1 : -1),
+          layout.dog.dy - 15 - dogLift,
+        ),
+        arms,
+        _handoff,
+      )!,
+      _ => lawn,
+    };
+    final enter = _settle;
+    final leave = _return;
+    if (origin == lawn && target == lawn) return lawn;
+    final arc =
+        (_placed ? 4 : 23) * math.sin(enter * math.pi) +
+        (target == lawn ? 0 : 23 * math.sin(leave * math.pi));
+    return Offset.lerp(Offset.lerp(origin, target, enter), lawn, leave)! -
+        Offset(0, arc);
+  }
+
   Offset get butterfly {
     final flutter = Offset(9 * math.sin(time * 1.5), 8 * math.cos(time * 2));
     final start = layout.flower + flutter - const Offset(0, 48);
@@ -337,16 +497,18 @@ class WorldLife {
   }
 
   Offset? get gaze {
-    final target = switch (moment) {
-      WorldMoment.fetch => ball,
-      WorldMoment.butterfly => butterfly,
-      WorldMoment.hug => bear,
-      WorldMoment.duck => layout.duck,
-      WorldMoment.blocks =>
-        age < 4.3 ? tower : Offset(dogX - 30, layout.dog.dy - 90),
-      _ => null,
-    };
-    return target == null ? null : (target - layout.face) / 105;
+    final target = carrying
+        ? bear
+        : switch (moment) {
+            WorldMoment.fetch => ball,
+            WorldMoment.butterfly => butterfly,
+            WorldMoment.hug || WorldMoment.ride || WorldMoment.chase => bear,
+            WorldMoment.duck => layout.duck,
+            WorldMoment.blocks =>
+              age < 4.3 ? tower : Offset(dogX - 30, layout.dog.dy - 90),
+            _ => null,
+          };
+    return target == null ? null : (target - face) / 105;
   }
 
   RobotExpression get expression => switch (moment) {
@@ -356,7 +518,11 @@ class WorldLife {
     WorldMoment.fetch when nudge > 0 => RobotExpression.surprised,
     WorldMoment.butterfly when landing > .95 =>
       age < 3.6 ? RobotExpression.surprised : RobotExpression.winking,
-    WorldMoment.hug => RobotExpression.love,
+    WorldMoment.chase when age < 1.95 => RobotExpression.surprised,
+    WorldMoment.chase when age < 3.5 => RobotExpression.angry,
+    WorldMoment.chase when age < 4.55 => RobotExpression.confused,
+    WorldMoment.hug || WorldMoment.chase => RobotExpression.love,
+    WorldMoment.ride => RobotExpression.excited,
     WorldMoment.duck => RobotExpression.winking,
     WorldMoment.dance => RobotExpression.excited,
     WorldMoment.nap => RobotExpression.sleepy,

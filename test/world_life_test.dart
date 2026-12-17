@@ -90,6 +90,68 @@ void main() {
     },
   );
 
+  test('Teddy waits for a drop, rides the swing, then Pingo returns him', () {
+    final sounds = <WorldCue>[];
+    final life = WorldLife(layout, onCue: (cue, _, _) => sounds.add(cue))
+      ..pickUpBear()
+      ..moveBear(layout.swing - layout.teddy)
+      ..advance(90);
+    expect(life.bear, layout.swing);
+    expect(life.gaze, isNotNull);
+    expect(sounds, isEmpty);
+    life.putDownBear();
+    expect(life.bear, layout.swing);
+    life.advance(2.7);
+    expect((life.bear - life.seat).distance, closeTo(29, .01));
+    expect(life.seat.dx, isNot(closeTo(layout.swing.dx, 1)));
+    expect(sounds, [WorldCue.wood]);
+    life.pickUpBear();
+    life.moveBear(layout.dog - life.bear);
+    life.putDownBear();
+    life.advance(3.1);
+    expect(life.dogX, lessThan(layout.feet.dx));
+    expect(life.bear.dx, lessThan(life.dogX));
+    expect(life.expression, RobotExpression.angry);
+    life.advance(3);
+    expect(life.hug, 1);
+    expect(life.bear.dx, closeTo(life.feet.dx - 33, .01));
+    expect(life.expression, RobotExpression.love);
+    life.advance(3.1);
+    expect(life.bear, layout.teddy);
+    expect(life.dogX, layout.dog.dx);
+    expect(sounds, [
+      WorldCue.wood,
+      WorldCue.paw,
+      ...List.filled(4, WorldCue.step),
+    ]);
+  });
+
+  test(
+    'a missed drop, cancellation or rotation stays quiet and releases Teddy',
+    () {
+      final sounds = <WorldCue>[];
+      final life = WorldLife(layout, onCue: (cue, _, _) => sounds.add(cue))
+        ..pickUpBear()
+        ..moveBear(const Offset(-10000, -10000));
+      expect(life.bear, const Offset(33, 42));
+      life.putDownBear();
+      life.advance(.6);
+      expect(life.bear, layout.teddy);
+      life.pickUpBear();
+      life.moveBear(layout.swing - life.bear);
+      life.putDownBear(cancel: true);
+      life.advance(1);
+      expect(life.bear, layout.teddy);
+      life.pickUpBear();
+      life.grab();
+      expect(life.held, isFalse);
+      life.resize(WorldLayout(const Size(844, 390)));
+      expect(life.carrying, isFalse);
+      expect(life.bear, life.layout.teddy);
+      expect(sounds, isEmpty);
+    },
+  );
+
   test('a paw return and softer bounces follow real contact', () {
     final events = <(WorldCue, double)>[];
     final life = WorldLife(

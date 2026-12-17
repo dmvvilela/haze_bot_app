@@ -651,6 +651,9 @@ class _Translations$world$pt extends Translations$world$en {
 	@override String get kids => 'Voltar ao modo infantil';
 	@override String get pause => 'Pausar o jardim';
 	@override String get resume => 'Continuar no jardim';
+	@override String get teddyHint => 'Arraste o ursinho até o Haze, o balanço ou o Pingo';
+	@override String get swing => 'Colocar o ursinho no balanço';
+	@override String get shareTeddy => 'Dar o ursinho ao Pingo';
 	@override String get toss => 'Jogar a bola para o Pingo';
 	@override String get pingo => 'Brincar com o Pingo';
 	@override String get butterfly => 'Seguir a borboleta';
@@ -1339,6 +1342,9 @@ extension on TranslationsPt {
 			'world.kids' => 'Voltar ao modo infantil',
 			'world.pause' => 'Pausar o jardim',
 			'world.resume' => 'Continuar no jardim',
+			'world.teddyHint' => 'Arraste o ursinho até o Haze, o balanço ou o Pingo',
+			'world.swing' => 'Colocar o ursinho no balanço',
+			'world.shareTeddy' => 'Dar o ursinho ao Pingo',
 			'world.toss' => 'Jogar a bola para o Pingo',
 			'world.pingo' => 'Brincar com o Pingo',
 			'world.butterfly' => 'Seguir a borboleta',

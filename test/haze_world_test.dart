@@ -205,6 +205,55 @@ void main() {
     );
   }
 
+  for (final (size, reduced) in [
+    (const Size(320, 568), false),
+    (const Size(1194, 834), false),
+    (const Size(834, 1194), true),
+  ]) {
+    testWidgets('Teddy follows the finger between friends at $size', (
+      tester,
+    ) async {
+      await setup(tester, size, kids: true, reduced: reduced);
+      await enter(tester);
+      final state = life(tester);
+      final l = state.layout;
+      final teddy = find.bySemanticsLabel(t.family.hug);
+      Future<TestGesture> carryTo(Offset destination) async {
+        final drag = await tester.startGesture(tester.getCenter(teddy));
+        await drag.moveTo(destination * l.scale);
+        await tester.pump();
+        expect(state.carrying, isTrue);
+        expect((state.bear - destination).distance, lessThan(.01));
+        return drag;
+      }
+
+      for (final (destination, choice) in [
+        (l.swing, WorldMoment.ride),
+        (l.dog - const Offset(0, 35), WorldMoment.chase),
+        (l.face, WorldMoment.hug),
+      ]) {
+        final drag = await carryTo(destination);
+        expect(state.destination, choice);
+        await drag.up();
+        await tester.pump();
+        expect(state.carrying, isFalse);
+        expect(state.moment, choice);
+        for (int i = 0; i < 10; i++) {
+          await tester.pump(const Duration(milliseconds: 90));
+        }
+      }
+      final drag = await carryTo(l.swing);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump();
+      expect(state.carrying, isFalse);
+      await drag.up();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(state.moment, WorldMoment.watch);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
   testWidgets('music and effects can be tried separately and reset on exit', (
     tester,
   ) async {

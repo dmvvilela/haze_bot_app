@@ -32,7 +32,7 @@ class WorldFriends extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = life.layout;
-    final face = l.face + Offset(0, life.dip - 4 * stride.abs());
+    final face = life.face + Offset(0, life.dip - 4 * stride.abs());
     return ExcludeSemantics(
       child: CustomPaint(
         painter: _Movement(life, night, stride),
@@ -57,11 +57,16 @@ class WorldFriends extends StatelessWidget {
             ),
             Positioned(
               left: life.dogX - (life.resting ? 546 : 524) * .49,
-              top: l.dog.dy - 294 * .49,
+              top: l.dog.dy - 294 * .49 - life.dogLift,
               width: 760 * .49,
               height: 345 * .49,
-              child: FittedBox(
-                child: SizedBox(width: 760, height: 345, child: _Puppy(life)),
+              child: Transform.scale(
+                alignment: Alignment((524 / 760) * 2 - 1, 0),
+                scaleX: life.dogWidth * (life.facingRight ? -1 : 1),
+                scaleY: 1,
+                child: FittedBox(
+                  child: SizedBox(width: 760, height: 345, child: _Puppy(life)),
+                ),
               ),
             ),
           ],
@@ -140,6 +145,7 @@ class _Movement extends CustomPainter {
     final l = life.layout;
     final t = life.time;
     final dance = life.dance;
+    final step = stride + life.steps;
     final hug = life.hug;
     final seat = life.seat;
     const wood = Color(0xff885040);
@@ -157,24 +163,24 @@ class _Movement extends CustomPainter {
     final reach = fetch
         ? (1 - (life.ball - l.feet).distance / 145).clamp(0.0, 1.0)
         : 0.0;
-    a.at(l.feet.dx - 95, l.feet.dy - 176, 0, () {
+    a.at(life.feet.dx - 95, life.feet.dy - 176, 0, () {
       a.robot(
         headTilt: life.tilt,
         headDip: life.dip - 4 * stride.abs(),
         left: Offset(
           48 - 18 * dance - 11 * hug,
-          144 - 37 * dance - 20 * life.bob + 5 * hug + 8 * stride,
+          144 - 37 * dance - 20 * life.bob + 5 * hug + 13 * step,
         ),
         right: life.building
             ? life.hand
             : Offset(
                 142 + 19 * dance + 19 * reach - 52 * hug,
-                144 - 37 * dance + 20 * life.bob + 11 * reach - 8 * stride,
+                144 - 37 * dance + 20 * life.bob + 11 * reach - 13 * step,
               ),
         leftTurn: .36 + .71 * dance,
         rightTurn: -.36 - .71 * dance,
-        liftLeft: math.max(0, life.bob + stride) * 11,
-        liftRight: math.max(0, -life.bob - stride) * 11,
+        liftLeft: math.max(0, life.bob + step) * 11,
+        liftRight: math.max(0, -life.bob - step) * 11,
       );
     });
     if (night) {
@@ -245,7 +251,6 @@ class _Cuddle extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final a = HazeBody(canvas);
     final t = life.hug;
-    final pos = life.bear;
     if (life.building) {
       for (var i = 0; i < 4; i++) {
         final size = math.min(life.stack(i) * 4, 1.0) * life.blockSize;
@@ -265,13 +270,25 @@ class _Cuddle extends CustomPainter {
         );
       }
     }
-    a.oval(life.layout.teddy.dx, life.layout.lawn + 29, 32 * (1 - t), 6, shade);
-    a.at(pos.dx, pos.dy, -.11 + .16 * t, () {
-      canvas.scale(.5 + .045 * t);
-      a.teddy(t);
-    });
+    if (!life.carrying) {
+      final pos = life.bear;
+      final ground = (1 - (pos - life.layout.teddy).distance / 74).clamp(
+        0.0,
+        1.0,
+      );
+      a.oval(pos.dx, life.layout.lawn + 29, 32 * ground, 6 * ground, shade);
+      a.at(
+        pos.dx,
+        pos.dy,
+        -.11 + .16 * t + life.swing * life.ride + .24 * life.trot,
+        () {
+          canvas.scale(.5 + .045 * t);
+          a.teddy(t);
+        },
+      );
+    }
     if (t > 0) {
-      final feet = life.layout.feet;
+      final feet = life.feet;
       for (final side in [-1.0, 1.0]) {
         a.at(feet.dx - 30 + 28 * side, feet.dy - 28, side * .82, () {
           canvas.scale(t);
@@ -301,4 +318,46 @@ class _Cuddle extends CustomPainter {
 
   @override
   bool shouldRepaint(_Cuddle oldDelegate) => true;
+}
+
+/// Keep Teddy over the ball and reveal the three places to play only while
+/// the child is dragging. A filled star confirms a drop without using color.
+class CarriedTeddy extends CustomPainter {
+  const CarriedTeddy(this.life);
+  final WorldLife life;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final a = HazeBody(canvas);
+    final l = life.layout;
+    final destination = life.destination;
+    for (final (choice, center, radius) in [
+      (WorldMoment.ride, life.seat - const Offset(0, 21), 45.0),
+      (WorldMoment.hug, life.face + const Offset(0, 20), 75.0),
+      (WorldMoment.chase, l.dog - const Offset(7, 36), 69.0),
+    ]) {
+      final selected = destination == choice;
+      final ring = Path()
+        ..addOval(Rect.fromCircle(center: center, radius: radius));
+      a.stroke(ring, shade, selected ? 7 : 4);
+      a.stroke(
+        ring,
+        selected ? cream : const Color(0xaaffffff),
+        selected ? 5 : 2,
+      );
+      if (selected) {
+        a.dot(center.dx, center.dy - radius, 14, cream);
+        a.star(center.dx, center.dy - radius, 11, gold);
+      }
+    }
+    final pos = life.bear;
+    a.oval(pos.dx, pos.dy + 35, 31, 6, shade);
+    a.at(pos.dx, pos.dy, -.07, () {
+      canvas.scale(.56);
+      a.teddy(0);
+    });
+  }
+
+  @override
+  bool shouldRepaint(CarriedTeddy oldDelegate) => true;
 }

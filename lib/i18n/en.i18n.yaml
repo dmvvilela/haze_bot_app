@@ -509,6 +509,9 @@ world:
   kids: Back to Kids mode
   pause: Pause the garden
   resume: Resume the garden
+  teddyHint: Drag Teddy to Haze, the swing or Pingo
+  swing: Put Teddy on the swing
+  shareTeddy: Give Teddy to Pingo
   toss: Toss the ball to Pingo
   pingo: Play with Pingo
   butterfly: Follow the butterfly
