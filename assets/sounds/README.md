@@ -52,3 +52,16 @@ Played through `SoundService` (`lib/services/sound_service.dart`) via the
   performance, not feedback).
 - **Adding one:** add a recipe to `tool/generate_sounds.py`, re-run it, add
   the name to the `HazeSound` enum. The asset name must match the enum name.
+
+## Haze’s World
+
+Run `python3 tool/generate_world_audio.py` to render the original score and
+foley with NumPy, SciPy and SoundFile. The two 24-bar Vorbis loops share
+a motif. Day uses plucked strings, a soft reed and brushed percussion in
+4/4 at 88 bpm. Night recasts it in 3/4 at 66 bpm with felt keys, a celesta
+and a warm sustained chord. Notes and room tails wrap around the loop.
+
+The mono WAVs are touch feedback. A weighted bounce and paw tap follow the
+ball, pitched wooden clicks follow the stack, and a rattle marks its fall.
+Water, wing and footstep sounds accompany the duck, butterfly and dance.
+Keep passive scenes free of effects, even with music enabled.

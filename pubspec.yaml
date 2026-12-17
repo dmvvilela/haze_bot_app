@@ -119,6 +119,7 @@ flutter:
     - assets/images/
     - assets/pingo/
     - assets/sounds/
+    - assets/sounds/world/
     - assets/voices/chat/
     - assets/voices/chat/en/
     - assets/voices/chat/pt/
