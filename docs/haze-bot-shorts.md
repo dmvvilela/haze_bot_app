@@ -26,6 +26,8 @@ The first five stories use the garden. The sixth is a follow-up for a future epi
 
 ### 02 · The great Teddy robbery / O grande roubo do ursinho
 
+[Render this episode](../tool/episodes/README.md) · [Edit the shot list](../tool/episodes/Haze-Bot-02-The-Great-Teddy-Robbery.json)
+
 **15 seconds · A tiny heist.** Drag Teddy from the swing to Pingo. Start with the getaway. Rewind once to show how he got there.
 
 | Time | Picture and sound | English | Português do Brasil |

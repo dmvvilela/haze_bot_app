@@ -1,0 +1,41 @@
+{
+  "music": 0.52,
+  "shots": [
+    { "action":"chase", "seconds":0.9, "from":2.03, "to":2.89, "follow":"dog", "camera":[-54,-93,290], "pan":[-40,-57,232], "contacts":false },
+    { "action":"chase", "seconds":0.6, "from":2.39, "hold":0.5, "pingo":false, "follow":"face", "camera":[0,-19,170], "contacts":false },
+
+    { "action":"ride", "seconds":1, "from":1.25, "to":2.21, "camera":[64,175,128] },
+    { "action":"ride", "seconds":1.5, "from":2.21, "carryTo":"pingo", "follow":"bear", "camera":[0,-34,224], "pan":[15,-32,256] },
+
+    { "action":"chase", "seconds":0.8, "from":1.25, "to":2.08, "follow":"dog", "camera":[-19,-50,185] },
+    { "action":"chase", "seconds":1.4, "from":2.09, "to":3.28, "pingo":false, "follow":"feet", "camera":[0,-54,173], "pan":[0,-47,150] },
+    { "action":"chase", "seconds":1.3, "from":3.29, "to":4.06, "camera":[140,279,280] },
+
+    { "action":"chase", "seconds":2.5, "from":4.06, "to":4.35, "camera":[143,263,286], "pan":[140,265,278], "dogShift":-19 },
+    { "action":"chase", "seconds":3, "from":4.35, "to":5.32, "follow":"face", "camera":[-61,-9,278], "pan":[-62,-6,278], "dogShift":-19 },
+    { "action":"chase", "seconds":2, "from":5.32, "hold":1.93, "follow":"face", "camera":[-62,-6,278], "dogShift":-19 }
+  ],
+  "titles": [
+    { "in":0.57, "out":1.5, "style":"shout", "en":"HEY!", "pt-BR":"EI!" },
+    { "in":1.5, "out":3.73, "style":"rewind", "en":"3 seconds earlier…", "pt-BR":"3 segundos antes…" },
+    { "in":7.67, "out":9.97, "style":"bubble", "y":0.229, "tail":-0.55, "en":"Delivery\nfor Haze.", "pt-BR":"Entrega\npro Haze." },
+    { "in":10.98, "out":12.5, "style":"say", "en":"Oh.", "pt-BR":"Ah." },
+    { "in":13, "out":15, "style":"stamp", "y":0.765, "en":"Delivered.", "pt-BR":"Entregue." },
+    { "in":13.32, "out":15, "style":"brand", "y":0.18 }
+  ],
+  "sounds": [
+    { "at":0.05, "clip":"paw", "gain":0.82, "rate":1.18 },
+    { "at":0.57, "clip":"curious_1", "gain":1.28, "rate":1.35 },
+    { "at":1.48, "clip":"step", "rate":1.86 },
+    { "at":1.57, "clip":"step", "rate":1.36 },
+    { "at":1.66, "clip":"step", "rate":0.95 },
+    { "at":1.75, "clip":"step", "rate":0.73 },
+    { "at":2.59, "clip":"wings", "rate":1.16, "gain":0.38 },
+    { "at":4, "clip":"paw", "gain":0.72 },
+    { "at":6.92, "clip":"bounce", "rate":1.42, "gain":0.6 },
+    { "at":7.7, "clip":"paw", "rate":1.22, "gain":0.79 },
+    { "at":11.02, "clip":"hug_1", "gain":1.59 },
+    { "at":12.99, "clip":"wood", "rate":0.72, "gain":0.63 },
+    { "at":14.59, "clip":"paw", "rate":1.28, "gain":0.67 }
+  ]
+}

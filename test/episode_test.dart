@@ -1,9 +1,51 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haze_bot_app/models/haze_world.dart';
 
 import '../tool/shorts/episode.dart';
 
 void main() {
+  test(
+    'the Teddy cut has two languages, four live footsteps and 15 seconds',
+    () {
+      final data = File(
+        'tool/episodes/Haze-Bot-02-The-Great-Teddy-Robbery.json',
+      ).readAsStringSync();
+      final episode = Episode(jsonDecode(data));
+      expect(episode.length, 15 * fps);
+      expect(episode.titles.last['style'], 'brand');
+      expect(episode.titles.last['out'], 15);
+      final steps = <int>[];
+      var offset = 0;
+      for (final shot in episode.shots) {
+        var recording = false;
+        var i = 0;
+        final life =
+            WorldLife(
+                garden,
+                onCue: (cue, _, _) {
+                  if (recording && shot.contacts && cue == WorldCue.step) {
+                    steps.add(offset + i);
+                  }
+                },
+              )
+              ..play(shot.moment)
+              ..advance(shot.start);
+        recording = true;
+        if (shot.carry != null) life.pickUpBear();
+        for (i = 1; i < shot.moving; i++) {
+          life.advance(shot.step);
+          if (!life.carrying) expect(life.moment, shot.moment);
+        }
+        offset += shot.length;
+      }
+      expect(steps, hasLength(4));
+      expect(steps, everyElement(inInclusiveRange(frames(4.8), frames(6.2))));
+    },
+  );
+
   const chase = {
     'action': 'chase',
     'seconds': 1.5,
