@@ -68,8 +68,10 @@ extension WorldAdventures on WorldLife {
     final placed =
         Offset.lerp(start, base, lift)! -
         Offset(0, math.sin(lift * math.pi) * 24);
+    // Pingo's crown is 72 units above his paws. Nest the bottom of the
+    // 23-unit block just inside the fur, including when his nose dips.
     final end = i == 3
-        ? Offset(dogX - 30 - 9 * bump, layout.dog.dy - 87 + 6 * bump)
+        ? Offset(dogX - 30 - 9 * bump, layout.dog.dy - 83 + 6 * bump)
         : tower + Offset(26.0 * i - 27, 6);
     final fallen =
         Offset.lerp(placed, end, drop)! -

@@ -222,6 +222,9 @@ void main() {
     life.advance(2.7);
     expect(life.dogX, layout.dog.dx);
     expect(life.block(3).dx, closeTo(layout.dog.dx - 30, .01));
+    // Head art starts near y=147 in the puppy SVG, paws at y=294.
+    final crown = layout.dog.dy - (294 - 147) * .49;
+    expect(life.block(3).dy + 12, inInclusiveRange(crown, crown + 2));
     expect(life.expression, RobotExpression.winking);
     life.advance(2.5);
     expect(life.dogX, lessThan(layout.dog.dx));
