@@ -45,6 +45,8 @@ The first five stories use the garden. The sixth is a follow-up for a future epi
 
 ### 03 · The architect / O arquiteto
 
+[Render this episode](../tool/episodes/README.md) · [Edit the shot list](../tool/episodes/Haze-Bot-03-The-Architect.json)
+
 **16 seconds · Two friends, two design briefs.** Tap the cottage. Let the four blocks make a tune that returns for the rebuild.
 
 | Time | Picture and sound | English | Português do Brasil |

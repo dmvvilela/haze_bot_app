@@ -7,6 +7,36 @@ import 'package:haze_bot_app/models/haze_world.dart';
 import '../tool/render_episode.dart' show musicBreaks;
 import '../tool/shorts/episode.dart';
 
+typedef Hit = ({int frame, WorldCue cue, double rate});
+
+List<Hit> contacts(Episode episode) {
+  final hits = <Hit>[];
+  var offset = 0;
+  for (final shot in episode.shots) {
+    var recording = false;
+    var i = 0;
+    final life =
+        WorldLife(
+            garden,
+            onCue: (cue, _, rate) {
+              if (recording && shot.contacts) {
+                hits.add((frame: offset + i, cue: cue, rate: rate));
+              }
+            },
+          )
+          ..play(shot.moment)
+          ..advance(shot.start);
+    recording = true;
+    if (shot.carry != null) life.pickUpBear();
+    for (i = 1; i < shot.moving; i++) {
+      life.advance(shot.step);
+      if (!life.carrying) expect(life.moment, shot.moment);
+    }
+    offset += shot.length;
+  }
+  return hits;
+}
+
 void main() {
   test('music breaks must fit the cut and are optional for older scripts', () {
     expect(musicBreaks({}, 16), isEmpty);
@@ -45,32 +75,40 @@ void main() {
       expect(episode.length, 15 * fps);
       expect(episode.titles.last['style'], 'brand');
       expect(episode.titles.last['out'], 15);
-      final steps = <int>[];
-      var offset = 0;
-      for (final shot in episode.shots) {
-        var recording = false;
-        var i = 0;
-        final life =
-            WorldLife(
-                garden,
-                onCue: (cue, _, _) {
-                  if (recording && shot.contacts && cue == WorldCue.step) {
-                    steps.add(offset + i);
-                  }
-                },
-              )
-              ..play(shot.moment)
-              ..advance(shot.start);
-        recording = true;
-        if (shot.carry != null) life.pickUpBear();
-        for (i = 1; i < shot.moving; i++) {
-          life.advance(shot.step);
-          if (!life.carrying) expect(life.moment, shot.moment);
-        }
-        offset += shot.length;
-      }
+      final steps = contacts(
+        episode,
+      ).where((hit) => hit.cue == WorldCue.step).map((hit) => hit.frame);
       expect(steps, hasLength(4));
       expect(steps, everyElement(inInclusiveRange(frames(4.8), frames(6.2))));
+    },
+  );
+
+  test(
+    'the Architect repeats the four notes with one tumble in the music break',
+    () {
+      final data =
+          jsonDecode(
+                File(
+                  'tool/episodes/Haze-Bot-03-The-Architect.json',
+                ).readAsStringSync(),
+              )
+              as Json;
+      final episode = Episode(data);
+      expect(episode.length, 16 * fps);
+      expect(episode.titles.last['out'], 16);
+      final hits = contacts(episode);
+      final notes = hits.where((hit) => hit.cue == WorldCue.wood).toList();
+      const tune = [1, 1.25, 1.5, 1.875];
+      expect(notes.map((hit) => hit.rate), [...tune, ...tune]);
+      expect(notes[3].frame, lessThan(frames(3.5)));
+      expect(notes[4].frame, greaterThan(frames(10)));
+      expect(notes.last.frame, inInclusiveRange(frames(12.4), frames(14)));
+      final tumble = hits.singleWhere((hit) => hit.cue == WorldCue.tumble);
+      final gap = data['musicBreaks'].single;
+      expect(
+        tumble.frame,
+        inInclusiveRange(frames(gap[0]), frames(gap[1]) - 1),
+      );
     },
   );
 

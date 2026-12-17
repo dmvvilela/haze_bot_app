@@ -2,7 +2,7 @@
 
 Render a vertical Haze Bot episode from a JSON shot list. The renderer uses the app's Flutter painters, face animation, Teddy gestures and contact sounds. It draws a clean stage once and uses FFmpeg to add the same score and a separate set of titles to each language. It runs locally without an emulator or a generation service.
 
-## Render The Great Teddy Robbery
+## Render an episode
 
 Run these commands from the app root. Use the project's Flutter and Dart SDKs and FFmpeg with libx264 and AAC. The default lettering uses Arial Rounded Bold on macOS. On another machine pass `--font=/path/to/rounded-bold.ttf` with support for Brazilian Portuguese.
 
@@ -10,9 +10,10 @@ Run these commands from the app root. Use the project's Flutter and Dart SDKs an
 flutter pub get
 dart run tool/render_episode.dart tool/episodes/Haze-Bot-02-The-Great-Teddy-Robbery.json --draft
 dart run tool/render_episode.dart tool/episodes/Haze-Bot-02-The-Great-Teddy-Robbery.json
+dart run tool/render_episode.dart tool/episodes/Haze-Bot-03-The-Architect.json
 ```
 
-Both commands write English and Brazilian Portuguese MP4s to `build/episodes/`. Use `--language=pt-BR` or `--language=en` for just one cut. Use `--out=directory` to change the destination. The draft is 360 × 640. Final videos are 1080 × 1920. Both use 30 fps and stereo audio at 48 kHz. Repeating the command replaces the matching outputs after the requested cuts finish encoding. Temporary PNGs live under the destination during the render.
+Each render writes English and Brazilian Portuguese MP4s to `build/episodes/`. Use `--language=pt-BR` or `--language=en` for just one cut. Use `--out=directory` to change the destination. The draft is 360 × 640. Final videos are 1080 × 1920. Both use 30 fps and stereo audio at 48 kHz. Repeating the command replaces the matching outputs after the requested cuts finish encoding. Temporary PNGs live under the destination during the render.
 
 ## Write an episode
 
@@ -56,4 +57,4 @@ Use absolute **episode seconds** for both lists. A title starts on `in` and disa
 
 Set `night` to true for the moon theme. Set `music` to a linear gain or zero for silence. Each entry in `sounds` needs `at` and the `clip` filename without the WAV extension from `assets/sounds/world` or `assets/voices/chat`. Optional `gain` changes volume and `rate` changes speed and pitch together. Let the stage handle sounds at actual contact, including the four footsteps. Use the extra cues for reactions and edits.
 
-To leave room for a sound effect or a silent beat, add `"musicBreaks": [[4.52, 5.7]]` at the top level. Each pair gives the start and end of silence in episode seconds. The music fades down over the preceding 80 ms and back up over the next 150 ms, keeping its place in the song. Voices and contact sounds continue.
+To leave room for a sound effect or a silent beat, add `"musicBreaks": [[4.44, 5.7]]` at the top level. Each pair gives the start and end of silence in episode seconds. The music fades down over the preceding 80 ms and back up over the next 150 ms, keeping its place in the song. Voices and contact sounds continue.
