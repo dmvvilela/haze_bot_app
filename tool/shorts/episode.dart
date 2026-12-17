@@ -70,6 +70,8 @@ class Shot {
       camera = _camera(data['camera']),
       pan = _camera(data['pan'] ?? data['camera']),
       carry = data['carryTo'] as String?,
+      dogShift = (data['dogShift'] as num? ?? 0).toDouble(),
+      pingo = data['pingo'] as bool? ?? true,
       contacts = data['contacts'] as bool? ?? true {
     if (start < 0 ||
         length < 1 ||
@@ -77,6 +79,9 @@ class Shot {
         hold >= length ||
         (end != null && end! <= start)) {
       throw FormatException('Invalid shot timing: $data');
+    }
+    if (!pingo && (follow == Focus.dog || carry == 'pingo')) {
+      throw const FormatException('Pingo is off camera in this shot');
     }
     if (carry != null && !['pingo', 'swing', 'haze', 'lawn'].contains(carry)) {
       throw FormatException('Invalid Teddy destination: $carry');
@@ -90,7 +95,8 @@ class Shot {
   final Focus follow;
   final Rect camera, pan;
   final String? carry;
-  final bool contacts;
+  final bool contacts, pingo;
+  final double dogShift;
 
   int get moving => length - hold;
   double get step =>

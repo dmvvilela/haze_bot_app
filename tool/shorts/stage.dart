@@ -19,6 +19,16 @@ import 'package:haze_bot_app/widgets/world_garden.dart';
 import 'episode.dart';
 import 'titles.dart';
 
+/// In a reaction close-up the puppy can run past the camera. Teddy
+/// follows him as usual, and Haze keeps looking in the direction he ran.
+class _Take extends WorldLife {
+  _Take(this.shot, {required super.onCue}) : super(garden);
+  final Shot shot;
+
+  @override
+  double get dogX => shot.pingo ? super.dogX + shot.dogShift : -200;
+}
+
 Widget _stage(WorldLife life, bool night, Rect view, int width) {
   final zoom = width / view.width;
   return Directionality(
@@ -109,8 +119,8 @@ void main() {
     var frame = 0;
     for (final (index, shot) in episode.shots.indexed) {
       var recording = false;
-      final life = WorldLife(
-        garden,
+      final life = _Take(
+        shot,
         onCue: (cue, gain, rate) {
           if (recording && shot.contacts) {
             sounds.add({

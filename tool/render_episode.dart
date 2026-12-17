@@ -149,7 +149,7 @@ Future<void> mix(String dir, Json episode, Json track) async {
   }
   filters.add(
     '${stems}amix=inputs=${filters.length}:duration=first:normalize=0,'
-    'alimiter=limit=0.9:level=0:latency=1[mix]',
+    'volume=1.85,alimiter=limit=0.83:level=0:latency=1[mix]',
   );
   await run('ffmpeg', [
     ...ff,
