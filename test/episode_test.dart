@@ -1,0 +1,84 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:haze_bot_app/models/haze_world.dart';
+
+import '../tool/shorts/episode.dart';
+
+void main() {
+  const chase = {
+    'action': 'chase',
+    'seconds': 1.5,
+    'from': 2,
+    'to': 3,
+    'hold': .5,
+    'camera': [0, 0, 245],
+    'follow': 'bear',
+  };
+
+  test('camera tracks Teddy across a cut and stays on the garden', () {
+    final shot = Shot(chase);
+    expect(shot.length, 45);
+    expect(shot.moving, 30);
+    expect(shot.start + (shot.moving - 1) * shot.step, closeTo(3, 1e-6));
+    final life = WorldLife(garden)
+      ..play(shot.moment)
+      ..advance(shot.start);
+    for (var i = 0; i < shot.moving; i++) {
+      final rect = shot.view(life, i / shot.moving);
+      expect(rect.width / rect.height, closeTo(9 / 16, 1e-6));
+      expect(rect.left, greaterThanOrEqualTo(0));
+      expect(rect.right, lessThanOrEqualTo(garden.w));
+      expect(rect.bottom, lessThanOrEqualTo(garden.h));
+      expect(rect.contains(life.bear), isTrue);
+      life.advance(shot.step);
+    }
+  });
+
+  test('the staged drag uses the same drop as a child playing', () {
+    final shot = Shot({
+      'action': 'ride',
+      'carryTo': 'pingo',
+      'seconds': 1,
+      'camera': [0, 0, 160],
+    });
+    final life = WorldLife(garden)
+      ..play(shot.moment)
+      ..advance(2.2)
+      ..pickUpBear();
+    final start = life.bear;
+    shot.moveTeddy(life, start, 0);
+    expect(life.bear, start);
+    shot.moveTeddy(life, start, .5);
+    expect(life.bear.dy, lessThan(Offset.lerp(start, garden.dog, .5)!.dy));
+    shot.moveTeddy(life, start, 1);
+    life.putDownBear();
+    expect(life.moment, WorldMoment.chase);
+  });
+
+  test(
+    'catch bad timing, framing and missing translations before rendering',
+    () {
+      for (final shot in [
+        {...chase, 'hold': 1.5},
+        {...chase, 'to': 1},
+        {
+          ...chase,
+          'camera': [100, 250, 400],
+        },
+      ]) {
+        expect(() => Shot(shot), throwsFormatException);
+      }
+      for (final title in [
+        {'in': .1, 'out': 1.5, 'en': 'Hey!'},
+        {'in': 1, 'out': 2, 'style': 'brand'},
+      ]) {
+        expect(
+          () => Episode({
+            'shots': [chase],
+            'titles': [title],
+          }),
+          throwsFormatException,
+        );
+      }
+    },
+  );
+}
