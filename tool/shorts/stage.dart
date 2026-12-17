@@ -29,7 +29,47 @@ class _Take extends WorldLife {
   double get dogX => shot.pingo ? super.dogX + shot.dogShift : -200;
 }
 
-Widget _stage(WorldLife life, bool night, Rect view, int width) {
+// What the butterfly thinks it sees. The light shrinks under the wings
+// before they touch the screen, leaving the regular garden face underneath.
+class _NoseButton extends CustomPainter {
+  _NoseButton(this.life);
+  final WorldLife life;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final nose = life.face + Offset(0, life.dip + 7);
+    final gap = (life.butterfly - nose).distance;
+    // Light back up halfway through the return flight, just after the wink.
+    final scale = life.puff == 0
+        ? ((gap - 9) / 10).clamp(0.0, 1.0)
+        : ((.56 - life.landing) * 10).clamp(0.0, 1.0);
+    if (scale == 0) return;
+    final phase = (life.age * 2) % 1;
+    canvas.save();
+    canvas.translate(nose.dx, nose.dy);
+    canvas.scale(scale);
+    canvas.drawCircle(
+      Offset.zero,
+      6 + 4 * phase,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = .9
+        ..color = const Color(0xffffd558).withValues(alpha: 1 - phase),
+    );
+    final paint = Paint()..color = const Color(0xffe88625);
+    canvas.drawCircle(const Offset(0, 1), 5.5, paint);
+    paint.color = const Color(0xffffd558);
+    canvas.drawCircle(Offset.zero, 5.5, paint);
+    paint.color = const Color(0xfffffbed);
+    canvas.drawCircle(const Offset(-1.8, -2), 1.65, paint);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_NoseButton oldDelegate) => true;
+}
+
+Widget _stage(_Take life, bool night, Rect view, int width) {
   final zoom = width / view.width;
   return Directionality(
     textDirection: TextDirection.ltr,
@@ -55,6 +95,7 @@ Widget _stage(WorldLife life, bool night, Rect view, int width) {
                   look: const HazeLook(),
                   night: night,
                 ),
+                if (life.shot.button) CustomPaint(painter: _NoseButton(life)),
                 Positioned.fromRect(
                   rect: Rect.fromCircle(
                     center: life.ball,

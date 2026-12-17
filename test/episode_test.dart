@@ -167,6 +167,7 @@ void main() {
     () {
       for (final shot in [
         {...chase, 'hold': 1.5},
+        {...chase, 'button': true},
         {...chase, 'to': 1},
         {
           ...chase,

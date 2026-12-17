@@ -49,6 +49,7 @@ The edit plays `shots` in order. Each starts a fresh take of an app action. Dura
 | `pan` | Optional final camera in the same coordinates. The camera eases between the two and stays inside the garden. |
 | `carryTo` | Lift Teddy at the chosen starting age and move him along an arc to pingo, haze, swing or lawn. Follow this shot with chase, hug, ride or watch to show what happens on release. |
 | `pingo`, `dogShift` | Use false for an isolated reaction without Pingo or give him a horizontal offset in garden units. |
+| `button` | In a butterfly shot, light up the spot between Haze's eyes. The light sinks away as the butterfly lands and comes back after the sneeze. |
 | `contacts` | Set false to silence automatic action effects during a replay. |
 
 ### Add the joke and the score
