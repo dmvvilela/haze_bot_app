@@ -20,9 +20,9 @@ def clock(seconds):
     return np.arange(round(seconds * RATE)) / RATE
 
 
-def noise(t, lo, hi):
+def noise(t, lo, hi, *, source=rng):
     band = butter(2, [lo, hi], fs=RATE, btype="band", output="sos")
-    x = sosfilt(band, rng.standard_normal(len(t)))
+    x = sosfilt(band, source.standard_normal(len(t)))
     return x / np.std(x)
 
 
@@ -189,19 +189,42 @@ def swoop(duration, a, b, decay=4, grit=0):
     return x * fade(t, .005, duration * .37) * np.exp(-t * decay / duration)
 
 
+def puppy_huff():
+    # A separate seed keeps the other garden sounds identical.
+    breath = np.random.default_rng(26)
+    t = clock(.275)
+    pitch = np.interp(t, [0, .032, .052, .068, .10, .13, .15, .20],
+                      [680, 718, 673, 612, 598, 524, 394, 362])
+    flutter = sosfilt(butter(2, 205, fs=RATE, output="sos"), breath.standard_normal(len(t)))
+    p = TAU * np.cumsum(pitch + 125 * flutter) / RATE
+
+    # Open briefly into a bright vowel, then let the breath outlast the note.
+    vowel = np.exp(-((t - .08) / .023) ** 2)
+    voice = np.sin(p) + .17 * np.sin(3 * p)
+    voice += vowel * (1.1 * np.sin(2 * p) + .92 * np.sin(3 * p)
+                      + .69 * np.sin(4 * p) + .2 * np.sin(5 * p))
+    voice *= np.interp(t, [.014, .026, .04, .08, .122, .134, .15, .17],
+                       [0, .07, .295, .14, .34, .305, .053, 0])
+    air = noise(t, 430, 3500, source=breath)
+    air *= .012 + .034 * vowel + .029 * np.exp(-((t - .161) / .034) ** 2)
+    return (.89 * voice + air) * fade(t, .025, .125)
+
+
 def effects():
-    def cue(name, *layers):
+    def cue(name, *layers, peak=.58):
         result = np.zeros(max(round(at * RATE) + len(x) for at, x, _ in layers))
         for at, x, gain in layers:
             start = round(at * RATE)
             result[start : start + len(x)] += x * gain
-        result *= .58 / abs(result).max()
+        result *= peak / abs(result).max()
         sf.write(OUT / f"{name}.wav", result, RATE, subtype="PCM_16")
 
     cue("bounce", (0, swoop(.235, 253, 104, grit=.065), 1),
         (.006, swoop(.12, 478, 312, grit=.18), .25))
+    # Keep the tap first. Lower the peak to match the original tap's loudness.
     cue("paw", (0, swoop(.21, 298, 156, grit=.18), 1),
-        (.062, swoop(.25, 422, 631, grit=.04), .44))
+        (.062, swoop(.25, 422, 631, grit=.04), .44),
+        (.037, puppy_huff(), 1), peak=.465)
     cue("wood", (0, swoop(.11, 306, 213, grit=.35), .67),
         (.005, instrument("tine", 74, .34), .82))
     cue("tumble", *[(at, swoop(.16, f * 1.4, f, grit=.18), gain)
