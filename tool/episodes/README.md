@@ -11,6 +11,7 @@ flutter pub get
 dart run tool/render_episode.dart tool/episodes/Haze-Bot-02-The-Great-Teddy-Robbery.json --draft
 dart run tool/render_episode.dart tool/episodes/Haze-Bot-02-The-Great-Teddy-Robbery.json
 dart run tool/render_episode.dart tool/episodes/Haze-Bot-03-The-Architect.json
+dart run tool/render_episode.dart tool/episodes/Haze-Bot-04-What-Does-This-Button-Do.json
 ```
 
 Each render writes English and Brazilian Portuguese MP4s to `build/episodes/`. Use `--language=pt-BR` or `--language=en` for just one cut. Use `--out=directory` to change the destination. The draft is 360 × 640. Final videos are 1080 × 1920. Both use 30 fps and stereo audio at 48 kHz. Repeating the command replaces the matching outputs after the requested cuts finish encoding. Temporary PNGs live under the destination during the render.

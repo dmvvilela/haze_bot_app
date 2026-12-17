@@ -64,11 +64,13 @@ The first five stories use the garden. The sixth is a follow-up for a future epi
 
 ### 04 · What does this button do? / Pra que serve esse botão?
 
+[Render this episode](../tool/episodes/README.md) · [Edit the shot list](../tool/episodes/Haze-Bot-04-What-Does-This-Button-Do.json)
+
 **10 seconds · The butterfly gets the dialogue.** Tap the butterfly. Play the landing twice, once from each character’s point of view.
 
 | Time | Picture and sound | English | Português do Brasil |
 | --- | --- | --- | --- |
-| 0–2 | A butterfly hovers over the middle of Haze’s face. A small curious chirp. | A button! | Um botão! |
+| 0–2 | A butterfly spots a little golden light between Haze’s eyes. A small curious chirp. | A button! | Um botão! |
 | 2–4 | Cut wide to Haze reaching to catch it. It lands between his eyes. | | |
 | 4–5.5 | Zoom in. Haze draws one long, shaky electronic breath. | What does it do? | Pra que serve? |
 | 5.5–7 | A soft sneeze blows the butterfly up past his antenna. No jump in volume. | | |

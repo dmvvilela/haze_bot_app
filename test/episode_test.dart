@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haze_bot_app/models/haze_world.dart';
 
-import '../tool/render_episode.dart' show musicBreaks;
+import '../tool/render_episode.dart' show musicBreaks, soundPath;
 import '../tool/shorts/episode.dart';
 
 typedef Hit = ({int frame, WorldCue cue, double rate});
@@ -109,6 +109,42 @@ void main() {
         tumble.frame,
         inInclusiveRange(frames(gap[0]), frames(gap[1]) - 1),
       );
+    },
+  );
+
+  test(
+    'the butterfly lands once and launches on the sneeze, even with replays',
+    () {
+      final data =
+          jsonDecode(
+                File(
+                  'tool/episodes/Haze-Bot-04-What-Does-This-Button-Do.json',
+                ).readAsStringSync(),
+              )
+              as Json;
+      final episode = Episode(data);
+      expect(episode.length, 10 * fps);
+      expect(episode.titles.last['out'], 10);
+      for (final cue in episode.sounds) {
+        expect(File(soundPath(cue['clip'])).existsSync(), isTrue);
+      }
+      final sneeze = episode.sounds.singleWhere(
+        (cue) => cue['clip'] == 'sneeze',
+      );
+      final wings = contacts(episode).where((hit) => hit.cue == WorldCue.wings);
+      expect(wings, hasLength(2));
+      expect(wings.first.frame, inInclusiveRange(frames(3.5), frames(3.7)));
+      expect(wings.last.frame, frames(sneeze['at']));
+
+      // The last frame cuts just before the butterfly touches down again.
+      final replay = episode.shots.last;
+      final life = WorldLife(garden)
+        ..play(replay.moment)
+        ..advance(replay.start + (replay.moving - 1) * replay.step);
+      expect(replay.button, isTrue);
+      expect(life.landing, lessThan(1));
+      life.advance(1 / fps);
+      expect(life.landing, 1);
     },
   );
 

@@ -1,0 +1,26 @@
+{
+  "music": 0.48,
+  "musicBreaks": [[4.49, 6.16]],
+  "shots": [
+    { "action":"butterfly", "seconds":2, "from":1.73, "to":2.02, "button":true, "follow":"butterfly", "camera":[28,-12,129], "pan":[11,-7,108], "contacts":false },
+    { "action":"butterfly", "seconds":2, "from":0.52, "to":2.78, "button":true, "follow":"face", "camera":[-30,-3,259], "pan":[0,-5,181] },
+    { "action":"butterfly", "seconds":1.333, "from":2.81, "to":3.6, "follow":"face", "camera":[0,-16,135], "pan":[0,-12,111] },
+    { "action":"butterfly", "seconds":1.667, "from":3.62, "to":4.94, "pingo":false, "follow":"face", "camera":[0,-12,122], "pan":[37,-38,241] },
+    { "action":"butterfly", "seconds":1.5, "from":4.96, "to":5.82, "button":true, "follow":"face", "camera":[-14,-62,210], "pan":[-52,-57,254] },
+    { "action":"butterfly", "seconds":1.5, "from":1.05, "to":2.366667, "button":true, "follow":"butterfly", "camera":[55,-77,248], "pan":[0,-21,121], "contacts":false }
+  ],
+  "titles": [
+    { "in":0.16, "out":2, "style":"bubble", "y":0.166, "tail":-0.3, "en":"A button!", "pt-BR":"Um botão!" },
+    { "in":4, "out":5.33, "style":"bubble", "y":0.151, "tail":-0.26, "en":"What does\nit do?", "pt-BR":"Pra que\nserve?" },
+    { "in":7.24, "out":10, "style":"bubble", "y":0.266, "tail":-0.82, "en":"Again.", "pt-BR":"De novo." },
+    { "in":7.76, "out":10, "style":"brand", "y":0.116 }
+  ],
+  "sounds": [
+    { "at":0.19, "clip":"curious_5", "gain":1.24, "rate":1.61 },
+    { "at":2.42, "clip":"curious_1", "gain":1.16, "rate":1.02 },
+    { "at":3.6, "clip":"bounce", "gain":0.39, "rate":1.55 },
+    { "at":4.14, "clip":"inhale", "gain":0.99 },
+    { "at":5.5, "clip":"sneeze", "gain":1.02 },
+    { "at":7.32, "clip":"playful_4", "gain":1.28, "rate":1.55 }
+  ]
+}
