@@ -14,12 +14,13 @@ to keep the screen on for this session, then tap **Start Kids mode**.
 The awake setting applies while Haze is in the foreground and ends when
 you leave Kids mode. Turning it off lets the device use its normal timeout.
 
-The child can open **My day**, **Board**, **Stories with Haze** or **Teddy**.
+The child can open **My day**, **Board**, **Stories with Haze**, **Teddy**
+or **Haze’s World**.
 They can still use their personal cards, ask for help and finish steps.
 The card and routine editors, family notes, scoring, chat and store stay
 out of this menu. Haze skips timer chimes during the handoff.
 
-Hold the lock button on the four-picture menu and answer the adult question to return to Haze.
+Hold the lock button on the Kids mode menu and answer the adult question to return to Haze.
 The question helps prevent accidental exits. It cannot verify age. For device-level
 restrictions, set up [Guided Access](https://support.apple.com/en-ie/111795)
 and start it while Haze is open. Restarting Haze starts a regular session.
@@ -37,6 +38,31 @@ The preferences carry over to later sessions. Soft sounds follow the main
 sound effects setting. Touch feedback is independent and only appears
 on supported hardware. The board only speaks when the child asks.
 The toggle for gentle taps stays hidden on [iPads without haptic hardware](https://developer.apple.com/documentation/corehaptics/preparing-your-app-to-play-haptics).
+
+### Little adventures in Haze’s World
+
+Tap the landscape icon beside Haze on Home or in Kids mode. Pingo starts
+with a game of fetch. The garden then shuffles the scenes with quiet time
+between them. Watching is enough. Haze settles after each surprise, even if
+the child never touches the screen.
+
+- Tap Teddy for a hug. Drag him to Haze, the swing or Pingo. A star marks
+  the selected spot. Pingo runs off with Teddy, then brings him back to Haze.
+  The swing and Pingo are also available as screen reader actions on Teddy.
+- Tap the butterfly to see it land on Haze’s nose. Watch for the sneeze.
+- Tap the cottage to stack blocks. When the tower tumbles, Haze and Pingo
+  rebuild it together.
+- Tap the pink water lily to fish for a rain boot. Wait for the frog.
+  The duck still splashes when tapped.
+- Tap the doghouse for a nap on Haze’s feet. Turning on **Never sleep**
+  skips the nap and hides that action.
+
+Any new choice can interrupt a scene. Use Pause to freeze the garden or
+tap the back arrow to return to the same menu. Gentle motion and the
+device’s reduced motion setting show a still pose for each choice. Teddy
+still follows the child’s finger. Background scenes never trigger play
+sounds. Music and play sounds have separate controls. In Kids mode only
+the sounds enabled by the adult are available.
 
 ## Try My Day
 

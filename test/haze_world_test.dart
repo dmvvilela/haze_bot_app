@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -255,6 +256,28 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
   }
+
+  testWidgets('Teddy offers both drag destinations as screen reader actions', (
+    tester,
+  ) async {
+    await setup(tester, const Size(834, 1194), kids: true, gentle: true);
+    await enter(tester);
+    final state = life(tester);
+    for (final (label, choice) in [
+      (t.world.swing, WorldMoment.ride),
+      (t.world.shareTeddy, WorldMoment.chase),
+    ]) {
+      final node = tester.getSemantics(find.bySemanticsLabel(t.family.hug));
+      final action = CustomSemanticsAction.getIdentifier(
+        CustomSemanticsAction(label: label),
+      );
+      node.owner!.performAction(node.id, SemanticsAction.customAction, action);
+      await tester.pump();
+      expect(state.moment, choice);
+      expect(state.carrying, isFalse);
+    }
+    await tester.pumpWidget(const SizedBox());
+  });
 
   testWidgets('music and effects can be tried separately and reset on exit', (
     tester,
