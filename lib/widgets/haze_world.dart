@@ -359,6 +359,13 @@ class _WorldScreenState extends State<WorldScreen>
                   t.world.blocks,
                   () => _play(WorldMoment.blocks),
                 ),
+                if (!life.neverSleep)
+                  target(
+                    l.kennel,
+                    const Size(67, 60),
+                    t.world.nap,
+                    () => _play(WorldMoment.nap),
+                  ),
                 target(
                   life.seat,
                   const Size(70, 56),
@@ -383,7 +390,7 @@ class _WorldScreenState extends State<WorldScreen>
                   },
                 ),
                 target(
-                  Offset(life.dogX, l.dog.dy - 38),
+                  Offset(life.dogX, l.dog.dy - 38 - life.dogLift),
                   const Size(143, 99),
                   t.world.pingo,
                   () => _play(WorldMoment.fetch),

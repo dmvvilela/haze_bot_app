@@ -49,7 +49,9 @@ class WorldFriends extends StatelessWidget {
                   look: look,
                   state: RobotFaceState(
                     config: config.copyWith(expression: life.expression),
-                    isBlinking: life.time % 4.7 < .16 && life.time > 1,
+                    isBlinking:
+                        life.sneeze > .8 ||
+                        (life.time % 4.7 < .16 && life.time > 1),
                     lookTarget: life.gaze,
                   ),
                 ),
@@ -61,9 +63,13 @@ class WorldFriends extends StatelessWidget {
               width: 760 * .49,
               height: 345 * .49,
               child: Transform.scale(
-                alignment: Alignment((524 / 760) * 2 - 1, 0),
-                scaleX: life.dogWidth * (life.facingRight ? -1 : 1),
-                scaleY: 1,
+                alignment: Alignment(
+                  ((life.resting ? 546 : 524) / 760) * 2 - 1,
+                  .7,
+                ),
+                scaleX:
+                    life.dogWidth * (life.facingRight || life.asleep ? -1 : 1),
+                scaleY: 1 + life.breath,
                 child: FittedBox(
                   child: SizedBox(width: 760, height: 345, child: _Puppy(life)),
                 ),
@@ -147,6 +153,7 @@ class _Movement extends CustomPainter {
     final dance = life.dance;
     final step = stride + life.steps;
     final hug = life.hug;
+    final catchIt = life.reach;
     final seat = life.seat;
     const wood = Color(0xff885040);
     for (final side in [-20, 20]) {
@@ -168,19 +175,30 @@ class _Movement extends CustomPainter {
         headTilt: life.tilt,
         headDip: life.dip - 4 * stride.abs(),
         left: Offset(
-          48 - 18 * dance - 11 * hug,
-          144 - 37 * dance - 20 * life.bob + 5 * hug + 13 * step,
+          48 - 18 * dance - 11 * hug - 31 * catchIt - 22 * life.wiggle,
+          144 -
+              37 * dance -
+              20 * life.bob +
+              5 * hug +
+              13 * step -
+              48 * catchIt -
+              37 * life.wiggle,
         ),
         right: life.building
             ? life.hand
             : Offset(
                 142 + 19 * dance + 19 * reach - 52 * hug,
-                144 - 37 * dance + 20 * life.bob + 11 * reach - 13 * step,
+                144 -
+                    37 * dance +
+                    20 * life.bob +
+                    11 * reach -
+                    13 * step -
+                    36 * life.wiggle,
               ),
-        leftTurn: .36 + .71 * dance,
+        leftTurn: .36 + .71 * dance + catchIt,
         rightTurn: -.36 - .71 * dance,
         liftLeft: math.max(0, life.bob + step) * 11,
-        liftRight: math.max(0, -life.bob - step) * 11,
+        liftRight: math.max(0, -life.bob - step) * 11 + 10 * life.wiggle,
       );
     });
     if (night) {
@@ -297,6 +315,8 @@ class _Cuddle extends CustomPainter {
         });
       }
     }
+    if (life.asleep) _snooze(a);
+    if (life.puff > 0 && life.puff < 1) _puff(a);
     final p = life.butterfly;
     final flap =
         .68 + .32 * math.cos(life.time * (life.landing > .95 ? 5 : 15));
@@ -314,6 +334,50 @@ class _Cuddle extends CustomPainter {
       }
       a.oval(0, 1, 2.3, 8, ink);
     });
+  }
+
+  void _snooze(HazeBody a) {
+    for (int i = 0; i < 3; i++) {
+      final f = (life.age / 2.7 + i / 3) % 1;
+      final size = 3 + f * 5;
+      a.at(
+        life.dogX - 55 - 31 * f,
+        life.feet.dy - 15 - f * 60,
+        -.24 + .34 * f,
+        () {
+          a.c.scale(math.sin(math.pi * f));
+          final z = Path()
+            ..moveTo(-size, -size)
+            ..lineTo(size, -size)
+            ..lineTo(-size, size)
+            ..lineTo(size, size);
+          a.stroke(z, ink, 4.4);
+          a.stroke(z, cream, 2.6);
+        },
+      );
+    }
+  }
+
+  void _puff(HazeBody a) {
+    final p = life.puff;
+    final nose = life.face + const Offset(0, 17);
+    for (final side in [-1, 1]) {
+      for (int i = 0; i < 3; i++) {
+        final x = nose.dx + side * (27 + (48 + 9 * i) * p);
+        final y = nose.dy + (i - 1) * (9 + 16 * p) - 10 * p;
+        final r = (6 + i) * math.sin(math.pi * p);
+        a.dot(x, y, r, cream);
+        a.dot(x - side * r, y - r * .4, r * .65, cream);
+        a.line(
+          x - 2 * r * side,
+          y + r * .6,
+          x - 3 * r * side,
+          y + r * .6,
+          white,
+          .32 * r,
+        );
+      }
+    }
   }
 
   @override

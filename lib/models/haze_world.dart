@@ -3,6 +3,8 @@ import 'dart:ui';
 
 import 'robot_config.dart';
 
+part 'world_adventures.dart';
+
 /// The lawn gets wider on landscape screens. Portrait keeps the cast large
 /// and reveals more sky and pond instead of cropping the sides of a stage.
 class WorldLayout {
@@ -30,6 +32,8 @@ class WorldLayout {
   Offset get swing => Offset(w * .17, hill + 16);
   double get rope => math.min(110, hill * .38);
   double get cottageScale => math.min(w / 543, 1.21);
+  Offset get kennel =>
+      Offset(.782 * w + 80 * cottageScale, hill + 30 - 19 * cottageScale);
   Offset get window => Offset(w * .782, hill + 30 - 112 * cottageScale);
   double get floor => lawn + 15;
   double get paw => dog.dx - 78;
@@ -72,25 +76,35 @@ class WorldLife {
   WorldMoment moment = WorldMoment.watch;
   double age = 0;
   double _next = 2.5;
-  int _index = 0;
+  WorldMoment? _lastScene;
+  final _upcoming = <WorldMoment>[];
   Offset ball;
   Offset velocity = Offset.zero;
   double spin = 0;
   bool held = false;
   double _nudge = -2;
 
-  // Pingo invites, takes a break and naps beside Haze. Leave quiet gaps.
-  static const _scenes = [
-    WorldMoment.fetch,
-    WorldMoment.butterfly,
-    WorldMoment.blocks,
-    WorldMoment.hug,
-    WorldMoment.duck,
-    WorldMoment.dance,
-    WorldMoment.chase,
-    WorldMoment.ride,
-    WorldMoment.nap,
-  ];
+  // First Pingo invites the child to play. Give each adventure a turn
+  // before repeating one, even on long visits with the tablet left open.
+  WorldMoment _nextScene() {
+    if (_upcoming.isEmpty) {
+      _upcoming.addAll(
+        WorldMoment.values.where(
+          (m) =>
+              m != WorldMoment.watch && (!neverSleep || m != WorldMoment.nap),
+        ),
+      );
+      _upcoming.shuffle();
+      if (_lastScene == null) {
+        _upcoming.remove(WorldMoment.fetch);
+        return WorldMoment.fetch;
+      }
+    }
+    if (_upcoming.last == _lastScene && _upcoming.length > 1) {
+      return _upcoming.removeAt(0);
+    }
+    return _upcoming.removeLast();
+  }
 
   void resize(WorldLayout next) {
     if (layout.size == next.size && layout.scale == next.scale) {
@@ -110,6 +124,7 @@ class WorldLife {
     _bearOrigin = bear;
     _placed = false;
     _interactive = !automatic;
+    if (choice != WorldMoment.watch) _lastScene = choice;
     moment = choice;
     age = still
         ? switch (choice) {
@@ -121,7 +136,8 @@ class WorldLife {
     _next = switch (choice) {
       WorldMoment.watch => 6,
       WorldMoment.nap => 14,
-      WorldMoment.blocks || WorldMoment.chase => 9,
+      WorldMoment.blocks => 13,
+      WorldMoment.chase => 9,
       WorldMoment.ride => 8,
       WorldMoment.hug || WorldMoment.butterfly => 7,
       _ => 5,
@@ -280,11 +296,7 @@ class WorldLife {
       if (moment != WorldMoment.watch) {
         play(WorldMoment.watch, automatic: true);
       } else {
-        final choice = _scenes[_index++ % _scenes.length];
-        play(
-          neverSleep && choice == WorldMoment.nap ? WorldMoment.hug : choice,
-          automatic: true,
-        );
+        play(_nextScene(), automatic: true);
       }
     }
   }
@@ -300,13 +312,15 @@ class WorldLife {
       case WorldMoment.blocks:
         const notes = [1.0, 1.25, 1.5, 1.875];
         for (int i = 0; i < notes.length; i++) {
-          if (crossed(i * _spacing + _stackTime)) {
+          if (crossed(i * _spacing + _stackTime) ||
+              crossed(_repairAt(i) + _stackTime)) {
             onCue!(WorldCue.wood, .78, notes[i]);
           }
         }
         if (crossed(_topple)) onCue!(WorldCue.tumble, 1, 1);
       case WorldMoment.butterfly:
         if (crossed(2.32)) onCue!(WorldCue.wings, .69, 1);
+        if (crossed(_achoo)) onCue!(WorldCue.wings, .83, 1.6);
       case WorldMoment.duck:
         if (crossed(.37)) onCue!(WorldCue.splash, 1, 1);
       case WorldMoment.ride:
@@ -350,9 +364,14 @@ class WorldLife {
   double get _run => _ease(1.45, 3.72) * (1 - _ease(5.35, 7.6));
   double get trot =>
       chasing && !still ? math.sin(age * 14) * math.sin(math.pi * _run) : 0;
-  double get dogLift =>
-      chasing ? 10 * trot.abs() - 18 * math.sin(math.pi * _run) : 0;
-  bool get facingRight => chasing && age >= 3.72 && age < 7.6;
+  double get dogLift => dozing
+      ? -25 * nap + napHop
+      : chasing
+      ? 10 * trot.abs() - 18 * math.sin(math.pi * _run)
+      : 0;
+  bool get facingRight =>
+      (chasing && age >= 3.72 && age < 7.6) ||
+      (dozing && age >= 11.75 && age < 13.88);
   double get dogWidth => !chasing
       ? 1
       : 1 -
@@ -379,7 +398,6 @@ class WorldLife {
               0,
             );
   Offset get face => feet - const Offset(0, 83);
-  double get nap => _pose(WorldMoment.nap, 1.9);
   double get dance => _pose(WorldMoment.dance, .65);
   double get swing => still
       ? 0
@@ -393,62 +411,35 @@ class WorldLife {
       );
   double get bob => math.sin(age * 7) * dance;
   double get dip =>
-      5 * nap + 2 * math.sin(time * 2) - 5 * bob.abs() - 6 * steps.abs();
+      5 * nap +
+      2 * math.sin(time * 2) -
+      5 * bob.abs() -
+      6 * steps.abs() +
+      13 * sneeze -
+      7 * inhale -
+      5 * wiggle;
   double get tilt =>
       -.12 * hug +
       .13 * nap +
       .13 * (bob + steps) +
       .09 * _pose(WorldMoment.fetch, .7) -
-      .10 * landing;
-  double get landing => _pose(WorldMoment.butterfly, 2.4);
+      .10 * landing -
+      .18 * inhale +
+      .29 * sneeze +
+      .10 * wiggle;
   double get splash => _pose(WorldMoment.duck, .85);
   double get wag => still
       ? 0
       : math.sin(time * 12) *
             (moment == WorldMoment.fetch || chasing ? .24 : .045);
-  bool get resting => moment == WorldMoment.nap || moment == WorldMoment.hug;
-  // Four blocks, one curious nose. The star bounces straight onto Pingo.
-  bool get building => moment == WorldMoment.blocks;
-  double get bump => building ? _ease(3.7, 4.3) * (1 - _ease(4.3, 4.8)) : 0;
-  double get dogX => chasing
-      ? layout.dog.dx + (_meeting - 97 - layout.dog.dx) * _run
-      : layout.dog.dx -
-            (building
-                ? (layout.paw - layout.feet.dx - 96) *
-                      _ease(2.5, 4.25) *
-                      (1 - _ease(5.45, 6.8))
-                : 0);
-  Offset get tower => layout.feet + const Offset(96, -10);
-  double get blockSize => 1 - _ease(8.1, 8.9);
-  double stack(int i) => _ease(i * _spacing, i * _spacing + _stackTime);
-  double fall(int i) => _ease(4.12 + .062 * i, _topple + .17 * i);
-  Offset block(int i) {
-    final lift = stack(i);
-    final drop = fall(i);
-    final base = tower - Offset(0, i * 23.0);
-    final start = layout.feet + const Offset(66, -20);
-    final placed =
-        Offset.lerp(start, base, lift)! -
-        Offset(0, math.sin(lift * math.pi) * 24);
-    final end = i == 3
-        ? Offset(dogX - 30, layout.dog.dy - 87)
-        : tower + Offset(28.0 * i - 5, 6);
-    return Offset.lerp(placed, end, drop)! -
-        Offset(0, math.sin(drop * math.pi) * (i == 3 ? 51 : 9));
-  }
-
-  Offset get hand {
-    final index = (age / _spacing).floor().clamp(0, 3);
-    final lift = stack(index);
-    final follow =
-        _ease(index * _spacing, index * _spacing + .13) *
-        (1 - _ease(index * _spacing + .55, (index + 1) * _spacing));
-    return Offset.lerp(
-      const Offset(142, 144),
-      block(index) - layout.feet + Offset(84, 176 + lift * 5),
-      follow,
-    )!;
-  }
+  bool get resting => asleep || moment == WorldMoment.hug;
+  double get dogX => switch (moment) {
+    WorldMoment.chase => layout.dog.dx + (_meeting - 97 - layout.dog.dx) * _run,
+    WorldMoment.nap => layout.dog.dx + (feet.dx + 8 - layout.dog.dx) * nap,
+    WorldMoment.blocks =>
+      layout.dog.dx - (layout.paw - layout.feet.dx - 96) * approach,
+    _ => layout.dog.dx,
+  };
 
   Offset get bear {
     final finger = _carried;
@@ -485,17 +476,6 @@ class WorldLife {
         Offset(0, arc);
   }
 
-  Offset get butterfly {
-    final flutter = Offset(9 * math.sin(time * 1.5), 8 * math.cos(time * 2));
-    final start = layout.flower + flutter - const Offset(0, 48);
-    final antenna = layout.face + Offset(65 * math.sin(tilt), dip - 80);
-    return Offset.lerp(start, antenna, landing)! -
-        Offset(
-          114 * math.sin(landing * math.pi),
-          68 * math.sin(landing * math.pi),
-        );
-  }
-
   Offset? get gaze {
     final target = carrying
         ? bear
@@ -503,9 +483,12 @@ class WorldLife {
             WorldMoment.fetch => ball,
             WorldMoment.butterfly => butterfly,
             WorldMoment.hug || WorldMoment.ride || WorldMoment.chase => bear,
+            WorldMoment.nap => Offset(dogX - 30, layout.dog.dy),
             WorldMoment.duck => layout.duck,
             WorldMoment.blocks =>
-              age < 4.3 ? tower : Offset(dogX - 30, layout.dog.dy - 90),
+              age < 4.3 || age >= 7.3
+                  ? tower
+                  : Offset(dogX - 30, layout.dog.dy - 90),
             _ => null,
           };
     return target == null ? null : (target - face) / 105;
@@ -514,10 +497,11 @@ class WorldLife {
   RobotExpression get expression => switch (moment) {
     WorldMoment.blocks when age >= 4.1 && age < 5.45 =>
       RobotExpression.surprised,
-    WorldMoment.blocks when age >= 5.45 => RobotExpression.winking,
+    WorldMoment.blocks when age >= 10.35 => RobotExpression.excited,
+    WorldMoment.blocks when age >= 5.45 && age < 7.3 => RobotExpression.winking,
     WorldMoment.fetch when nudge > 0 => RobotExpression.surprised,
-    WorldMoment.butterfly when landing > .95 =>
-      age < 3.6 ? RobotExpression.surprised : RobotExpression.winking,
+    WorldMoment.butterfly when age >= 4.12 => RobotExpression.winking,
+    WorldMoment.butterfly when landing > .95 => RobotExpression.surprised,
     WorldMoment.chase when age < 1.95 => RobotExpression.surprised,
     WorldMoment.chase when age < 3.5 => RobotExpression.angry,
     WorldMoment.chase when age < 4.55 => RobotExpression.confused,
@@ -525,7 +509,10 @@ class WorldLife {
     WorldMoment.ride => RobotExpression.excited,
     WorldMoment.duck => RobotExpression.winking,
     WorldMoment.dance => RobotExpression.excited,
-    WorldMoment.nap => RobotExpression.sleepy,
+    WorldMoment.nap when age < 2.2 => RobotExpression.happy,
+    WorldMoment.nap when age < 4.15 => RobotExpression.surprised,
+    WorldMoment.nap when age < 5.8 => RobotExpression.love,
+    WorldMoment.nap when age < 11.7 => RobotExpression.sleepy,
     _ => RobotExpression.happy,
   };
 }

@@ -214,6 +214,14 @@ void main() {
     expect(life.block(3).dx, closeTo(layout.dog.dx - 30, .01));
     expect(life.expression, RobotExpression.winking);
     life.advance(2.5);
+    expect(life.dogX, lessThan(layout.dog.dx));
+    expect(life.block(3).dx, closeTo(life.dogX - 30 - 9 * life.bump, .01));
+    life.advance(1.1);
+    for (int i = 0; i < 4; i++) {
+      expect(life.block(i), life.tower - Offset(0, i * 23.0));
+    }
+    expect(life.expression, RobotExpression.excited);
+    life.advance(2.5);
     expect(life.moment, WorldMoment.watch);
   });
   test(
@@ -235,12 +243,52 @@ void main() {
     },
   );
 
+  test('the butterfly lands on Haze, escapes a sneeze and flutters home', () {
+    final sounds = <WorldCue>[];
+    final life = WorldLife(layout, onCue: (cue, _, _) => sounds.add(cue))
+      ..play(WorldMoment.butterfly)
+      ..advance(2.5);
+    expect((life.butterfly - life.face).distance, lessThan(10));
+    expect(sounds, [WorldCue.wings]);
+    life.advance(1.05);
+    expect(life.inhale, greaterThan(.9));
+    life.advance(.23);
+    expect(life.sneeze, greaterThan(.9));
+    expect(sounds, [WorldCue.wings, WorldCue.wings]);
+    life.advance(.55);
+    expect(life.butterfly.dy, lessThan(life.face.dy - 80));
+    life.advance(2.45);
+    expect((life.butterfly - layout.flower).distance, lessThan(60));
+  });
+
+  test('Haze settles with Pingo on his feet and both get up on their own', () {
+    final life = WorldLife(layout)
+      ..play(WorldMoment.nap)
+      ..advance(3);
+    expect(life.asleep, isTrue);
+    expect(life.dogX, closeTo(life.feet.dx, 10));
+    expect(life.wiggle, greaterThan(0));
+    life.advance(4);
+    expect(life.expression, RobotExpression.sleepy);
+    life.advance(7.1);
+    expect(life.resting, isFalse);
+    expect(life.dogX, layout.dog.dx);
+    expect(life.moment, WorldMoment.watch);
+  });
+
   test('the ambient sequence leaves space and respects never sleep', () {
     for (final awake in [true, false]) {
       final life = WorldLife(layout, neverSleep: awake);
       final seen = <WorldMoment>{};
-      for (var i = 0; i < 120; i++) {
+      for (var i = 0; i < 165; i++) {
+        final previous = life.moment;
         life.advance(1);
+        if (life.moment != WorldMoment.watch && previous != life.moment) {
+          expect(previous, WorldMoment.watch);
+          if (seen.length < WorldMoment.values.length - (awake ? 1 : 0)) {
+            expect(seen.contains(life.moment), isFalse);
+          }
+        }
         seen.add(life.moment);
       }
       expect(

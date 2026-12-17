@@ -1455,6 +1455,9 @@ class Translations$world$en {
 	/// en: 'Put Teddy on the swing'
 	String get swing => 'Put Teddy on the swing';
 
+	/// en: 'Nap with Pingo'
+	String get nap => 'Nap with Pingo';
+
 	/// en: 'Give Teddy to Pingo'
 	String get shareTeddy => 'Give Teddy to Pingo';
 
@@ -2268,6 +2271,7 @@ extension on Translations {
 			'world.resume' => 'Resume the garden',
 			'world.teddyHint' => 'Drag Teddy to Haze, the swing or Pingo',
 			'world.swing' => 'Put Teddy on the swing',
+			'world.nap' => 'Nap with Pingo',
 			'world.shareTeddy' => 'Give Teddy to Pingo',
 			'world.toss' => 'Toss the ball to Pingo',
 			'world.pingo' => 'Play with Pingo',
