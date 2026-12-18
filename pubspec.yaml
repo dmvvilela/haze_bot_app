@@ -120,6 +120,7 @@ flutter:
     - assets/pingo/
     - assets/sounds/
     - assets/sounds/world/
+    - assets/songs/
     - assets/voices/chat/
     - assets/voices/chat/en/
     - assets/voices/chat/pt/
