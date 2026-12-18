@@ -96,12 +96,17 @@ class RobotFaceCubit extends Cubit<RobotFaceState> {
   bool _kidsMode = false;
   bool get inKidsMode => _kidsMode;
 
-  void beginKidsMode() {
+  bool _kidsSongs = false;
+  bool get offerSongs => !inKidsMode || _kidsSongs;
+
+  void beginKidsMode({bool songs = false}) {
+    _kidsSongs = songs;
     _kidsMode = true;
     enterBoard();
   }
 
   void endKidsMode() {
+    _kidsSongs = false;
     _kidsMode = false;
     leaveBoard();
   }

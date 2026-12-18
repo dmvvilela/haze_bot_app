@@ -54,6 +54,22 @@ family:
   invitation: O que você quer fazer?
   empty: Seus cartões vão aparecer aqui.
 
+songs:
+  title: Cante com o Haze
+  allow: Mostrar músicas no modo infantil
+  hint: Só desta vez. A música só toca quando a criança pede.
+  english: Inglês
+  portuguese: Português (Brasil)
+  play: Tocar música
+  pause: Pausar
+  replay: Tocar de novo
+  line: Ouvir este verso
+  previous: Verso anterior
+  next: Próximo verso
+  position: Posição na música
+  unavailable: Não foi possível tocar esta música.
+  retry: Tentar de novo
+
 stories:
   title: Histórias com o Haze
   feel: Como será que o Haze se sente?

@@ -10,6 +10,7 @@ import 'communication_board.dart';
 import 'feelings_game_screen.dart';
 import 'pingo_reader.dart';
 import 'pingo_scene.dart';
+import 'songbook.dart';
 import 'story_reader.dart';
 import 'story_scene.dart';
 import 'teddy.dart';
@@ -88,6 +89,10 @@ class PlayScreen extends StatelessWidget {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                     children: [
+                      if (context.read<RobotFaceCubit>().offerSongs) ...[
+                        const SongbookButton(),
+                        const SizedBox(height: 18),
+                      ],
                       Row(
                         children: [
                           Icon(

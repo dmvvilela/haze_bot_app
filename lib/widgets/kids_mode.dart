@@ -21,6 +21,7 @@ import 'haze_face.dart';
 import 'haze_world.dart';
 import 'my_day.dart';
 import 'play_screen.dart';
+import 'songbook.dart';
 import 'story_scene.dart';
 import 'teddy.dart';
 import 'teddy_art.dart';
@@ -31,6 +32,7 @@ Future<void> openKidsMode(BuildContext context) async {
   final robot = context.read<RobotFaceCubit>();
   final copy = t.family;
   var awake = true;
+  var songs = false;
   final start = await showDialog<bool>(
     context: context,
     builder: (context) => BlocProvider.value(
@@ -58,6 +60,16 @@ Future<void> openKidsMode(BuildContext context) async {
                 onChanged: (value) => update(() => awake = value),
               ),
               const FeedbackSettings(),
+              if (context.select(
+                (RobotFaceCubit c) => c.state.config.soundEnabled,
+              ))
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(t.songs.allow),
+                  subtitle: Text(t.songs.hint),
+                  value: songs,
+                  onChanged: (value) => update(() => songs = value),
+                ),
               if (Theme.of(context).platform == TargetPlatform.iOS) ...[
                 const SizedBox(height: 8),
                 Text(
@@ -100,7 +112,7 @@ Future<void> openKidsMode(BuildContext context) async {
     });
   }
 
-  robot.beginKidsMode();
+  robot.beginKidsMode(songs: songs && robot.state.config.soundEnabled);
   final lifecycle = AppLifecycleListener(
     onStateChange: (state) {
       final active = state == AppLifecycleState.resumed;
@@ -216,6 +228,10 @@ class KidsHome extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if (robot.offerSongs) ...[
+                      const SongbookButton(),
+                      SizedBox(height: gap),
+                    ],
                     Text(
                       t.family.invitation,
                       textAlign: TextAlign.center,

@@ -5,6 +5,11 @@ All notable changes to Haze Bot are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- Sing with Haze in Play. Three offline recordings have illustrated lyrics, word highlighting and a button to hear one line at a time.
+- Grown-ups can offer songs for one Kids mode visit. Opening the board or leaving the app pauses the music.
+
 ## [3.1.0] - 2026-12-17
 
 - Visit Haze’s World from the classic face. Explore a day and night garden, carry Teddy, play ball with Pingo and discover four little adventures.

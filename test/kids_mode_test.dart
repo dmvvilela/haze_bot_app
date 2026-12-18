@@ -82,6 +82,31 @@ void main() {
   }
 
   testWidgets(
+    'songs are offered for one handoff and never exposed through a quiet play shelf',
+    (tester) async {
+      final robot = await setup(tester, const Size(820, 1180));
+      await tap(tester, find.text(t.songs.allow));
+      await tap(tester, find.text(t.family.start));
+      expect(robot.offerSongs, isTrue);
+      await tap(tester, find.text(t.songs.title));
+      expect(find.text('Silent Night'), findsOneWidget);
+      await tester.pageBack();
+      await settle(tester);
+      await tester.longPress(find.byIcon(Icons.lock_outline_rounded));
+      await settle(tester);
+      await solveGate(tester);
+      await tap(tester, find.text(t.family.exit));
+      await tap(tester, find.byIcon(Icons.child_care_rounded));
+      await tap(tester, find.text(t.family.start));
+      expect(robot.offerSongs, isFalse);
+      expect(find.text(t.songs.title), findsNothing);
+      await tap(tester, find.text(t.stories.title));
+      expect(find.text(t.songs.title), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
     'a running timer is flagged before handoff and Cancel leaves it alone',
     (tester) async {
       final robot = await setup(tester, const Size(820, 1180));

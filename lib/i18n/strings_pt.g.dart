@@ -43,6 +43,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$expressions$pt expressions = _Translations$expressions$pt._(_root);
 	@override late final _Translations$emotion_names$pt emotion_names = _Translations$emotion_names$pt._(_root);
 	@override late final _Translations$family$pt family = _Translations$family$pt._(_root);
+	@override late final _Translations$songs$pt songs = _Translations$songs$pt._(_root);
 	@override late final _Translations$stories$pt stories = _Translations$stories$pt._(_root);
 	@override late final _Translations$game$pt game = _Translations$game$pt._(_root);
 	@override late final _Translations$lab$pt lab = _Translations$lab$pt._(_root);
@@ -139,6 +140,29 @@ class _Translations$family$pt extends Translations$family$en {
 	@override String get together => 'Podemos ficar aqui um pouquinho.';
 	@override String get invitation => 'O que você quer fazer?';
 	@override String get empty => 'Seus cartões vão aparecer aqui.';
+}
+
+// Path: songs
+class _Translations$songs$pt extends Translations$songs$en {
+	_Translations$songs$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Cante com o Haze';
+	@override String get allow => 'Mostrar músicas no modo infantil';
+	@override String get hint => 'Só desta vez. A música só toca quando a criança pede.';
+	@override String get english => 'Inglês';
+	@override String get portuguese => 'Português (Brasil)';
+	@override String get play => 'Tocar música';
+	@override String get pause => 'Pausar';
+	@override String get replay => 'Tocar de novo';
+	@override String get line => 'Ouvir este verso';
+	@override String get previous => 'Verso anterior';
+	@override String get next => 'Próximo verso';
+	@override String get position => 'Posição na música';
+	@override String get unavailable => 'Não foi possível tocar esta música.';
+	@override String get retry => 'Tentar de novo';
 }
 
 // Path: stories
@@ -904,6 +928,20 @@ extension on TranslationsPt {
 			'family.together' => 'Podemos ficar aqui um pouquinho.',
 			'family.invitation' => 'O que você quer fazer?',
 			'family.empty' => 'Seus cartões vão aparecer aqui.',
+			'songs.title' => 'Cante com o Haze',
+			'songs.allow' => 'Mostrar músicas no modo infantil',
+			'songs.hint' => 'Só desta vez. A música só toca quando a criança pede.',
+			'songs.english' => 'Inglês',
+			'songs.portuguese' => 'Português (Brasil)',
+			'songs.play' => 'Tocar música',
+			'songs.pause' => 'Pausar',
+			'songs.replay' => 'Tocar de novo',
+			'songs.line' => 'Ouvir este verso',
+			'songs.previous' => 'Verso anterior',
+			'songs.next' => 'Próximo verso',
+			'songs.position' => 'Posição na música',
+			'songs.unavailable' => 'Não foi possível tocar esta música.',
+			'songs.retry' => 'Tentar de novo',
 			'stories.title' => 'Histórias com o Haze',
 			'stories.feel' => 'Como será que o Haze se sente?',
 			'stories.both' => 'Os dois',
@@ -1354,6 +1392,8 @@ extension on TranslationsPt {
 			'world.butterfly' => 'Seguir a borboleta',
 			'world.duck' => 'Brincar com o patinho',
 			'world.dance' => 'Dançar com o Haze',
+			_ => null,
+		} ?? switch (path) {
 			'world.day' => 'Mostrar o dia',
 			'world.night' => 'Mostrar a noite',
 			'world.blocks' => 'Montar uma torre com o Pingo',

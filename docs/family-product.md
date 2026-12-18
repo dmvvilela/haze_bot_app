@@ -107,6 +107,25 @@ that day's note after a preview. The trash button removes it. The app
 keeps today and the previous six local dates, dropping older notes on its
 next My Day refresh. There is no cloud sync or parent notification.
 
+## Sing together
+
+Open **Play → Sing with Haze** or **Brincar → Cante com o Haze**. The free
+songbook puts the app language first and keeps both languages available.
+Choose *Se Essa Rua Fosse Minha*, *Noite Feliz* or *Silent Night*, then tap
+Play. Each recording has its own word timings. The picture changes with
+the lyrics and the next line appears underneath.
+
+Tap **Hear this line** or **Ouvir este verso** to hear one line, then stay
+on that line in silence. Sing, hum, point at a picture or listen again.
+Haze never records or scores a performance. The audio, pictures and lyrics
+work offline.
+
+Turn on **Offer songs in Kids mode** during handoff to show the songbook
+for this visit. It starts off at the next handoff. Sound effects must be
+enabled in Settings. Garden music and soft play sounds stay independent.
+Opening the communication board or switching away from Haze pauses the song.
+Coming back leaves it paused until someone chooses to play.
+
 ## Play a story together
 
 Open **Play → Stories with Haze** and pick a picture. In Portuguese, look

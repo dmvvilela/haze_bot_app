@@ -45,6 +45,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$expressions$en expressions = Translations$expressions$en.internal(_root);
 	late final Translations$emotion_names$en emotion_names = Translations$emotion_names$en.internal(_root);
 	late final Translations$family$en family = Translations$family$en.internal(_root);
+	late final Translations$songs$en songs = Translations$songs$en.internal(_root);
 	late final Translations$stories$en stories = Translations$stories$en.internal(_root);
 	late final Translations$game$en game = Translations$game$en.internal(_root);
 	late final Translations$lab$en lab = Translations$lab$en.internal(_root);
@@ -237,6 +238,57 @@ class Translations$family$en {
 
 	/// en: 'Your own cards will appear here.'
 	String get empty => 'Your own cards will appear here.';
+}
+
+// Path: songs
+class Translations$songs$en {
+	Translations$songs$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Sing with Haze'
+	String get title => 'Sing with Haze';
+
+	/// en: 'Offer songs in Kids mode'
+	String get allow => 'Offer songs in Kids mode';
+
+	/// en: 'Songs only play when tapped. For this visit only.'
+	String get hint => 'Songs only play when tapped. For this visit only.';
+
+	/// en: 'English'
+	String get english => 'English';
+
+	/// en: 'Portuguese (Brazil)'
+	String get portuguese => 'Portuguese (Brazil)';
+
+	/// en: 'Play song'
+	String get play => 'Play song';
+
+	/// en: 'Pause'
+	String get pause => 'Pause';
+
+	/// en: 'Play again'
+	String get replay => 'Play again';
+
+	/// en: 'Hear this line'
+	String get line => 'Hear this line';
+
+	/// en: 'Previous line'
+	String get previous => 'Previous line';
+
+	/// en: 'Next line'
+	String get next => 'Next line';
+
+	/// en: 'Song position'
+	String get position => 'Song position';
+
+	/// en: 'This song couldn’t play.'
+	String get unavailable => 'This song couldn’t play.';
+
+	/// en: 'Try again'
+	String get retry => 'Try again';
 }
 
 // Path: stories
@@ -1832,6 +1884,20 @@ extension on Translations {
 			'family.together' => 'We can stay here a while.',
 			'family.invitation' => 'What would you like to do?',
 			'family.empty' => 'Your own cards will appear here.',
+			'songs.title' => 'Sing with Haze',
+			'songs.allow' => 'Offer songs in Kids mode',
+			'songs.hint' => 'Songs only play when tapped. For this visit only.',
+			'songs.english' => 'English',
+			'songs.portuguese' => 'Portuguese (Brazil)',
+			'songs.play' => 'Play song',
+			'songs.pause' => 'Pause',
+			'songs.replay' => 'Play again',
+			'songs.line' => 'Hear this line',
+			'songs.previous' => 'Previous line',
+			'songs.next' => 'Next line',
+			'songs.position' => 'Song position',
+			'songs.unavailable' => 'This song couldn’t play.',
+			'songs.retry' => 'Try again',
 			'stories.title' => 'Stories with Haze',
 			'stories.feel' => 'How might Haze feel?',
 			'stories.both' => 'Both',
@@ -2282,6 +2348,8 @@ extension on Translations {
 			'world.butterfly' => 'Follow the butterfly',
 			'world.duck' => 'Splash with the duck',
 			'world.dance' => 'Dance with Haze',
+			_ => null,
+		} ?? switch (path) {
 			'world.day' => 'Show daytime',
 			'world.night' => 'Show nighttime',
 			'world.blocks' => 'Build a tower with Pingo',

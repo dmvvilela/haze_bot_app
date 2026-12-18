@@ -54,6 +54,15 @@ Future<void> settle(WidgetTester tester) async {
 
 Future<void> tap(WidgetTester tester, String label) async {
   final finder = find.text(label);
+  if (finder.evaluate().isEmpty &&
+      find.byType(PlayScreen).evaluate().isNotEmpty) {
+    // The songbook adds a row above the lazy story shelf on small screens.
+    await tester.scrollUntilVisible(
+      finder,
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
   await tester.ensureVisible(finder);
   await tester.pump();
   await tester.tap(finder);

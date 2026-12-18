@@ -54,6 +54,22 @@ family:
   invitation: What would you like to do?
   empty: Your own cards will appear here.
 
+songs:
+  title: Sing with Haze
+  allow: Offer songs in Kids mode
+  hint: Songs only play when tapped. For this visit only.
+  english: English
+  portuguese: Portuguese (Brazil)
+  play: Play song
+  pause: Pause
+  replay: Play again
+  line: Hear this line
+  previous: Previous line
+  next: Next line
+  position: Song position
+  unavailable: This song couldn’t play.
+  retry: Try again
+
 stories:
   title: Stories with Haze
   feel: How might Haze feel?
