@@ -167,15 +167,17 @@ do_ios() {
       --uses-non-exempt-encryption=false >/dev/null 2>&1 || true
     ok "Internal testers can install via the TestFlight app."
   else
-    # Order matters: `asc metadata apply` requires the App Store version
-    # to already exist on Apple's side. So we publish first (creates the
-    # version + uploads + attaches the build), then sync metadata, then
-    # call publish again with --submit to send for review. The second
-    # publish detects the existing build and skips re-upload.
+    # Keep the exact build returned by this upload for compliance and review.
+    # A concurrent TestFlight upload can change the app's latest build.
     step "asc → App Store upload (v$BUILD_NAME)"
-    asc --profile "$ASC_PROFILE" publish appstore \
-      --app "$ASC_APP_ID" --ipa "$IPA" --version "$BUILD_NAME"
-    asc --profile "$ASC_PROFILE" builds update --app "$ASC_APP_ID" --latest \
+    local published build_id
+    published=$(asc --profile "$ASC_PROFILE" publish appstore \
+      --app "$ASC_APP_ID" --ipa "$IPA" --version "$BUILD_NAME" --wait --output json)
+    echo "$published"
+    build_id=$(printf '%s' "$published" | plutil -extract buildId raw -) \
+      || fail "Cannot read buildId from asc publish appstore"
+    [ -n "$build_id" ] || fail "asc publish appstore returned no build ID"
+    asc --profile "$ASC_PROFILE" builds update --build-id "$build_id" \
       --uses-non-exempt-encryption=false >/dev/null 2>&1 || true
 
     if $SYNC_METADATA && [ -d release/metadata/ios ]; then
@@ -187,12 +189,8 @@ do_ios() {
 
     if $SUBMIT; then
       step "asc → submit for App Store review"
-      # `asc publish appstore --submit` always tries to upload the IPA
-      # first, which fails on this second call ("bundle version must be
-      # higher than previously uploaded"). Use `asc review submit`
-      # instead — it attaches an already-uploaded build and submits.
       asc --profile "$ASC_PROFILE" review submit \
-        --app "$ASC_APP_ID" --version "$BUILD_NAME" --confirm
+        --app "$ASC_APP_ID" --version "$BUILD_NAME" --build "$build_id" --confirm
     fi
   fi
   ok "iOS done"
