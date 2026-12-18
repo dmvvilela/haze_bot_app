@@ -5,7 +5,13 @@ All notable changes to Haze Bot are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.0.0] - Private testing
+## [3.1.0] - 2026-12-17
+
+- Visit Haze’s World from the classic face. Explore a day and night garden, carry Teddy, play ball with Pingo and discover four little adventures.
+- Hear new English and Brazilian Portuguese voices for stories, feelings and My day. Adjust garden music and play sounds separately.
+- Pick the Mint or Midnight app icon in Settings.
+
+## [3.0.0] - Released
 
 - Build picture routines, add personal communication cards and save optional check-ins locally.
 - Explore illustrated stories, Teddy, quiet play and a tablet-friendly Kids mode.
