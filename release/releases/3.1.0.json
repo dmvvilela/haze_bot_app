@@ -1,0 +1,33 @@
+{
+  "version": "3.1.0",
+  "buildNumber": 9,
+  "verifiedOn": "2026-12-17",
+  "locales": [
+    "en-US",
+    "pt-BR"
+  ],
+  "website": "https://haze.d2vsolutions.com/",
+  "availability": "Production submissions verified. Both stores still need review before public availability.",
+  "ios": {
+    "appId": "6747320369",
+    "versionId": "bd051b76-81fe-47b0-9992-edb733a82ec3",
+    "buildId": "815d97c5-6c55-4f37-8586-89bc90b24544",
+    "buildProcessingState": "VALID",
+    "submissionId": "022570e5-9e16-40ce-900a-f5eddd038d71",
+    "submittedDate": "2026-12-18T00:15:47.876Z",
+    "state": "WAITING_FOR_REVIEW",
+    "releaseType": "AFTER_APPROVAL",
+    "verification": "No blocking validation issues. All 24 iPhone and iPad screenshots were complete. Both localized descriptions, release notes and marketing URLs matched the metadata on disk."
+  },
+  "android": {
+    "package": "com.d2vsolutions.haze_bot_app",
+    "bundleSHA256": "66a232c414e66d113620e55e6fffeaea518e33012923c533e9f45fa405e417b1",
+    "track": "production",
+    "versionCodes": [
+      "9"
+    ],
+    "trackReleaseStatus": "completed",
+    "publishingOverview": "Changes in review",
+    "verification": "A fresh edit confirmed the production track, bundle digest, both localized release notes and descriptions, Mint icon and Haze website. Play Console showed changes in review."
+  }
+}
